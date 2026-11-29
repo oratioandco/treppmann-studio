@@ -28,13 +28,18 @@ not in this table does not go into a post, deck, video, print-out or page.** The
 | 20 | Report draws on 187 podcast episodes (AI FIRST 106, Venture AI 37, KI & Tonic 44) and five studies | report method section | yes | Tobias | yes — "episodes", never "conversations he held" |
 | 21 | Lauda expects €1.62 m a year net of costs from its AI projects | AI FIRST ep. 20 (Lauda's own figure) | as stated by Lauda | Lauda | yes, attributed |
 | 22 | First cycle usually about 90 days, depending on approvals | method, his framing | promise style | Tobias | yes — "meist", "rund"; never a guarantee |
-| 23 | Engagement forms: project, interim mandate (2–3 days/week, from 3 months), guidance and sparring; a permanent role is one quiet option, named in About only | site, Tobias 2026-11-03 | yes | Tobias | yes — secondary-employment clause cleared (2026-10-19) |
+| 23 | Engagement forms: project, interim mandate (2–3 days/week, from 3 months), guidance and sparring; no permanent role on the site (removed 2026-11-29, Tobias) | site, Tobias 2026-11-03 / 2026-11-29 | yes | Tobias | yes — secondary-employment clause cleared (2026-10-19) |
 | 24 | Keynote "Missional by Design – Startup & Innovation for the Church", ICCM Europe, Brussels, 2023 | CT keynote entry | yes | Tobias | yes |
 | 25 | Complete AI Bible study app built in about two months for Bibel TV (iOS, Android, server, AI search) | CT §2 Bibel TV (g), `vsb` history | yes | Tobias | yes — name Bibel TV (Tobias, Nov 4, 2026); working app name stays internal; "built", never "launched" |
 | 26 | More than 11,000 video clips from about 3,500 videos; new videos go through the pipeline automatically | case study, counted Oct 9, 2026 | yes, floor figures | Tobias | yes — refresh when a new count exists |
 | 27 | Color API live in production; Aperto app headed to the App Store in November 2026 | CT §2 Bibel TV (g) | as stated by Tobias | Tobias | yes — change the Aperto line once it is live or if the date moves |
 | 28 | Engineers at HairDirect asked on their own whether to test with users first, after almost a year | CT §2 Bibel TV (g) | his account | Tobias | yes — paraphrase, company unnamed on the site |
 | 29 | AI system for an unnamed donor-funded organization, built from an analysis of past fundraising letters; with human input and guidance it writes measurably more successful letters; the first was a success | CT §2 Bibel TV (b); `data/verification-log/2026-11-04-fundraising-system-measurably-more-successful.md` | yes, as stated by Tobias, no public figure | Tobias | yes: organization unnamed, no years, no amounts, no basis for "measurably" |
+| 30 | Bibel TV apps: automated quality gate built by Tobias with AI coding agents, runs on every change (2,195 tests; about 2 min on Android) | my-cv-tailor verification-log 2026-11-21-bibeltv-quality-pipeline.md:8-35 | yes | Tobias | yes (Lab) — apps "in internal review", never "launched" |
+| 31 | Review of 100 CI runs: the gate stopped 18 real defects before they reached the app | same file :31-32 | yes | Tobias | yes (Lab) — no false-alarm count |
+| 32 | Study Bible app workflow processes every new video without anyone starting it: video, transcript, clips, app chat; 3,504 videos, 11,405 clips as of 9 Oct 2026 | my-cv-tailor data/projects/bibeltv-vsb-n8n-sermon-pipeline.md:24-28; verification-log 2026-10-12…:19-23, :40-44 | yes, dated | Tobias | yes (Lab) — with the date; never "transcribed 3,504 videos" |
+| 33 | Selah – Mindful Transitions: Mac app, designed, built with AI agents and released by Tobias; live on the Mac App Store | data/projects/selah-app-indie-development.md:14-38; verification-log 2026-10-01-superhuman-production-prs.md:10-26 | yes | Tobias | yes (Lab) — no user/download numbers |
+| 34 | Lab collage objects (sieve, card file, seedling) are generated illustrations | brand/tools/gen-object.sh | yes | Tobias | yes — illustrations, not documentation |
 
 ## Never
 

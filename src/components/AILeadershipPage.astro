@@ -2,11 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import type { Locale } from '../data';
 import { aiLeadershipContent } from '../aiLeadershipData';
+import { labContent } from '../../src-personal/labData';
 
 interface Props { locale: Locale; site?: 'studio' | 'personal' }
 const { locale, site = 'studio' } = Astro.props;
 const c = aiLeadershipContent[locale];
 const isPersonal = site === 'personal';
+const lab = isPersonal ? labContent[locale] : undefined;
 const report = 'report' in c ? c.report : undefined;
 const reportHref = report ? (isPersonal ? new URL(report.href).pathname : report.href) : '';
 const checkHref = report ? (isPersonal ? new URL(report.checkHref).pathname : report.checkHref) : '';
@@ -62,6 +64,7 @@ const structuredData = {
       <a href="#needs">{c.nav.needs}</a>
       <a href="#formats">{c.nav.formats}</a>
       <a href="#proof">{c.nav.proof}</a>
+      {lab && <a href="#lab">{lab.nav}</a>}
       <a href="#plan">{c.nav.plan}</a>
       <a href="#about">{c.nav.about}</a>
       {report && <a href="#check">{report.nav}</a>}
@@ -201,6 +204,29 @@ const structuredData = {
         ))}
       </div>
     </section>
+
+    {lab && (
+      <section class="lab-section section-light" id="lab">
+        <div class="section-shell leadership-heading" data-reveal>
+          <p class="section-label">{lab.label}</p>
+          <div><h2>{lab.title}</h2><p class="lead">{lab.intro}</p></div>
+        </div>
+        <div class="section-shell lab-grid" data-reveal data-stagger>
+          {lab.entries.map((e, i) => (
+            <article class="lab-card" style={`--i:${i}`}>
+              <p class="lab-kicker">{e.kicker}</p>
+              <figure class={`collage-object shape-${e.shape}`} aria-hidden="true"><img src={`/images/collage/${e.image}.webp`} alt="" loading="lazy" /></figure>
+              <h3>{e.title}</h3>
+              <p class="lab-problem">{e.problem}</p>
+              <ol class="lab-flow">{e.flow.map((step) => <li><span>{step}</span></li>)}</ol>
+              <p class="lab-built">{e.built}</p>
+              <div class="lab-proof"><strong>{e.proof}</strong><span>{e.proofSource}</span></div>
+              {e.link && <a class="proof-link" href={e.link.href} rel="noopener">{e.link.label}<span aria-hidden="true"> →</span></a>}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="method-section section-dark" id="plan">
       <div class="section-shell leadership-heading leadership-heading-dark" data-reveal>

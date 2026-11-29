@@ -208,7 +208,7 @@ export const aiLeadershipContent = {
         'Ich baue selbst, bis in den Betrieb. Bevor ich die Videoaufbereitung für die Studienbibel-App automatisiert habe, habe ich einen Teil der Arbeit selbst von Hand gemacht. Meine eigene App Aperto kommt im November in den App Store.',
         'Und ich weiß, wie Veränderung ankommt. Einem Entwicklungsteam habe ich nutzerzentriertes Arbeiten nähergebracht. Nach knapp einem Jahr fragten die Entwickler von sich aus, ob man das nicht erst mit Nutzern testen sollte.',
         'Ich habe Theologie studiert und einen Master in Leadership gemacht. Dort habe ich gelernt, was mir heute in jedem KI-Projekt hilft: zuhören, Vertrauen aufbauen und Menschen durch Veränderung begleiten. Deshalb erfahre ich in Interviews, wie die Arbeit läuft und wo die Sorgen liegen.',
-        'Ob als Berater, auf Zeit oder in fester Rolle: Die passende Form klären wir im Gespräch.',
+        'Ob als Berater oder auf Zeit: Die passende Form klären wir im Gespräch.',
       ],
       points: [
         ['Führung', 'Produkt- und Designleitung, Senior Leadership Team, verteilte Teams in Deutschland und New York, Mentoring.'],
@@ -453,7 +453,7 @@ export const aiLeadershipContent = {
         'I build myself, all the way to production. Before I automated the video processing for the study Bible app, I did some of that work by hand. My own app, Aperto, is headed to the App Store in November.',
         'And I know how change lands. I introduced human-centered work to an engineering team. After almost a year, the engineers themselves were asking whether they should test with users first.',
         'I studied theology and earned a master’s in leadership. That’s where I learned what helps me in every AI project today: listening, building trust, and guiding people through change. It’s why interviews tell me how the work runs and where the worries are.',
-        'Human-centered organizations for human-centered products: as an advisor, interim, or in a permanent role, we’ll settle the right form in conversation.',
+        'Human-centered organizations for human-centered products: as an advisor or interim, we’ll settle the right form in conversation.',
       ],
       points: [
         ['Leadership', 'Product and design leadership, Senior Leadership Team, distributed teams in Germany and New York, mentoring.'],
