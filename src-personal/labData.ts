@@ -1,11 +1,11 @@
-// Labor / Lab: tools Tobias built and runs himself. Content source, with file:line for every claim:
-// my-cv-tailor/data/positioning/2026-11-29-treppmann-de-lab-content.md. Claims registered in brand/CLAIMS.md #25–#31.
+// Labor / Lab: own builds, framed as business value. Facts and file:line sources:
+// my-cv-tailor/data/positioning/2026-11-29-treppmann-de-lab-content.md. Claims registered in brand/CLAIMS.md #25–#30.
 type LabEntry = {
+  kicker: string;
   title: string;
-  subtitle: string;
-  does: string;
-  worked: string;
-  change?: string;
+  problem: string;
+  solution: string;
+  value: string;
   tags: string[];
   status: string;
   link?: { href: string; label: string };
@@ -16,7 +16,7 @@ type LabContent = {
   label: string;
   title: string;
   intro: string;
-  headings: { does: string; worked: string; change: string };
+  headings: { problem: string; solution: string; value: string };
   stats: { value: string; label: string; source: string }[];
   entries: LabEntry[];
 };
@@ -25,39 +25,40 @@ export const labContent: Record<'de' | 'en', LabContent> = {
   de: {
     nav: 'Labor',
     label: 'Labor',
-    title: 'Selbst gebaut, mit KI',
-    intro: 'Hier stehen Werkzeuge, die ich selbst gebaut habe, mit KI und für echte Arbeit. Zu jedem steht, was es tut, was funktioniert hat und was ich heute anders machen würde.',
-    headings: { does: 'Was es tut', worked: 'Was funktioniert hat', change: 'Was ich ändern würde' },
+    title: 'Weniger Risiko. Weniger Handarbeit. Schneller am Markt.',
+    intro: 'Drei Dinge, die ich gebaut habe. Jedes löst ein Problem, das fast jedes Unternehmen kennt, und jedes zeigt, was KI im Betrieb bringen kann, wenn man sie richtig einsetzt.',
+    headings: { problem: 'Das Problem', solution: 'Die Lösung', value: 'Was es dem Unternehmen bringt' },
     stats: [
-      { value: '2.195', label: 'automatische Tests bei jeder App-Änderung', source: 'Bibel-TV-Apps, eigene Auswertung' },
-      { value: '18', label: 'echte Fehler aufgehalten, in 100 Prüfläufen', source: 'eigene Auswertung von 100 Prüfläufen' },
-      { value: '11.405', label: 'Videoausschnitte automatisch erzeugt', source: 'Stand 9. Oktober 2026' },
+      { value: '18', label: 'echte Fehler gestoppt, bevor sie in die App kamen', source: 'eigene Auswertung von 100 Prüfläufen' },
+      { value: '2.195', label: 'automatische Prüfungen bei jeder Änderung', source: 'neue Bibel-TV-Apps' },
+      { value: '11.405', label: 'Videoausschnitte ohne Handarbeit erschlossen', source: 'aus 3.504 Videos, Stand 9. Oktober 2026' },
     ],
     entries: [
       {
-        title: 'Die KI schreibt den Code. Die Tests entscheiden.',
-        subtitle: 'Eine automatische Qualitätsprüfung für die neuen iOS- und Android-Apps von Bibel TV',
-        does: 'Bei jeder Änderung an den Apps laufen automatisch 2.195 Tests: Einzeltests, Prüfungen gegen aufgezeichnete Antworten der angebundenen Schnittstellen und Bildschirmvergleiche. Dazu kommen Abläufe, die auf dem simulierten Gerät durch die App tippen wie ein Mensch, auf Android und iOS mit derselben Beschreibung. Gebaut habe ich die Prüfung selbst, mit KI-Programmierwerkzeugen.',
-        worked: 'Ich habe 100 Prüfläufe ausgewertet: Die Prüfungen haben 18 echte Fehler aufgehalten. Zur Gegenprobe habe ich sechs Arten von Fehlern absichtlich eingebaut; auf Android hat jede die Prüfung rot gemacht. Und sie ist schnell genug für jeden Tag: rund zwei Minuten auf Android, rund 75 Sekunden auf iOS.',
-        change: 'Früher eine Vorher-Messung anlegen. Ob es weniger Fehler im Betrieb gibt oder schnellere Veröffentlichungen, kann ich ohne Vergleich nicht sagen.',
-        tags: ['KI-Coding-Agenten', 'Testautomatisierung', 'CI', 'iOS', 'Android'],
+        kicker: 'Weniger Risiko',
+        title: 'KI-Code, dem man vertrauen kann',
+        problem: 'KI schreibt Code in Minuten. Aber wer prüft, ob er stimmt? Ohne Prüfung wird schnelle Entwicklung zum Risiko für Kunden und Marke.',
+        solution: 'Für die neuen iOS- und Android-Apps von Bibel TV habe ich eine automatische Qualitätsprüfung gebaut: Bei jeder Änderung laufen 2.195 Tests, bis hin zu Abläufen, die wie ein Mensch durch die App tippen.',
+        value: 'In 100 ausgewerteten Prüfläufen hat sie 18 echte Fehler gestoppt, bevor sie in die App kamen. Sie dauert rund zwei Minuten, läuft also bei jeder Änderung mit. So kann ein kleines Team mit KI schnell bauen, ohne die Qualität dem Zufall zu überlassen.',
+        tags: ['Qualitätssicherung', 'KI-Entwicklung', 'iOS', 'Android'],
         status: 'Intern · Apps in interner Prüfung',
       },
       {
-        title: 'Ein Videoarchiv, das sich selbst erschließt',
-        subtitle: 'Eine n8n-Pipeline, die Predigtvideos in durchsuchbare, verlinkte Ausschnitte zerlegt, für eine KI-Studienbibel-App für Bibel TV',
-        does: 'Die Pipeline holt ein Video, erstellt ein Transkript und speichert es mit Zeitmarken in der Datenbank. Daraus leitet sie Ausschnitte zu Bibelstellen, Kapiteln und Themen ab und stellt sie dem Chat der App zur Verfügung. Neue Videos laufen ohne Zutun durch: nachts der Import, alle 15 Minuten die Auswertung. Die Abläufe in n8n habe ich mit KI-Agenten erzeugt und dann im Betrieb getestet und verbessert.',
-        worked: 'Eine zerbrechliche Altkette aus HTML-Formatierung, Dateikopien und Tabellenpflege habe ich aus dem kritischen Pfad genommen; das Transkript geht direkt in die Datenbank. Den Text eines Ausschnitts erzeugt die Pipeline aus den gespeicherten Transkript-Abschnitten, statt ihn vom Modell schreiben zu lassen. Modellnutzung und geschätzte Kosten werden bei jeder Auswertung mitgeschrieben. Stand 9. Oktober 2026: 11.405 Ausschnitte aus 3.504 Videos.',
-        change: 'Früher vom Video selbst ausgehen statt nur vom Transkript. Die zweite Version, die das Video analysiert, findet einen sinnvolleren Startpunkt für einen Ausschnitt; sie ist noch in Arbeit.',
-        tags: ['n8n', 'Postgres', 'Whisper', 'Embeddings', 'KI-Agenten'],
+        kicker: 'Weniger Handarbeit',
+        title: 'Ein Archiv, das von selbst Wert erzeugt',
+        problem: 'Viele Unternehmen sitzen auf Jahren an Inhalten: Videos, Dokumente, Protokolle. Sie zu erschließen ist Handarbeit, also passiert es nicht, und das Wissen bleibt liegen.',
+        solution: 'Für eine KI-Studienbibel-App für Bibel TV habe ich einen automatischen Ablauf in n8n gebaut: Er macht aus jedem Video ein Transkript mit Zeitmarken und daraus Ausschnitte zu Themen und Stellen, die der Chat der App nutzen kann. Neue Videos laufen ohne Zutun durch.',
+        value: 'Aus 3.504 Videos wurden 11.405 auffindbare Ausschnitte (Stand 9. Oktober 2026). Der Text kommt aus dem Transkript, nicht aus der Fantasie des Modells, und die Kosten jedes Laufs werden mitgeschrieben. Ein Archiv wird so zu Produktinhalt, ohne dass jemand es pflegen muss.',
+        tags: ['Automatisierung', 'n8n', 'Wissenserschließung', 'Kostenkontrolle'],
         status: 'Intern · App nicht veröffentlicht',
       },
       {
-        title: 'Von der Idee bis in den App Store, mit KI gebaut',
-        subtitle: 'Selah – Mindful Transitions, eine Mac-App für kurze Übergänge zwischen Terminen',
-        does: 'Selah führt in 60 bis 90 Sekunden durch einen strukturierten Übergang zwischen zwei Meetings, damit Sie im nächsten Gespräch ankommen, statt das letzte mitzunehmen. Ich habe die App entworfen und mit KI-Agenten gebaut, einschließlich eigener Änderungen am Code, die bis in die veröffentlichte Version gingen.',
-        worked: 'Die App ist im Mac App Store erhältlich. Die ganze Kette lag bei mir: Gestaltung, Entwicklung, App-Icon, Store-Bilder und Markteinführung.',
-        tags: ['macOS', 'KI-Agenten', 'App Store'],
+        kicker: 'Schneller am Markt',
+        title: 'Von der Idee bis in den App Store',
+        problem: 'Neue Produktideen sterben oft in der Warteschlange: Konzept, Agentur, Budgetrunde. Bis etwas Echtes vor Nutzern steht, vergehen Monate.',
+        solution: 'Selah – Mindful Transitions ist eine Mac-App für kurze Übergänge zwischen Terminen. Ich habe sie entworfen und mit KI-Agenten gebaut, von der Gestaltung über die Entwicklung bis zum Store-Auftritt.',
+        value: 'Eine Person hat eine Idee bis in den Mac App Store gebracht. Für Unternehmen heißt das: Ideen lassen sich mit echten Nutzern testen, bevor ein großes Budget fließt.',
+        tags: ['Produktentwicklung', 'macOS', 'App Store'],
         status: 'Live',
         link: { href: 'https://apps.apple.com/app/selah-mindful-transitions/id6748382447?mt=12', label: 'Im Mac App Store ansehen' },
       },
@@ -66,39 +67,40 @@ export const labContent: Record<'de' | 'en', LabContent> = {
   en: {
     nav: 'Lab',
     label: 'Lab',
-    title: 'Built by me, with AI',
-    intro: "These are tools I built myself, with AI and for real work. Each one says what it does, what worked and what I'd do differently today.",
-    headings: { does: 'What it does', worked: 'What worked', change: "What I'd change" },
+    title: 'Less risk. Less manual work. Faster to market.',
+    intro: 'Three things I built. Each solves a problem almost every company knows, and each shows what AI can do in day-to-day operations when it is put to work properly.',
+    headings: { problem: 'The problem', solution: 'The solution', value: 'What it gets the company' },
     stats: [
-      { value: '2,195', label: 'automated tests on every app change', source: 'Bibel TV apps, own review' },
-      { value: '18', label: 'real defects stopped, in 100 CI runs', source: 'own review of 100 CI runs' },
-      { value: '11,405', label: 'video clips generated automatically', source: 'as of October 9, 2026' },
+      { value: '18', label: 'real defects stopped before they reached the app', source: 'own review of 100 CI runs' },
+      { value: '2,195', label: 'automated checks on every change', source: "Bibel TV's new apps" },
+      { value: '11,405', label: 'video clips indexed without manual work', source: 'from 3,504 videos, as of October 9, 2026' },
     ],
     entries: [
       {
-        title: 'The AI writes the code. The tests decide.',
-        subtitle: "An automated quality gate for Bibel TV's new iOS and Android apps",
-        does: 'Every change to the apps automatically runs 2,195 tests: unit tests, contract tests against recorded responses from the connected APIs, and snapshot tests. On top of that, device flows tap through the app on the emulator and simulator like a person would, with the same script on Android and iOS. I built the gate myself, with AI coding agents.',
-        worked: 'I reviewed 100 CI runs: the gates stopped 18 real defects. As a cross-check I planted six fault types on purpose; on Android each one turned the gate red. And it is fast enough for daily use: about two minutes on Android, about 75 seconds on iOS.',
-        change: "Set up a before-measurement earlier. Without a baseline I can't say whether there are fewer production defects or faster releases.",
-        tags: ['AI coding agents', 'Test automation', 'CI', 'iOS', 'Android'],
+        kicker: 'Less risk',
+        title: 'AI-written code you can trust',
+        problem: 'AI writes code in minutes. But who checks that it is right? Without checks, fast development becomes a risk to customers and the brand.',
+        solution: "For Bibel TV's new iOS and Android apps I built an automated quality gate: every change runs 2,195 tests, up to device flows that tap through the app like a person would.",
+        value: 'In 100 reviewed CI runs it stopped 18 real defects before they reached the app. It takes about two minutes, so it runs on every change. A small team can build fast with AI without leaving quality to chance.',
+        tags: ['Quality assurance', 'AI development', 'iOS', 'Android'],
         status: 'Internal · apps in internal review',
       },
       {
-        title: 'A video archive that indexes itself',
-        subtitle: 'An n8n pipeline that turns sermon videos into searchable, linked clips, for an AI Bible study app for Bibel TV',
-        does: "The pipeline fetches a video, creates a transcript and stores it with timestamps in the database. From that it derives clips tied to Bible passages, chapters and topics, and makes them available to the app's chat. New videos go through without anyone starting it: a nightly import, and processing every 15 minutes. I generated the n8n workflows with AI agents, then live-tested and iterated them.",
-        worked: "I took a fragile legacy chain of HTML formatting, file copies and spreadsheet tracking out of the critical path; the transcript goes straight to the database. The pipeline builds each clip's text from the stored transcript segments instead of asking the model to write it. Model usage and estimated cost are logged with every run. As of October 9, 2026: 11,405 clips from 3,504 videos.",
-        change: 'Start from the video itself earlier, not only the transcript. The second version, which analyzes the video, finds a more meaningful start point for a clip; it is still in progress.',
-        tags: ['n8n', 'Postgres', 'Whisper', 'Embeddings', 'AI agents'],
+        kicker: 'Less manual work',
+        title: 'An archive that creates value on its own',
+        problem: 'Many companies sit on years of content: videos, documents, minutes. Indexing it is manual work, so it never happens, and the knowledge stays buried.',
+        solution: "For an AI Bible study app for Bibel TV I built an automated n8n workflow: it turns every video into a timestamped transcript, and that into clips by topic and passage the app's chat can use. New videos go through without anyone starting it.",
+        value: "3,504 videos became 11,405 findable clips (as of October 9, 2026). The text comes from the transcript, not from the model's imagination, and the cost of every run is logged. An archive becomes product content without anyone having to maintain it.",
+        tags: ['Automation', 'n8n', 'Knowledge indexing', 'Cost control'],
         status: 'Internal · app not released',
       },
       {
-        title: 'From idea to the App Store, built with AI',
-        subtitle: 'Selah – Mindful Transitions, a Mac app for short transitions between meetings',
-        does: 'Selah guides you through a structured 60–90 second transition between meetings, so you arrive present instead of carrying the last conversation into the next one. I designed the app and built it with AI agents, including my own code changes that went into the released version.',
-        worked: 'The app is on the Mac App Store. The whole chain was mine: design, development, app icon, store screenshots and launch.',
-        tags: ['macOS', 'AI agents', 'App Store'],
+        kicker: 'Faster to market',
+        title: 'From idea to the App Store',
+        problem: 'New product ideas often die in the queue: concept, agency, budget round. Months pass before anything real is in front of users.',
+        solution: 'Selah – Mindful Transitions is a Mac app for short transitions between meetings. I designed it and built it with AI agents, from design and development to the store listing.',
+        value: 'One person took an idea all the way to the Mac App Store. For companies that means ideas can be tested with real users before a big budget is committed.',
+        tags: ['Product development', 'macOS', 'App Store'],
         status: 'Live',
         link: { href: 'https://apps.apple.com/app/selah-mindful-transitions/id6748382447?mt=12', label: 'View on the Mac App Store' },
       },

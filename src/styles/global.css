@@ -1197,3 +1197,4 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
   .lab-stats, .lab-grid { grid-template-columns: 1fr; }
   .lab-card, .lab-card + .lab-card { padding: 1.5rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
 }
+.lab-value { font-weight: 500; }

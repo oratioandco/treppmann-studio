@@ -36,7 +36,6 @@ not in this table does not go into a post, deck, video, print-out or page.** The
 | 28 | Clip text built from stored transcript segments, not written by the model; model usage and estimated cost logged per run; legacy chain removed from critical path | bibeltv-vsb-n8n-sermon-pipeline.md:31-49 | yes | Tobias | yes (Lab) |
 | 29 | 11,405 clips from 3,504 videos, as of 9 Oct 2026 | verification-log 2026-10-12-sermon-pipeline-scale-and-the-start-point.md:19-23 | yes, dated | Tobias | yes — always with the date; never "transcribed 3,504 videos" |
 | 30 | Selah – Mindful Transitions: Mac app on the Mac App Store, designed and built by Tobias with AI agents, incl. his own code changes in the released version; design, icon, store images, launch his | data/projects/selah-app-indie-development.md:14-38; verification-log 2026-10-01-superhuman-production-prs.md:10-26 | yes | Tobias | yes (Lab) — no user/download numbers |
-| 31 | Lab "What I'd change" lines (quality gate: baseline earlier; pipeline: start from the video earlier) | derived from recorded limits (2026-11-21…:39,49; 2026-08-25…:29-33) | **pending Tobias's confirmation** | Tobias | **not until confirmed** |
 
 ## Never
 
