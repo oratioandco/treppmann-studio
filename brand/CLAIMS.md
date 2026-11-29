@@ -30,6 +30,13 @@ not in this table does not go into a post, deck, video, print-out or page.** The
 | 22 | First cycle usually about 90 days, depending on approvals | method, his framing | promise style | Tobias | yes — "meist", "rund"; never a guarantee |
 | 23 | Formats: project, interim mandate (2–3 days/week, from 3 months), permanent role, guidance and sparring | site | yes | Tobias | yes — secondary-employment clause cleared (2026-10-19) |
 | 24 | Keynote "Missional by Design – Startup & Innovation for the Church", ICCM Europe, Brussels, 2023 | CT keynote entry | yes | Tobias | yes |
+| 25 | Bibel TV apps: automated quality gate built by Tobias with AI coding agents; 2,195 tests on every change (unit, contract, snapshot, device flows on Android and iOS) | my-cv-tailor verification-log 2026-11-21-bibeltv-quality-pipeline.md:8-25 | yes | Tobias | yes (Lab) — apps "in internal review", never "launched" |
+| 26 | Review of 100 CI runs: gates stopped 18 real defects; six seeded fault types each turned the Android gate red; ~2 min Android, ~75 s iOS | same file :31-35 | yes | Tobias | yes (Lab) — "on Android" for seeded faults; no false-alarm count |
+| 27 | n8n pipeline for an AI Bible study app for Bibel TV: transcript with timestamps to database, clips to passages/chapters/topics, nightly import, processing every 15 min; workflows generated with AI agents, then tested and iterated by him | my-cv-tailor data/projects/bibeltv-vsb-n8n-sermon-pipeline.md:24-28, :89-92; verification-log 2026-10-12…:40-44 | yes (as of Oct 2026) | Tobias | yes (Lab) — app stays unnamed, not released |
+| 28 | Clip text built from stored transcript segments, not written by the model; model usage and estimated cost logged per run; legacy chain removed from critical path | bibeltv-vsb-n8n-sermon-pipeline.md:31-49 | yes | Tobias | yes (Lab) |
+| 29 | 11,405 clips from 3,504 videos, as of 9 Oct 2026 | verification-log 2026-10-12-sermon-pipeline-scale-and-the-start-point.md:19-23 | yes, dated | Tobias | yes — always with the date; never "transcribed 3,504 videos" |
+| 30 | Selah – Mindful Transitions: Mac app on the Mac App Store, designed and built by Tobias with AI agents, incl. his own code changes in the released version; design, icon, store images, launch his | data/projects/selah-app-indie-development.md:14-38; verification-log 2026-10-01-superhuman-production-prs.md:10-26 | yes | Tobias | yes (Lab) — no user/download numbers |
+| 31 | Lab "What I'd change" lines (quality gate: baseline earlier; pipeline: start from the video earlier) | derived from recorded limits (2026-11-21…:39,49; 2026-08-25…:29-33) | **pending Tobias's confirmation** | Tobias | **not until confirmed** |
 
 ## Never
 
