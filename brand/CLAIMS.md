@@ -28,7 +28,7 @@ not in this table does not go into a post, deck, video, print-out or page.** The
 | 20 | Report draws on 187 podcast episodes (AI FIRST 106, Venture AI 37, KI & Tonic 44) and five studies | report method section | yes | Tobias | yes — "episodes", never "conversations he held" |
 | 21 | Lauda expects €1.62 m a year net of costs from its AI projects | AI FIRST ep. 20 (Lauda's own figure) | as stated by Lauda | Lauda | yes, attributed |
 | 22 | First cycle usually about 90 days, depending on approvals | method, his framing | promise style | Tobias | yes — "meist", "rund"; never a guarantee |
-| 23 | Formats: project, interim mandate (2–3 days/week, from 3 months), permanent role, guidance and sparring | site | yes | Tobias | yes — secondary-employment clause cleared (2026-10-19) |
+| 23 | Formats: project, interim mandate (2–3 days/week, from 3 months), guidance and sparring; permanent role only in the FAQ (removed as a format 2026-11-29) | site | yes | Tobias | yes — secondary-employment clause cleared (2026-10-19) |
 | 24 | Keynote "Missional by Design – Startup & Innovation for the Church", ICCM Europe, Brussels, 2023 | CT keynote entry | yes | Tobias | yes |
 | 25 | Bibel TV apps: automated quality gate built by Tobias with AI coding agents; 2,195 tests on every change (unit, contract, snapshot, device flows on Android and iOS) | my-cv-tailor verification-log 2026-11-21-bibeltv-quality-pipeline.md:8-25 | yes | Tobias | yes (Lab) — apps "in internal review", never "launched" |
 | 26 | Review of 100 CI runs: gates stopped 18 real defects; six seeded fault types each turned the Android gate red; ~2 min Android, ~75 s iOS | same file :31-35 | yes | Tobias | yes (Lab) — "on Android" for seeded faults; no false-alarm count |

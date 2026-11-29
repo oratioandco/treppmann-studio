@@ -20,7 +20,7 @@ export const aiLeadershipContent = {
     jobTitle: 'KI-Transformation für den Mittelstand',
     nav: { needs: 'Ausgangslage', proof: 'Beispiele', plan: '90 Tage', formats: 'Zusammenarbeit', about: 'Über mich', contact: 'Kontakt' },
     hero: {
-      kicker: 'KI-Verantwortung für Mittelstand und Scale-ups – als Projekt, auf Zeit oder fest',
+      kicker: 'KI-Verantwortung für Mittelstand und Scale-ups – als Projekt oder auf Zeit',
       title: 'Mit KI mehr schaffen, ohne dass der Aufwand mitwächst.',
       intro: 'Ich helfe mittelständischen Unternehmen, ihre Abläufe mit KI zu verbessern. Mit Ihren Teams schaue ich zuerst auf die tatsächliche Arbeit: Wo entstehen Wartezeiten, Rückfragen und Routine? Dann bauen wir den passenden Prozess um. Das Ziel: mehr Kapazität für Kunden und Wachstum. Nach rund 90 Tagen messen wir, was sich verbessert hat.',
       audience: 'Betriebsrat und Datenschutz sitzen von Anfang an mit am Tisch.',
@@ -234,7 +234,7 @@ export const aiLeadershipContent = {
     jobTitle: 'AI transformation lead',
     nav: { needs: 'Situation', proof: 'Examples', plan: '90 days', formats: 'Working together', about: 'About', contact: 'Contact' },
     hero: {
-      kicker: 'AI ownership for mid-sized companies and scale-ups—as a project, interim, or permanent',
+      kicker: 'AI ownership for mid-sized companies and scale-ups—as a project or interim',
       title: 'Get more done with AI without growing the workload.',
       intro: 'I help mid-sized companies improve their workflows with AI. With your teams, I start with the actual work: where do delays, follow-up questions, and routine tasks take up time? Then we redesign the right process. The goal: more capacity for customers and growth. After about 90 days, we measure what has improved.',
       audience: 'The works council and data protection have a seat at the table from day one.',
