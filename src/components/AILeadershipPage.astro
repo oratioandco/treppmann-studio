@@ -218,20 +218,16 @@ const structuredData = {
           <p class="section-label">{lab.label}</p>
           <div><h2>{lab.title}</h2><p class="lead">{lab.intro}</p></div>
         </div>
-        <dl class="section-shell lab-stats" data-reveal data-stagger>
-          {lab.stats.map((s, i) => (
-            <div style={`--i:${i}`}><dt>{s.value}</dt><dd>{s.label}<small>{s.source}</small></dd></div>
-          ))}
-        </dl>
         <div class="section-shell lab-grid" data-reveal data-stagger>
           {lab.entries.map((e, i) => (
             <article class="lab-card" style={`--i:${i}`}>
-              <p class="lab-status"><strong>{e.kicker}</strong> · {e.status}</p>
+              <p class="lab-kicker">{e.kicker}</p>
+              <figure class={`collage-object shape-${e.shape}`} aria-hidden="true"><img src={`/images/collage/${e.image}.webp`} alt="" loading="lazy" /></figure>
               <h3>{e.title}</h3>
-              <h4>{lab.headings.problem}</h4><p>{e.problem}</p>
-              <h4>{lab.headings.solution}</h4><p>{e.solution}</p>
-              <h4>{lab.headings.value}</h4><p class="lab-value">{e.value}</p>
-              <ul class="lab-tags">{e.tags.map((t) => <li>{t}</li>)}</ul>
+              <p class="lab-problem">{e.problem}</p>
+              <ol class="lab-flow">{e.flow.map((step) => <li><span>{step}</span></li>)}</ol>
+              <p class="lab-built">{e.built}</p>
+              <div class="lab-proof"><strong>{e.proof}</strong><span>{e.proofSource}</span></div>
               {e.link && <a class="proof-link" href={e.link.href} rel="noopener">{e.link.label}<span aria-hidden="true"> →</span></a>}
             </article>
           ))}
