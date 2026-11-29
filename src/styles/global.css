@@ -1217,7 +1217,7 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
 @media (max-width: 900px) { .about-stage { margin-bottom: 1.6rem; } .about-stage figcaption { bottom: -1.6rem; } }
 
 /* Labor / Lab (treppmann.de only) */
-.lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
 .lab-card { padding: 1.5rem 2rem 2rem 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 .lab-card + .lab-card { padding-left: 2rem; }
 .lab-card:last-child { border-right: 0; }
@@ -1234,7 +1234,9 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
 .lab-proof { margin-top: auto; border-top: 1px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: .35rem; }
 .lab-proof strong { font-size: 1.35rem; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; }
 .lab-proof span { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
-.lab-card .proof-link { margin-top: 1rem; }
+.lab-cta { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.lab-cta p { margin: 0; font-weight: 500; }
+.lab-cta .proof-link { margin: 0; }
 @media (max-width: 900px) {
   .lab-grid { grid-template-columns: 1fr; }
   .lab-card, .lab-card + .lab-card { padding: 1.5rem 0 2rem; border-right: 0; border-bottom: 1px solid var(--line); }

@@ -221,7 +221,7 @@ const structuredData = {
               <ol class="lab-flow">{e.flow.map((step) => <li><span>{step}</span></li>)}</ol>
               <p class="lab-built">{e.built}</p>
               <div class="lab-proof"><strong>{e.proof}</strong><span>{e.proofSource}</span></div>
-              {e.link && <a class="proof-link" href={e.link.href} rel="noopener">{e.link.label}<span aria-hidden="true"> →</span></a>}
+              <div class="lab-cta"><p>{e.question}</p><a class="proof-link" href="#contact">{e.cta}<span aria-hidden="true"> →</span></a></div>
             </article>
           ))}
         </div>
