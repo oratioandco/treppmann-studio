@@ -1,11 +1,10 @@
 ---
 import Layout from '../../../../src/layouts/Layout.astro';
 import BarChart from '../../../components/BarChart.astro';
+import { articles, feedLinks } from '../../../articles';
 
-const url = 'https://treppmann.de/en/report/';
+const { url, title, description, datePublished } = articles.boughtIsNotAdopted;
 const deUrl = 'https://treppmann.de/gekauft-ist-nicht-eingefuehrt/';
-const title = 'Bought is not adopted';
-const description = 'More than half of German companies use AI, hardly any get much out of it. An English summary of my report: what current studies and 187 podcast episodes show about why this is rarely about the technology.';
 const bookUrl = 'https://fantastical.app/tobiastreppmann';
 const bitkom = 'https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI';
 const structuredData = {
@@ -14,13 +13,13 @@ const structuredData = {
   headline: `${title} (summary)`,
   description,
   inLanguage: 'en',
-  datePublished: '2026-10-19',
+  datePublished,
   author: { '@type': 'Person', name: 'Tobias Treppmann', url: 'https://treppmann.de/en/' },
   mainEntityOfPage: url,
 };
 ---
 
-<Layout lang="en" title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={deUrl} alternateEn={url} alternateDefault={deUrl} image="https://treppmann.de/images/tobias-treppmann.jpg" structuredData={structuredData}>
+<Layout lang="en" title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={deUrl} alternateEn={url} alternateDefault={deUrl} image="https://treppmann.de/images/tobias-treppmann.jpg" structuredData={structuredData} feeds={feedLinks('en')}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar leadership-topbar">
     <a class="brand" href="/en/" aria-label="Tobias Treppmann – home">

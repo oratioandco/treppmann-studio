@@ -2,10 +2,9 @@
 import Layout from '../../../src/layouts/Layout.astro';
 import ReportGate from '../../components/ReportGate.astro';
 import BarChart from '../../components/BarChart.astro';
+import { articles, feedLinks } from '../../articles';
 
-const url = 'https://treppmann.de/gekauft-ist-nicht-eingefuehrt/';
-const title = 'Gekauft ist nicht eingeführt';
-const description = 'Mehr als die Hälfte der deutschen Unternehmen nutzt KI, kaum eines schöpft sie aus. Was aktuelle Studien und 187 Podcastfolgen darüber zeigen, warum das selten an der Technik liegt.';
+const { url, title, description, datePublished } = articles.gekauftIstNichtEingefuehrt;
 const bookUrl = 'https://fantastical.app/tobiastreppmann';
 const structuredData = {
   '@context': 'https://schema.org',
@@ -13,13 +12,13 @@ const structuredData = {
   headline: title,
   description,
   inLanguage: 'de-DE',
-  datePublished: '2026-10-17',
+  datePublished,
   author: { '@type': 'Person', name: 'Tobias Treppmann', url: 'https://treppmann.de/' },
   mainEntityOfPage: url,
 };
 ---
 
-<Layout lang="de-DE" title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={url} alternateEn="https://treppmann.de/en/report/" alternateDefault={url} image="https://treppmann.de/images/tobias-treppmann.jpg" structuredData={structuredData}>
+<Layout lang="de-DE" title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={url} alternateEn="https://treppmann.de/en/report/" alternateDefault={url} image="https://treppmann.de/images/tobias-treppmann.jpg" structuredData={structuredData} feeds={feedLinks('de')}>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="topbar leadership-topbar">
     <a class="brand" href="/" aria-label="Tobias Treppmann – Startseite">
