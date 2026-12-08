@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import type { Locale } from '../data';
 import { aiLeadershipContent } from '../aiLeadershipData';
 import { labContent } from '../../src-personal/labData';
+import { feedLinks } from '../../src-personal/articles';
 
 interface Props { locale: Locale; site?: 'studio' | 'personal' }
 const { locale, site = 'studio' } = Astro.props;
@@ -54,6 +55,7 @@ const structuredData = {
   alternateDefault={isPersonal ? personalDe : alternateEn}
   image="https://treppmann.de/images/tobias-treppmann.jpg"
   structuredData={structuredData}
+  feeds={isPersonal ? feedLinks(locale === 'en' ? 'en' : 'de') : []}
 >
   <a class="skip-link" href="#main">{c.skip}</a>
   <header class="topbar leadership-topbar">
