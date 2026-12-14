@@ -1,0 +1,39 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+---
+<LegalPage title="Inbox Layer" description="Datenschutzhinweise zu Inbox Layer, einem privaten Werkzeug zum Sortieren der eigenen E-Mails" path="/inbox-layer/">
+  <h1>Inbox Layer</h1>
+
+  <p>Inbox Layer ist ein privates Werkzeug von Tobias Treppmann. Es sortiert E-Mails aus seinen eigenen Postfächern und aus denen seiner Haushaltsmitglieder vor und macht Vorschläge für Aufgaben und Termine. Es ist kein öffentliches Produkt: Andere Personen können sich nicht anmelden, und es gibt keine Registrierung.</p>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>Tobias Treppmann, Lückstraße 74, 10317 Berlin, Deutschland<br />E-Mail: <a href="mailto:tobias@treppmann.de">tobias@treppmann.de</a></p>
+
+  <h2>2. Zugriff auf Google-Konten</h2>
+  <p>Inbox Layer greift nur auf Google-Konten zu, deren Inhaber dem Zugriff ausdrücklich zugestimmt haben. Dafür nutzt es zwei Berechtigungen:</p>
+  <ul>
+    <li><strong>Gmail (gmail.modify):</strong> E-Mails lesen, Labels setzen und E-Mails verschieben, etwa ins Archiv oder in den Papierkorb. Inbox Layer versendet keine E-Mails; der Code enthält keine Versandfunktion.</li>
+    <li><strong>Google Kalender (calendar.events):</strong> Termine lesen, anlegen, ändern und löschen. Jede Änderung muss vorher von Tobias Treppmann ausdrücklich freigegeben werden. Einladungen an andere Personen verschickt Inbox Layer nicht.</li>
+  </ul>
+  <p>Die Berechtigung lässt sich jederzeit in den Sicherheitseinstellungen des Google-Kontos widerrufen.</p>
+
+  <h2>3. Welche Daten gespeichert werden</h2>
+  <p>Gespeichert werden die Metadaten jeder E-Mail (Absender, Empfänger, Betreff, Datum, Ordner und Labels) und ein Textauszug von höchstens 2.000 Zeichen. Der vollständige Inhalt und die Anhänge bleiben im Postfach. Die Zugangsdaten zu den Konten werden verschlüsselt gespeichert (AES-GCM). Sämtliche Daten liegen in einer eigenen Datenbank auf einem Server der Hetzner Online GmbH in Helsinki, Finnland, und damit in der EU.</p>
+
+  <h2>4. Einordnung durch ein Sprachmodell</h2>
+  <p>Um E-Mails einer Kategorie zuzuordnen und die Suche zu ermöglichen, wird der Textauszug über den EU-Endpunkt von Mistral AI (Paris, Frankreich) an ein Sprachmodell übermittelt.</p>
+
+  <h2>5. Benachrichtigungen</h2>
+  <p>Vorschläge, die freigegeben werden müssen, kommen als Nachricht über einen privaten Telegram-Bot, den nur Tobias Treppmann nutzt. Die Nachricht nennt Absender und Betreff der E-Mail sowie den vorgeschlagenen Schritt.</p>
+
+  <h2>6. Zugriff durch eigene KI-Assistenten</h2>
+  <p>Tobias Treppmann kann seinen eigenen KI-Assistenten (etwa Claude von Anthropic oder selbst betriebenen Agenten) über eine Schnittstelle Lesezugriff gewähren. Dabei werden Metadaten und Auszüge einzelner E-Mails an den Anbieter des jeweiligen Sprachmodells übermittelt. Auf welche Postfächer ein Assistent zugreifen darf, wird für jeden Assistenten einzeln festgelegt.</p>
+
+  <h2>7. Kein Verkauf, keine Werbung, kein KI-Training</h2>
+  <p>Inbox Layer verkauft die Daten nicht, nutzt sie nicht für Werbung und verwendet sie nicht zum Training von KI-Modellen. Bei der Nutzung von Daten aus Google-APIs hält sich Inbox Layer an die <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, einschließlich der Anforderungen an die eingeschränkte Nutzung (Limited Use).</p>
+
+  <h2>8. Löschung und Ihre Rechte</h2>
+  <p>Wird ein Konto entfernt oder die Berechtigung widerrufen, werden die gespeicherten Daten dieses Kontos auf eine Anfrage per E-Mail hin gelöscht. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+
+  <p>Stand: Dezember 2026</p>
+</LegalPage>
