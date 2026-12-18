@@ -12,6 +12,7 @@ const lab = isPersonal ? labContent[locale] : undefined;
 const report = 'report' in c ? c.report : undefined;
 const reportHref = report ? (isPersonal ? new URL(report.href).pathname : report.href) : '';
 const checkHref = report ? (isPersonal ? new URL(report.checkHref).pathname : report.checkHref) : '';
+const calcHref = report ? (isPersonal ? new URL(report.calcHref).pathname : report.calcHref) : '';
 const personalDe = 'https://treppmann.de/';
 const personalEn = 'https://treppmann.de/en/';
 const canonical = isPersonal
@@ -300,6 +301,17 @@ const structuredData = {
             <p>{report.reportBody}</p>
             <span class="tool-action">{report.reportAction}<span aria-hidden="true"> →</span></span>
           </a>
+          <a class="tool-card tool-card-wide" href={calcHref} style="--i:2">
+            <div class="tool-visual tool-cross" aria-hidden="true">
+              <svg viewBox="0 0 400 160" preserveAspectRatio="none"><path class="tool-cross-a" d="M0 150 L400 40" /><path class="tool-cross-b" d="M0 100 L400 70" /></svg>
+            </div>
+            <div class="tool-card-text">
+              <p class="tool-meta">{report.calcMeta}</p>
+              <h3>{report.calcTitle}</h3>
+              <p>{report.calcBody}</p>
+              <span class="tool-action">{report.calcAction}<span aria-hidden="true"> →</span></span>
+            </div>
+          </a>
         </div>
       </section>
     )}
@@ -339,7 +351,7 @@ const structuredData = {
     <div class="footer-links">
       <a href={impressumUrl}>{c.footer.impressum}</a>
       <a href={privacyUrl}>{c.footer.privacy}</a>
-      {report && <a href={reportHref}>{report.footer}</a>}{report && <a href={checkHref}>{report.checkFooter}</a>}
+      {report && <a href={reportHref}>{report.footer}</a>}{report && <a href={checkHref}>{report.checkFooter}</a>}{report && <a href={calcHref}>{report.calcFooter}</a>}
       <a href={portfolioUrl}>{c.footer.portfolio}</a>
       <a href={switchPath}>{c.switchLabel}</a>
     </div>
