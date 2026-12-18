@@ -205,7 +205,7 @@ export const aiLeadershipContent = {
       lead: 'Eine KI-Transformation gelingt, wenn Geschäftsführung, Fachbereich und IT dasselbe Ziel verfolgen und die Menschen mitziehen. Dafür bringe ich drei Dinge mit.',
       paragraphs: [
         'Ich habe Produkte und Teams geführt: als Designleiter einer Analytics-Plattform für Banken und Versicherer, im Senior Leadership Team von Ninox und zeitweise als dessen Head of Product.',
-        'Ich baue selbst, bis in den Betrieb. Bevor ich die Videoaufbereitung für die Studienbibel-App automatisiert habe, habe ich einen Teil der Arbeit selbst von Hand gemacht. Meine eigene App Aperto kommt im November in den App Store.',
+        'Ich baue selbst, bis in den Betrieb. Bevor ich die Videoaufbereitung für die Studienbibel-App automatisiert habe, habe ich einen Teil der Arbeit selbst von Hand gemacht. Meine eigene App Aperto ist seit Ende November im App Store.',
         'Und ich weiß, wie Veränderung ankommt. Einem Entwicklungsteam habe ich nutzerzentriertes Arbeiten nähergebracht. Nach knapp einem Jahr fragten die Entwickler von sich aus, ob man das nicht erst mit Nutzern testen sollte.',
         'Ich habe Theologie studiert und einen Master in Leadership gemacht. Dort habe ich gelernt, was mir heute in jedem KI-Projekt hilft: zuhören, Vertrauen aufbauen und Menschen durch Veränderung begleiten. Deshalb erfahre ich in Interviews, wie die Arbeit läuft und wo die Sorgen liegen.',
         'Ob als Berater oder auf Zeit: Die passende Form klären wir im Gespräch.',
@@ -450,7 +450,7 @@ export const aiLeadershipContent = {
       lead: 'An AI transformation works when leadership, the business, and IT pursue the same goal and people come along. For that, I bring three things.',
       paragraphs: [
         'I’ve led products and teams: as design lead of an analytics platform for banks and insurers, on the Senior Leadership Team at Ninox, and for a time as its Head of Product.',
-        'I build myself, all the way to production. Before I automated the video processing for the study Bible app, I did some of that work by hand. My own app, Aperto, is headed to the App Store in November.',
+        'I build myself, all the way to production. Before I automated the video processing for the study Bible app, I did some of that work by hand. My own app, Aperto, has been on the App Store since late November.',
         'And I know how change lands. I introduced human-centered work to an engineering team. After almost a year, the engineers themselves were asking whether they should test with users first.',
         'I studied theology and earned a master’s in leadership. That’s where I learned what helps me in every AI project today: listening, building trust, and guiding people through change. It’s why interviews tell me how the work runs and where the worries are.',
         'Human-centered organizations for human-centered products: as an advisor or interim, we’ll settle the right form in conversation.',
