@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import type { Locale } from '../data';
 import { aiLeadershipContent } from '../aiLeadershipData';
 import { labContent } from '../../src-personal/labData';
-import { feedLinks } from '../../src-personal/articles';
 
 interface Props { locale: Locale; site?: 'studio' | 'personal' }
 const { locale, site = 'studio' } = Astro.props;
@@ -55,7 +54,6 @@ const structuredData = {
   alternateDefault={isPersonal ? personalDe : alternateEn}
   image="https://treppmann.de/images/tobias-treppmann.jpg"
   structuredData={structuredData}
-  feeds={isPersonal ? feedLinks(locale === 'en' ? 'en' : 'de') : []}
 >
   <a class="skip-link" href="#main">{c.skip}</a>
   <header class="topbar leadership-topbar">
@@ -64,12 +62,12 @@ const structuredData = {
     </a>
     <nav aria-label={locale === 'de' ? 'Hauptnavigation' : 'Primary navigation'}>
       <a href="#needs">{c.nav.needs}</a>
+      <a href="#formats">{c.nav.formats}</a>
       <a href="#proof">{c.nav.proof}</a>
       {lab && <a href="#lab">{lab.nav}</a>}
       <a href="#plan">{c.nav.plan}</a>
-      <a href="#formats">{c.nav.formats}</a>
-      {report && <a href="#check">{report.nav}</a>}
       <a href="#about">{c.nav.about}</a>
+      {report && <a href="#check">{report.nav}</a>}
     </nav>
     <div class="topbar-actions">
       <a class="topbar-contact" href="#contact">{c.nav.contact}</a>
@@ -82,34 +80,22 @@ const structuredData = {
       <div class="section-shell leadership-hero-shell">
         <div class="leadership-hero-copy">
           <p class="hero-role">{c.hero.kicker}</p>
-          <h1>{c.hero.title}</h1>
+          <h1>{c.hero.title.split(/(?<=\.) /).map((part) => <span class="hero-title-line">{part} </span>)}</h1>
           <p class="hero-intro">{c.hero.intro}</p>
+          <ul class="hero-roles">{c.hero.roles.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
           <p class="hero-audience">{c.hero.audience}</p>
           <div class="hero-actions leadership-actions">
             <a class="button button-primary" href={c.contact.bookUrl} target="_blank" rel="noopener">{c.hero.primary}</a>
-            <a class="button button-ghost" href="#assessment">{c.hero.secondary}</a>
           </div>
-          <p class="hero-proof"><strong>{c.hero.proofLabel}:</strong> {c.hero.proof}</p>
           {report && (
             <p class="hero-tools">
               <a href={checkHref}><span class="hero-tools-mark" aria-hidden="true"><i></i><i></i><i></i></span>{report.heroCheck}<span aria-hidden="true"> →</span></a>
-              <a href={reportHref}><span class="hero-tools-mark is-report" aria-hidden="true"><i></i><i></i><i></i></span>{report.heroReport}<span aria-hidden="true"> →</span></a>
             </p>
           )}
         </div>
         <figure class="hero-collage">
           <div class="collage-sun" aria-hidden="true"></div>
-          <nav class="collage-steps" aria-label={c.hero.stepsLabel}>
-            <p class="collage-steps-label"><span>{c.hero.stepsLabel}</span> <a href={c.hero.stepsHref}>{c.hero.stepsAction}<span aria-hidden="true"> →</span></a></p>
-            <ol>
-              {c.hero.stages.map((name, i) => (
-                <li style={`--n:${i + 1}`}>
-                  <a href={c.hero.stepsHref}><b>{i + 1}</b><span class="collage-step-name">{name}</span></a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <img class="collage-portrait" src="/images/tobias-treppmann-halftone.webp" alt={c.hero.portraitAlt} width="800" height="830" />
+          <a class="collage-portrait-link" href="#about" aria-label={c.hero.portraitLink}><img class="collage-portrait" src="/images/tobias-treppmann-halftone.webp" alt={c.hero.portraitAlt} width="800" height="830" /></a>
           <p class="collage-ticket" aria-hidden="true">
             <span>{c.hero.ticket[0]}</span>
             <strong>{c.hero.ticket[1]}</strong>
@@ -150,11 +136,7 @@ const structuredData = {
       <div class="section-shell"><p class="needs-closing">{c.needs.closing}</p></div>
     </section>
 
-    <section class="why-section section-dark" aria-labelledby="why-title">
-      <div class="section-shell leadership-heading leadership-heading-dark" data-reveal>
-        <p class="section-label">{c.why.label}</p>
-        <div><h2 id="why-title">{c.why.title}</h2></div>
-      </div>
+    <section class="why-section section-dark" aria-label={c.why.label}>
       <div class="section-shell why-grid" data-reveal data-stagger data-count-group>
         {c.why.items.map(([figure, text, source, url], i) => (
           <article style={`--i:${i}`}>
@@ -164,6 +146,133 @@ const structuredData = {
           </article>
         ))}
       </div>
+    </section>
+
+    <section class="engagements-section section-light" id="formats">
+      <div class="section-shell leadership-heading" data-reveal>
+        <p class="section-label">{c.formats.label}</p>
+        <div><h2>{c.formats.title}</h2><p class="lead">{c.formats.intro}</p></div>
+      </div>
+      <div class="section-shell role-list" data-reveal data-stagger>
+        {c.formats.items.map((item, i) => (
+          <article id={item.id} style={`--i:${i}`}>
+            <div class="role-head">
+              <h3>{item.title}</h3>
+              <p class="role-situation">{item.situation}</p>
+            </div>
+            <div class="role-body">
+              <p class="engagement-meta">{item.meta}</p>
+              <p>{item.body}</p>
+              {'proof' in item && <p class="role-proof">{item.proof}</p>}
+              {'includes' in item && <ul class="engagement-includes">{item.includes.map((x) => <li>{x}</li>)}</ul>}
+              {'note' in item && <p class="engagement-note">{item.note}</p>}
+              <div class="engagement-links">
+                <a href={mail(item.subject)}>{item.action}<span aria-hidden="true"> →</span></a>
+                {'booking' in item && <a href={c.contact.bookUrl} target="_blank" rel="noopener">{item.booking}<span aria-hidden="true"> ↗</span></a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="section-shell requirements">
+        <div>
+          <h3>{c.formats.requirements.title}</h3>
+          <figure class="collage-object collage-object-small shape-circle" aria-hidden="true"><img src="/images/collage/stamp.webp" alt="" loading="lazy" /></figure>
+        </div>
+        <ul>{c.formats.requirements.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="section-shell section-cta">
+        <a class="button button-ink" href={c.contact.bookUrl} target="_blank" rel="noopener">{c.contact.book}<span aria-hidden="true"> ↗︎</span></a>
+      </div>
+    </section>
+
+    <section class="proof-section section-paper" id="proof">
+      <div class="section-shell leadership-heading" data-reveal>
+        <p class="section-label">{c.proof.label}</p>
+        <div><h2>{c.proof.title}</h2></div>
+      </div>
+      <div class="section-shell compact-proof-grid" data-reveal data-stagger>
+        {c.proof.cases.map((item, i) => (
+          <article class="compact-proof-card" style={`--i:${i}`}>
+            <div class="proof-context"><p>{item.context}{'role' in item && <span class="proof-role">{item.role}</span>}</p></div>
+            <figure class={`collage-object shape-${['arch', 'circle', 'square', 'circle'][i]}`} aria-hidden="true"><img src={`/images/collage/${['letters', 'hands', 'blocks', 'envelope'][i]}.webp`} alt="" loading="lazy" /></figure>
+            <h3>{item.title}</h3>
+            <p class="proof-body">{item.body}</p>
+            <div class="proof-result"><strong>{item.fact}</strong><span>{item.factLabel}</span></div>
+            {'href' in item && <a class="proof-link" href={isPersonal ? new URL(item.href).pathname : item.href}>{item.link}<span aria-hidden="true"> →</span></a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {lab && (
+      <section class="lab-section section-light" id="lab">
+        <div class="section-shell leadership-heading" data-reveal>
+          <p class="section-label">{lab.label}</p>
+          <div><h2>{lab.title}</h2><p class="lead">{lab.intro}</p></div>
+        </div>
+        <div class="section-shell lab-grid" data-reveal data-stagger>
+          {lab.entries.map((e, i) => (
+            <article class="lab-card" style={`--i:${i}`}>
+              <p class="lab-kicker">{e.kicker}</p>
+              <figure class={`collage-object shape-${e.shape}`} aria-hidden="true"><img src={`/images/collage/${e.image}.webp`} alt="" loading="lazy" /></figure>
+              <h3>{e.title}</h3>
+              <p class="lab-problem">{e.problem}</p>
+              <ol class="lab-flow">{e.flow.map((step) => <li><span>{step}</span></li>)}</ol>
+              <p class="lab-built">{e.built}</p>
+              <div class="lab-proof"><strong>{e.proof}</strong><span>{e.proofSource}</span></div>
+              <div class="lab-cta"><p>{e.question}</p><a class="proof-link" href="#contact">{e.cta}<span aria-hidden="true"> →</span></a></div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="method-section section-dark" id="plan">
+      <div class="section-shell leadership-heading leadership-heading-dark" data-reveal>
+        <p class="section-label">{c.plan.label}</p>
+        <div><h2>{c.plan.title}</h2><p class="lead">{c.plan.body}</p></div>
+      </div>
+      <ol class="section-shell method-path" data-reveal data-stagger data-steps>
+        {c.plan.steps.map(([when, title, body], i) => (
+          <li style={`--i:${i}`}>
+            <figure class={`collage-object method-object shape-${['circle', 'arch', 'square', 'circle', 'arch'][i]}`} aria-hidden="true">
+              <img src={`/images/collage/plan-${['goal', 'process', 'choice', 'build', 'measure'][i]}.webp`} alt="" loading="lazy" />
+            </figure>
+            <span>{when}</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="about-section section-paper" id="about">
+      <div class="section-shell leadership-heading" data-reveal>
+        <div class="about-side">
+          <p class="section-label">{c.about.label}</p>
+          <figure class="about-stage">
+            <div class="about-stage-arch" aria-hidden="true"></div>
+            <img src="/images/collage/tobias-stage.webp" alt={c.about.stageAlt} width="500" height="900" loading="lazy" />
+            <p class="about-stage-slip" aria-hidden="true">{c.about.stageSlip}</p>
+            <figcaption>{c.about.stageCaption}</figcaption>
+          </figure>
+        </div>
+        <div><h2>{c.about.title}</h2><p class="lead">{c.about.lead}</p>
+          <div class="about-pitch">{c.about.paragraphs.map((text) => <p>{text}</p>)}</div>
+          <figure class="about-keynote">
+            <img src="/images/collage/tobias-talk-2020-collage.webp" alt={c.about.keynoteAlt} width="960" height="640" loading="lazy" />
+            {c.about.keynoteLabel && <span class="about-keynote-pill">{c.about.keynoteLabel}</span>}
+            <figcaption>{c.about.keynoteCaption}</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="section-shell about-points" data-reveal data-stagger>
+        {c.about.points.map(([title, body], i) => (
+          <article style={`--i:${i}`}><h3>{title}</h3><p>{body}</p></article>
+        ))}
+      </div>
+      <div class="section-shell about-link"><a class="text-link" href={c.contact.linkedinUrl}>{c.contact.linkedin}<span aria-hidden="true"> ↗︎</span></a><a class="text-link" href={portfolioUrl}>{c.about.portfolio}<span aria-hidden="true"> ↗︎</span></a></div>
     </section>
 
     {report && (
@@ -194,136 +303,6 @@ const structuredData = {
         </div>
       </section>
     )}
-
-    <section class="proof-section section-paper" id="proof">
-      <div class="section-shell leadership-heading" data-reveal>
-        <p class="section-label">{c.proof.label}</p>
-        <div><h2>{c.proof.title}</h2></div>
-      </div>
-      <div class="section-shell compact-proof-grid" data-reveal data-stagger>
-        {c.proof.cases.map((item, i) => (
-          <article class="compact-proof-card" style={`--i:${i}`}>
-            <div class="proof-context"><p>{item.context}</p></div>
-            <figure class={`collage-object shape-${['arch', 'circle', 'square'][i]}`} aria-hidden="true"><img src={`/images/collage/${['letters', 'hands', 'blocks'][i]}.webp`} alt="" loading="lazy" /></figure>
-            <h3>{item.title}</h3>
-            <p class="proof-body">{item.body}</p>
-            <div class="proof-result"><strong>{item.fact}</strong><span>{item.factLabel}</span></div>
-            {'href' in item && <a class="proof-link" href={isPersonal ? new URL(item.href).pathname : item.href}>{item.link}<span aria-hidden="true"> →</span></a>}
-          </article>
-        ))}
-      </div>
-    </section>
-
-    {lab && (
-      <section class="lab-section section-light" id="lab">
-        <div class="section-shell leadership-heading" data-reveal>
-          <p class="section-label">{lab.label}</p>
-          <div><h2>{lab.title}</h2><p class="lead">{lab.intro}</p></div>
-        </div>
-        <div class="section-shell lab-grid" data-reveal data-stagger>
-          {lab.entries.map((e, i) => (
-            <article class="lab-card" style={`--i:${i}`}>
-              <p class="lab-kicker">{e.kicker}</p>
-              <figure class={`collage-object shape-${e.shape}`} aria-hidden="true"><img src={`/images/collage/${e.image}.webp`} alt="" loading="lazy" /></figure>
-              <h3>{e.title}</h3>
-              <p class="lab-problem">{e.problem}</p>
-              <ol class="lab-flow">{e.flow.map((step) => <li><span>{step}</span></li>)}</ol>
-              <p class="lab-built">{e.built}</p>
-              <div class="lab-proof"><strong>{e.proof}</strong><span>{e.proofSource}</span></div>
-              {e.link && <a class="proof-link" href={e.link.href} rel="noopener">{e.link.label}<span aria-hidden="true"> →</span></a>}
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <section class="method-section section-dark" id="plan">
-      <div class="section-shell leadership-heading leadership-heading-dark" data-reveal>
-        <p class="section-label">{c.plan.label}</p>
-        <div><h2>{c.plan.title}</h2><p class="lead">{c.plan.body}</p></div>
-      </div>
-      <ol class="section-shell method-path" data-reveal data-stagger data-steps>
-        {c.plan.steps.map(([when, title, body], i) => (
-          <li style={`--i:${i}`}>
-            <figure class={`collage-object method-object shape-${['circle', 'arch', 'square', 'circle', 'arch'][i]}`} aria-hidden="true">
-              <img src={`/images/collage/plan-${['goal', 'process', 'choice', 'build', 'measure'][i]}.webp`} alt="" loading="lazy" />
-            </figure>
-            <span>{when}</span>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="engagements-section section-light" id="formats">
-      <div class="section-shell leadership-heading" data-reveal>
-        <p class="section-label">{c.formats.label}</p>
-        <div><h2>{c.formats.title}</h2><p class="lead">{c.formats.intro}</p></div>
-      </div>
-      <nav class="section-shell service-map" aria-label={c.formats.diagram.label}>
-        <div class="service-map-path">
-          <a href="#assessment"><strong>{c.formats.diagram.assessment}</strong><span>{c.formats.diagram.assessmentBody}</span></a>
-          <svg class="service-map-arrow" viewBox="0 0 80 24" fill="none" aria-hidden="true"><path d="M2 12h74m-10-9 10 9-10 9" stroke="currentColor" stroke-width="2" /></svg>
-          <a href="#delivery"><strong>{c.formats.diagram.delivery}</strong><span>{c.formats.diagram.deliveryBody}</span></a>
-        </div>
-        <a class="service-map-support" href="#enablement"><strong>{c.formats.diagram.enablement}</strong><span>{c.formats.diagram.enablementBody}</span></a>
-        <p class="service-map-note">{c.formats.diagram.note}</p>
-      </nav>
-      <div class="section-shell engagement-grid" data-reveal data-stagger>
-        {c.formats.items.map((item, i) => (
-          <article id={'id' in item ? item.id : undefined} style={`--i:${i}`}>
-            <h3>{item.title}</h3>
-            <p class="engagement-meta">{item.meta}</p>
-            <p>{item.body}</p>
-            {'includes' in item && <ul class="engagement-includes">{item.includes.map((x) => <li>{x}</li>)}</ul>}
-            {'note' in item && <p class="engagement-note">{item.note}</p>}
-            <div class="engagement-links">
-              <a href={mail(item.subject)}>{item.action}<span aria-hidden="true"> →</span></a>
-              {'booking' in item && <a href={c.contact.bookUrl} target="_blank" rel="noopener">{item.booking}<span aria-hidden="true"> ↗</span></a>}
-              {'secondary' in item && <a href={item.secondaryHref} download>{item.secondary}<span aria-hidden="true"> ↓</span></a>}
-            </div>
-          </article>
-        ))}
-      </div>
-      <div class="section-shell requirements">
-        <div>
-          <h3>{c.formats.requirements.title}</h3>
-          <figure class="collage-object collage-object-small shape-circle" aria-hidden="true"><img src="/images/collage/stamp.webp" alt="" loading="lazy" /></figure>
-        </div>
-        <ul>{c.formats.requirements.items.map((item) => <li>{item}</li>)}</ul>
-      </div>
-      <div class="section-shell section-cta">
-        <a class="button button-ink" href={c.contact.bookUrl} target="_blank" rel="noopener">{c.contact.book}<span aria-hidden="true"> ↗︎</span></a>
-      </div>
-    </section>
-
-    <section class="about-section section-paper" id="about">
-      <div class="section-shell leadership-heading" data-reveal>
-        <div class="about-side">
-          <p class="section-label">{c.about.label}</p>
-          <figure class="about-stage">
-            <div class="about-stage-arch" aria-hidden="true"></div>
-            <img src="/images/collage/tobias-stage.webp" alt={c.about.stageAlt} width="500" height="900" loading="lazy" />
-            <p class="about-stage-slip" aria-hidden="true">{c.about.stageSlip}</p>
-            <figcaption>{c.about.stageCaption}</figcaption>
-          </figure>
-        </div>
-        <div><h2>{c.about.title}</h2><p class="lead">{c.about.body}</p>
-          <figure class="about-keynote">
-            <img src="/images/collage/tobias-talk-2020-collage.webp" alt={c.about.keynoteAlt} width="960" height="640" loading="lazy" />
-            {c.about.keynoteLabel && <span class="about-keynote-pill">{c.about.keynoteLabel}</span>}
-            <figcaption>{c.about.keynoteCaption}</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="section-shell about-points" data-reveal data-stagger>
-        {c.about.points.map(([title, body], i) => (
-          <article style={`--i:${i}`}><h3>{title}</h3><p>{body}</p></article>
-        ))}
-      </div>
-      <div class="section-shell about-link"><a class="text-link" href={portfolioUrl}>{c.about.portfolio}<span aria-hidden="true"> ↗︎</span></a></div>
-    </section>
 
     <section class="faq-section section-light" id="faq">
       <div class="section-shell leadership-heading" data-reveal>

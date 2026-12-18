@@ -1,0 +1,267 @@
+---
+import Layout from '../../../src/layouts/Layout.astro';
+
+// Bewerbungsseite für NEW YORKER, KI-Experte* Schwerpunkt Generative AI &
+// Business Transformation. Gebaut 2026-11-26, im schlichten Bewerbungsmuster von
+// /for/rbb und /for/wavestone.
+// Jede Aussage stammt aus den gegateten englischen Quellen in my-cv-tailor
+// (outputs/portfolio/newyorker-…/content.json, data/applications/newyorker-…/
+// cv-content.yaml) bzw. deren deutscher Übersetzung cv-content-de.yaml. Diese
+// deutsche Seite ist eine Übersetzung; die englischen Regeln des Gates können
+// sie nur eingeschränkt beurteilen. Kein Datenschutz-Anspruch (Tobias,
+// 2026-11-26). Die Fundraising-Organisation bleibt ungenannt (brand/CLAIMS.md #29).
+const canonical = 'https://treppmann.de/for/newyorker/';
+const email = 'tobias@treppmann.de';
+const cvHref = '/downloads/Tobias-Treppmann-CV-NewYorker.pdf';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Bewerbung KI-Experte* Generative AI & Business Transformation')}`;
+
+const work = [
+  {
+    tag: 'Bibel TV · 2025 · Zuschauerservice',
+    title: 'Ein interner KI-Assistent, den das Team freiwillig nutzt',
+    body: [
+      'Für den Zuschauerservice von Bibel TV habe ich einen KI-Assistenten auf Basis von Microsoft Copilot gebaut. Er entwirft Briefe, E-Mails und Social-Media-Antworten in den Formulierungen des Service-Handbuchs. Ein Mensch liest jeden Brief, bearbeitet jeden Entwurf und entscheidet über jeden Versand.',
+      'Die Einführung habe ich selbst durchgeführt: zuerst mit der Abteilungsleitung, dann eine Testwoche und Einzeltermine an echten Fällen. Die Nutzung blieb freiwillig. Laut Team wird der Assistent regelmäßig genutzt, auch von den beiden, die anfangs skeptisch waren.',
+      'Komplexe Briefe dauern Minuten statt Stunden. Teilzeitkräfte treffen den Ton des Hauses von Anfang an, statt erst nach Wochen oder Monaten Einarbeitung.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-support-agent/',
+  },
+  {
+    tag: 'Gemeinsam mit dem Fachbereich',
+    title: 'Ein System für Spendenbriefe, von der Analyse bis zum produktiven Skill',
+    body: [
+      'Mit Claude und mit Input einer Fundraising-Abteilung habe ich ein System für Spendenbriefe gebaut: von der Analyse früherer Briefe über ein Claude-Projekt und einen Web-Prototyp bis zum produktiven Claude-Skill. Mit menschlicher Anleitung schreibt es messbar erfolgreichere Briefe.',
+    ],
+    href: 'https://treppmann.design/case-studies/ai-fundraising-letters/',
+  },
+  {
+    tag: 'Bibel TV · Produktentwicklung',
+    title: 'Teams, die selbst mit KI bauen',
+    body: [
+      'Produktmanagement und Product Owner habe ich gezeigt, wie sie selbst Software bauen: mit Einzelschulungen, Claude Code, GitHub mit Spec Kit, MCP-Servern für die interne Dokumentation und Teamregeln im Claude-Konto des Unternehmens. Der Großteil des Backends ist von einer externen Agentur ins Haus gewandert.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-ai-prototyping/',
+  },
+  {
+    tag: 'Bibel TV · 2026 · hands-on',
+    title: 'Eine KI-Bibel-Chat-App mit RAG und n8n-Pipeline',
+    body: [
+      'In rund zwei Monaten habe ich eine KI-Bibel-Chat-App für Bibel TV gebaut: iOS, Android und Web, ein Server mit Chat, RAG und Clips sowie Postgres mit pgvector. Sie läuft in Testversionen.',
+      'Die n8n-Videopipeline der App habe ich mit KI-Agenten erstellt und live betrieben. Bis zum 9. Oktober 2026 entstanden aus 3.504 Predigtvideos 11.405 Clips zu Bibelstellen.',
+    ],
+  },
+];
+
+const experience = [
+  {
+    years: '2025 – 2026',
+    role: 'Head of Product Design',
+    org: 'Bibel TV, Hamburg und Berlin',
+    note: 'Fernsehsender, der neben dem linearen Programm auf Streaming setzt. Interner KI-Assistent für den Zuschauerservice, Enablement der Produktentwicklung und die KI-Bibel-Chat-App, wie oben beschrieben.',
+  },
+  {
+    years: '2024 – 2025',
+    role: 'Head of Platform and Design',
+    org: 'ChurchDesk, Kopenhagen · remote aus Berlin',
+    note: 'Branchensoftware in sechs europäischen Ländern. Eine Buchungsfunktion direkt in die Plattform gebaut und für alle Kunden freigeschaltet; KI-generierte Alternativtexte für Kunden-Websites eingeführt.',
+  },
+  {
+    years: '2023 – 2024',
+    role: 'Head of Product Design · Interim Head of Product',
+    org: 'Ninox Software GmbH, Berlin',
+    note: 'Mitglied des Senior Leadership Teams mit fünf direkt unterstellten Mitarbeitenden; als Interim Head of Product vier Monate lang neun Menschen in vier Disziplinen geführt.',
+  },
+  {
+    years: '2021 – 2022',
+    role: 'Product & UX Strategist',
+    org: 'Hypoport hub SE, Berlin',
+    note: 'Mit dem Führungsteam interne Dienstleistungen zu Produkten weiterentwickelt, in Workshops und Reviews mit den Abteilungsleitungen. Design-Thinking-Schulungen für Führungskräfte und Service-Teams.',
+  },
+  {
+    years: '2016 – 2021',
+    role: 'Director of Design',
+    org: 'Datameer GmbH, Berlin',
+    note: 'Fünf Jahre ein UX-Team mit zwei UX-Designern geleitet, für Datenanalyse-Software für führende Banken und Versicherer.',
+  },
+  {
+    years: '2014 – 2016',
+    role: 'UX Strategy Lead',
+    org: 'Spreadshirt, Leipzig',
+    note: 'Print-on-Demand-E-Commerce. Interviews mit Shop-Betreibern haben die Produktstrategie zu kontrollierter Automatisierung verschoben.',
+  },
+];
+
+const practice = [
+  {
+    years: 'Sommer 2025',
+    role: 'KI-Onboarding (freiberuflich)',
+    org: 'Ninox',
+    note: 'Ein Onboarding entworfen, das aus einer Beschreibung in Alltagssprache eine Datenbank erzeugt, die im Editor bearbeitbar bleibt.',
+  },
+  {
+    years: '2026',
+    role: 'Vergleich von LLM-Anbietern',
+    org: 'Aperto-App · in Entwicklung',
+    note: 'Konzipiert und gesteuert, umgesetzt mit KI-Coding-Agenten. Anbieter mit gelabelten Krisennachrichten getestet: Der Filter von Azure OpenAI verweigerte 34 von 100, der Mistral-Klassifikator, zu dem ich gewechselt bin, erkannte 102 von 102.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Tobias Treppmann: Bewerbung bei NEW YORKER',
+  url: canonical,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Tobias Treppmann',
+    jobTitle: 'KI-Experte Generative AI',
+    email,
+    url: 'https://treppmann.de/',
+    address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+  },
+};
+---
+
+<Layout
+  lang="de-DE"
+  title="Tobias Treppmann – Bewerbung als KI-Experte* Generative AI bei NEW YORKER"
+  description="Bewerbung von Tobias Treppmann als KI-Experte* mit Schwerpunkt Generative AI & Business Transformation bei NEW YORKER."
+  canonical={canonical}
+  alternateDe={canonical}
+  alternateEn="https://treppmann.de/en/"
+  alternateDefault={canonical}
+  noindex={true}
+  image="https://treppmann.de/images/tobias-treppmann.jpg"
+  structuredData={structuredData}
+>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <header class="wv-top">
+    <a href="/">Tobias Treppmann</a>
+    <a href={cvHref} download>Lebenslauf (PDF)</a>
+  </header>
+
+  <main id="main" class="wv-page">
+    <section class="wv-intro wv-shell">
+      <div class="wv-intro-text">
+        <p class="wv-meta">Bewerbung · KI-Experte* Schwerpunkt Generative AI &amp; Business Transformation</p>
+        <h1>Tobias Treppmann</h1>
+        <p>Ich baue KI-Werkzeuge für die Menschen in einem Unternehmen und sorge dafür, dass sie genutzt werden.</p>
+        <p>Bei Bibel TV habe ich einen KI-Assistenten für den Zuschauerservice gebaut und als freiwilliges Angebot eingeführt. Komplexe Briefe dauern jetzt Minuten statt Stunden, und laut Team arbeiten auch die beiden anfänglichen Skeptiker regelmäßig damit.</p>
+        <p>Ich arbeite mit Claude, Microsoft Copilot, RAG und n8n und zeige Teams, wie sie selbst mit KI bauen. Davor war ich im Senior Leadership Team von Ninox, habe Design-Thinking-Schulungen für Führungskräfte bei Hypoport gegeben und zehn Jahre lang Menschen beim Einstieg ins UX-Design begleitet.</p>
+      </div>
+      <img class="wv-portrait" src="/images/tobias-treppmann.jpg" alt="Tobias Treppmann" width="600" height="750" />
+    </section>
+
+    <section class="wv-section wv-shell" id="arbeiten" aria-labelledby="arbeiten-h">
+      <h2 id="arbeiten-h">Ausgewählte Arbeiten</h2>
+      <div class="wv-work">
+        {work.map((item) => (
+          <article>
+            <p class="wv-meta">{item.tag}</p>
+            <h3>{item.title}</h3>
+            {item.body.map((p) => <p>{p}</p>)}
+            {item.href && <a class="wv-link" href={item.href}>Fallstudie auf treppmann.design (Englisch)</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wv-section wv-shell" id="erfahrung" aria-labelledby="erfahrung-h">
+      <h2 id="erfahrung-h">Erfahrung</h2>
+      <ol class="wv-cv">
+        {experience.map((e) => (
+          <li>
+            <span class="wv-years">{e.years}</span>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="wv-org">{e.org}</p>
+              {e.note && <p>{e.note}</p>}
+            </div>
+          </li>
+        ))}
+        <li>
+          <span class="wv-years">2016 – 2026</span>
+          <div>
+            <h3>Senior Mentor (Nebentätigkeit)</h3>
+            <p class="wv-org">CareerFoundry</p>
+            <p>Zehn Jahre Einzelmentoring für Menschen, die ins UX-Design wechseln.</p>
+          </div>
+        </li>
+        <li>
+          <span class="wv-years">2026</span>
+          <div>
+            <h3>M.A. Leadership</h3>
+            <p class="wv-org">Kairos University, South Dakota, USA</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wv-section wv-shell" id="ki-produktarbeit" aria-labelledby="ki-produktarbeit-h">
+      <h2 id="ki-produktarbeit-h">Unabhängige KI-Produktarbeit</h2>
+      <ol class="wv-cv">
+        {practice.map((e) => (
+          <li>
+            <span class="wv-years">{e.years}</span>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="wv-org">{e.org}</p>
+              <p>{e.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wv-section wv-shell" id="kontakt" aria-labelledby="kontakt-h">
+      <h2 id="kontakt-h">Kontakt</h2>
+      <p>Sie erreichen mich per E-Mail unter <a class="wv-link" href={mailto}>{email}</a>. Ich lebe in Berlin. Den vollständigen Lebenslauf können Sie hier als PDF herunterladen.</p>
+      <p class="wv-actions"><a class="wv-button" href={cvHref} download>Lebenslauf herunterladen (PDF)</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tobias Treppmann · Berlin</span>
+    <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+  </footer>
+
+  <style>
+    .wv-shell { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; }
+    .wv-top { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; padding: 1.4rem 0; display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; border-bottom: 1px solid var(--line); }
+    .wv-top a:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .wv-page { color: var(--ink); }
+    .wv-page p { max-width: 64ch; }
+    .wv-page h1, .wv-page h2, .wv-page h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; }
+    .wv-meta { font-size: .8rem; color: var(--muted); }
+    .wv-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem; align-items: start; padding: 4rem 0 3.5rem; }
+    .wv-intro h1 { font-size: 2.6rem; margin: .6rem 0 1.6rem; }
+    .wv-intro-text > p:not(.wv-meta) { margin-top: 1rem; font-size: 1.05rem; }
+    .wv-portrait { width: 260px; height: auto; margin-top: 2.2rem; }
+    .wv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.8rem !important; }
+    .wv-link { text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+    .wv-button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--ink); font-size: .9rem; font-weight: 600; }
+    .wv-button:hover { background: var(--ink); color: var(--white); }
+    .wv-section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    .wv-section h2 { font-size: 1.6rem; margin-bottom: 1.6rem; }
+    .wv-work { display: grid; gap: 2.4rem; }
+    .wv-work article { display: grid; gap: .8rem; }
+    .wv-work h3 { font-size: 1.3rem; }
+    .wv-work p:not(.wv-meta) { font-size: 1rem; }
+    .wv-cv { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+    .wv-cv li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
+    .wv-years { font-size: .9rem; color: var(--muted); padding-top: .1rem; }
+    .wv-cv h3 { font-size: 1.05rem; }
+    .wv-org { color: var(--muted); font-size: .95rem; margin-top: .2rem !important; }
+    .wv-cv p:not(.wv-org) { font-size: .95rem; margin-top: .4rem; }
+    #kontakt p { font-size: 1.05rem; }
+    .wv-page { padding-bottom: 3rem; }
+    footer { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: .8rem; }
+
+    @media (max-width: 720px) {
+      .wv-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+      .wv-intro h1 { font-size: 2.1rem; }
+      .wv-portrait { width: 200px; margin-top: 0; grid-row: 1; }
+      .wv-cv li { grid-template-columns: 1fr; gap: .3rem; }
+    }
+  </style>
+</Layout>

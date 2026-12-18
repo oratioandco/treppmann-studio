@@ -921,7 +921,7 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
 .case-back { margin: 0 0 2.4rem; font-family: var(--mono); font-size: .72rem; }
 .case-back a { color: rgba(255,253,247,.65); text-decoration: none; }
 .case-back a:hover { color: var(--signal); }
-.case-hero h1 { margin: 1.2rem 0 0; font-size: clamp(2.5rem, 5.6vw, 5.2rem); line-height: .98; letter-spacing: -.035em; max-width: 15ch; }
+.case-hero h1 { margin: 1.2rem 0 0; font-size: clamp(2.5rem, 5.6vw, 5.2rem); line-height: .98; letter-spacing: -.035em; max-width: 15ch; overflow-wrap: anywhere; hyphens: auto; }
 .case-lead { margin-top: 2rem; max-width: 640px; font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.5; color: rgba(255,253,247,.78); }
 .case-hero-object { height: clamp(240px, 26vw, 340px); margin: 0; }
 .case-hero-object::before { bottom: 0; width: clamp(200px, 23vw, 300px); height: clamp(200px, 23vw, 300px); margin-left: calc(clamp(200px, 23vw, 300px) / -2); }
@@ -1176,8 +1176,48 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
   .service-map-support { grid-template-columns: 1fr; gap: .65rem; padding: 1.2rem; }
 }
 
+/* Five roles: hero teaser, Zusammenarbeit list, About pitch */
+.hero-roles { max-width: 760px; margin: 1.8rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .55rem; }
+.hero-roles a { display: inline-block; padding: .5rem .8rem; border: 1px solid var(--line-dark); font-size: .92rem; font-weight: 600; color: var(--white); transition: border-color 160ms ease, color 160ms ease; }
+.hero-roles a:hover, .hero-roles a:focus-visible { border-color: var(--signal); color: var(--signal); }
+.collage-portrait-link { display: contents; }
+.collage-portrait-link:focus-visible img { outline: 2px solid var(--signal); outline-offset: 4px; }
+.role-list { margin-top: 4rem; border-top: 1px solid var(--line); }
+.role-list article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; padding: 2.4rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.role-list h3 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); }
+.role-situation { margin-top: .8rem; font-size: 1.05rem; color: var(--muted); }
+.role-body > p { max-width: 640px; font-size: 1.02rem; color: #4d4c45; }
+.role-body > p + p { margin-top: .9rem; }
+.role-body .engagement-meta { color: var(--ink); font-size: .9rem; font-weight: 650; }
+.role-body .role-proof { color: var(--ink); font-weight: 550; }
+.role-body .engagement-note { font-size: .88rem; color: var(--muted); }
+.role-body .engagement-links { margin-top: 1.3rem; }
+.role-body .engagement-links a { font-weight: 650; font-size: .9rem; border-bottom: 1px solid; }
+.about-pitch { margin-top: 1.4rem; }
+.about-pitch p { max-width: 680px; font-size: 1.05rem; }
+.about-pitch p + p { margin-top: 1rem; }
+.about-link { display: flex; flex-wrap: wrap; gap: 1.6rem; }
+@media (max-width: 760px) { .role-list article { grid-template-columns: 1fr; gap: 1.1rem; padding: 2rem 0; } }
+@media (min-width: 761px) { .hero-title-line { display: block; } }
+.hero-collage:has(.collage-portrait-link) .collage-portrait { bottom: 10%; }
+.hero-collage:has(.collage-portrait-link) { aspect-ratio: 4 / 5; }
+.role-list article:last-child { border-bottom: 0; }
+
+/* Four examples in two rows; role tag under the context line. */
+.proof-role { display: block; margin-top: .25rem; font-weight: 500; }
+@media (min-width: 761px) {
+  .compact-proof-grid:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+  .compact-proof-grid:has(> :nth-child(4)) .compact-proof-card:nth-child(even) { border-right: 0; }
+  .compact-proof-grid:has(> :nth-child(4)) .compact-proof-card:nth-child(odd) { padding-left: 0; }
+  .compact-proof-grid:has(> :nth-child(4)) .compact-proof-card:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+/* Stat band directly after the situation section: no heading above it. */
+.why-section .why-grid { margin-top: 0; }
+/* Stage caption clears the figure's feet on small screens. */
+@media (max-width: 900px) { .about-stage { margin-bottom: 1.6rem; } .about-stage figcaption { bottom: -1.6rem; } }
+
 /* Labor / Lab (treppmann.de only) */
-.lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
 .lab-card { padding: 1.5rem 2rem 2rem 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 .lab-card + .lab-card { padding-left: 2rem; }
 .lab-card:last-child { border-right: 0; }
@@ -1194,7 +1234,9 @@ main a > span[aria-hidden="true"], .footer-links a > span[aria-hidden="true"] { 
 .lab-proof { margin-top: auto; border-top: 1px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: .35rem; }
 .lab-proof strong { font-size: 1.35rem; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; }
 .lab-proof span { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
-.lab-card .proof-link { margin-top: 1rem; }
+.lab-cta { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.lab-cta p { margin: 0; font-weight: 500; }
+.lab-cta .proof-link { margin: 0; }
 @media (max-width: 900px) {
   .lab-grid { grid-template-columns: 1fr; }
   .lab-card, .lab-card + .lab-card { padding: 1.5rem 0 2rem; border-right: 0; border-bottom: 1px solid var(--line); }
