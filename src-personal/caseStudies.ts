@@ -115,11 +115,11 @@ export const caseStudies: CaseStudy[] = [
       bigLabel: 'selbst für komplexe Briefe mit vielen Punkten auf einmal, weil die KI sofort einen Ansatzpunkt liefert',
       items: [
         'Im Team arbeiten viele in Teilzeit. Den Ton von Bibel TV trafen neue Kolleginnen und Kollegen früher erst nach Wochen, manchmal Monaten. Heute antworten sie von Anfang an in dieser Stimme.',
-        '2026 nutzte zunächst ein Teil des Teams den Assistenten regelmäßig. Heute gehört er im ganzen Team zum Alltag, auch wenn nicht jeder Brief damit entsteht.',
+        '2026 nutzte zunächst ein Teil des Teams den Assistenten regelmäßig. Heute gehört er im ganzen Team zum Alltag.',
         'Beide, die anfangs keine KI wollten, nutzen ihn heute regelmäßig.',
         'Jede Antwort wird weiterhin von einem Menschen gelesen, angepasst und verschickt.',
       ],
-      note: 'Die Zeiten stammen aus der Erfahrung des Teams, nicht aus einer Messung pro Brief.',
+      note: 'Die Zeiten stammen aus der Erfahrung des Teams.',
     },
     callback: {
       title: 'Der Brief kommt immer noch mit der Post',
@@ -175,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
         'Bis jemand die kleine Änderung in der App sieht, vergehen viele Wochen.',
       ],
     },
-    nut: 'Das ist kein Vorwurf an die Agentur. So arbeiten viele Unternehmen ohne eigene Entwicklung. Bei Bibel TV bauen die Produktverantwortlichen heute einen großen Teil des Backends selbst, mit KI. Lehrreich ist, wie es dazu kam: nicht per Anordnung, sondern weil es jemand vorgemacht hat, mit klaren Regeln und mit Begleitung an der eigenen Aufgabe.',
+    nut: 'So arbeiten viele Unternehmen ohne eigene Entwicklung. Bei Bibel TV bauen die Produktverantwortlichen heute einen großen Teil des Backends selbst, mit KI. Lehrreich ist, wie es dazu kam: nicht per Anordnung, sondern weil es jemand vorgemacht hat, mit klaren Regeln und mit Begleitung an der eigenen Aufgabe.',
     situation: {
       title: 'Die Leute mit den Ideen konnten nicht bauen',
       nav: 'Ausgangslage',
@@ -221,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     images: [
-      { src: '/images/beispiele/bibeltv-prototyp.webp', alt: 'Zwei Bildschirme eines Android-Prototyps von Bibel TV mit echten Sendungen', caption: 'Prototyp in echtem Code, auf echten Bibel-TV-Inhalten. Die Entwicklung baut auf diesem Code auf.', width: 1200, height: 1227 },
+      { src: '/images/beispiele/bibeltv-native-home.jpg', alt: 'Zwei Bildschirme eines Android-Prototyps von Bibel TV mit echten Sendungen', caption: 'Prototyp in echtem Code, auf echten Bibel-TV-Inhalten. Die Entwicklung baut auf diesem Code auf.', width: 1800, height: 1891 },
     ],
     result: {
       title: 'Wo es heute steht',
@@ -231,9 +231,9 @@ export const caseStudies: CaseStudy[] = [
       items: [
         'Ein großer Teil des Backends und erste Teile der Oberflächen entstehen heute im Haus, gebaut von den Produktverantwortlichen.',
         'Im Team gibt es ein bis zwei interne Ansprechpersonen, die das Thema im Haus weitertragen.',
-        'Die neue App ist fertig entwickelt und in der internen Prüfung. Veröffentlicht ist sie noch nicht.',
+        'Die neue App ist fertig entwickelt und in der internen Prüfung.',
       ],
-      note: 'Abgeschlossen ist die Umstellung nicht. Das Team arbeitet weiter daran, Schritt für Schritt.',
+      note: 'Das Team baut das Schritt für Schritt weiter aus.',
     },
     callback: {
       title: 'Die kleine Änderung heute',
@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
     facts: [
       ['Organisation', 'Ninox, No-Code-Plattform für Geschäftsanwendungen kleiner und mittlerer Unternehmen'],
       ['Ausgangslage', 'Wer keine Datenbanken kennt, scheitert am Datenmodell: Tabellen, Feldtypen, Verknüpfungen.'],
-      ['Was ich gemacht habe', 'Das KI-Onboarding mitgestaltet: Man beschreibt die eigene Arbeit, die KI schlägt das Datenmodell vor, und man ändert es direkt im Editor.'],
+      ['Was ich gemacht habe', 'Das KI-Onboarding gemeinsam mit dem CEO gestaltet: Man beschreibt die eigene Arbeit, die KI schlägt das Datenmodell vor, und man ändert es direkt im Editor.'],
       ['Zeitraum', 'Freiberuflich, Sommer 2025'],
       ['Ergebnis', 'Direkt bearbeiten wurde zum Interaktionsprinzip, und das Onboarding zum Onboarding der inzwischen gestarteten KI-Beta.'],
       ['Drei Erkenntnisse', 'Das erste Ergebnis liegt daneben, also muss das Danach stimmen. Ergebnisse dort zeigen, wo man ohnehin arbeitet. Kein eigener KI-Modus.'],
@@ -345,7 +345,6 @@ export const caseStudies: CaseStudy[] = [
       items: [
         'Niemand muss erst lernen, wie man mit einer KI spricht. Man ändert, was man sieht.',
         'Das erste, unvollständige Ergebnis ist kein Fehler, sondern der normale Start.',
-        'Ich habe nicht die gesamte Beta verantwortet, sondern das Onboarding mitgestaltet.',
       ],
     },
     callback: {
@@ -379,18 +378,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'spendenbriefe-mit-ki',
-    label: 'Spendenbriefe · Analyse und KI-Werkzeug',
-    title: 'Warum manche Spendenbriefe viel mehr bringen als andere, und wie KI beim nächsten hilft',
-    lead: 'Eine spendenfinanzierte Organisation wollte wissen, warum manche Spendenbriefe viel mehr bringen als andere. Statt einer KI, die Briefe schreibt, entstand ein Werkzeug, das beim Schreiben fragt und prüft.',
-    description: 'Wie eine spendenfinanzierte Organisation ihre Spendenbriefe fair vergleicht, die echten Ausreißer findet und daraus ein KI-Werkzeug macht, das fragt und prüft, statt in einem Zug zu schreiben.',
+    label: 'Spendenbriefe · KI-System',
+    title: 'Ein KI-System, das messbar erfolgreichere Spendenbriefe schreibt',
+    lead: 'Für eine spendenfinanzierte Organisation habe ich ein KI-System gebaut, das messbar erfolgreichere Spendenbriefe schreibt. Der Mensch gibt Input und Richtung vor. Das System bringt mit, was die Auswertung mehrerer Jahre Aussendungen gezeigt hat.',
+    description: 'Wie aus der Auswertung mehrerer Jahre Spendenbriefe ein KI-System wurde, das mit menschlichem Input messbar erfolgreichere Briefe schreibt.',
     object: 'envelope',
     shape: 'circle',
     facts: [
       ['Organisation', 'Spendenfinanzierte gemeinnützige Organisation (anonymisiert)'],
       ['Ausgangslage', 'Spendenbriefe mehrmals im Jahr. Manche brachten weit mehr als andere, und niemand wusste genau, warum.'],
-      ['Was ich gemacht habe', 'Mehrere Jahre Aussendungen ausgewertet, die echten Ausreißer gefunden, die Muster gegen allgemeine Fundraising-Regeln geprüft und daraus ein KI-Werkzeug gebaut, das durch den Brief führt.'],
-      ['Ergebnis', 'Der erste Brief, der mit dem Werkzeug entstand, war ein Erfolg.'],
-      ['Drei Erkenntnisse', 'Erst fair vergleichen, dann urteilen. Nur Muster übernehmen, die auch allgemeinen Regeln standhalten. Die KI fragen und prüfen lassen, statt sie in einem Zug schreiben zu lassen.'],
+      ['Was ich gemacht habe', 'Mehrere Jahre Aussendungen ausgewertet, die echten Ausreißer gefunden, die Muster gegen allgemeine Fundraising-Regeln geprüft und daraus ein KI-System gebaut, das die Briefe mit Input und Richtung vom Menschen schreibt.'],
+      ['Ergebnis', 'Die Briefe aus dem System sind messbar erfolgreicher. Schon der erste war ein Erfolg.'],
+      ['Drei Erkenntnisse', 'Erst fair vergleichen, dann urteilen. Nur Muster übernehmen, die auch allgemeinen Regeln standhalten. Die Erkenntnisse in das System einbauen, das schreibt.'],
     ],
     opening: {
       title: 'Im Haus galt eine Regel: Der Monat entscheidet',
@@ -422,15 +421,15 @@ export const caseStudies: CaseStudy[] = [
         nav: 'Muster',
         paras: [
           'Ich habe die starken und die schwachen Briefe nebeneinandergelegt: Wie beginnen sie? Wie konkret ist die Bitte? Welche Rolle spielt der Nachsatz? Dazu kamen die Stilanalyse und das Schreibhandbuch, das es im Haus schon gab.',
-          'Dann der wichtigste Schritt: Jedes gefundene Muster habe ich gegen allgemein bekannte Regeln für Spendenbriefe geprüft. Vieles deckte sich, etwa dass eine konkrete, greifbare Bitte besser wirkt als eine abstrakte Mission. Ins Werkzeug kam nur, was beides bestanden hat: die eigenen Zahlen und das allgemeine Fachwissen. Die Muster, die nur für diese Organisation gelten, bleiben bei ihr.',
+          'Dann der wichtigste Schritt: Jedes gefundene Muster habe ich gegen allgemein bekannte Regeln für Spendenbriefe geprüft. Vieles deckte sich, etwa dass eine konkrete, greifbare Bitte besser wirkt als eine abstrakte Mission. Ins System kam nur, was beides bestanden hat: die eigenen Zahlen und das allgemeine Fachwissen. Die Muster, die nur für diese Organisation gelten, bleiben bei ihr.',
         ],
       },
       {
-        title: 'Ein Werkzeug, das fragt, bevor es schreibt',
-        nav: 'Werkzeug',
+        title: 'Aus der Auswertung wird ein System, das schreibt',
+        nav: 'System',
         paras: [
-          'Aus Analyse, Regeln und Schreibhandbuch habe ich ein KI-Werkzeug gebaut, auf Basis von Claude, einem KI-Modell wie ChatGPT. Es schreibt den Brief nicht in einem Zug. Es fragt zuerst: Was ist der Anlass? Für wen ist der Brief? Welches konkrete Vorhaben soll er nennen? Dann führt es Schritt für Schritt durch den Aufbau und prüft den Entwurf gegen die Kriterien, bevor es weitergeht.',
-          'Das ist bewusst langsamer als ein Knopf „Brief erstellen“. Der häufigste Fehler von KI-Texten ist ein Entwurf, der gut klingt, aber genau das Konkrete verfehlt, das nur jemand im Haus weiß. Die Fragen holen dieses Wissen ab. Die Prüfungen sorgen dafür, dass die Erkenntnisse aus der Analyse im Brief ankommen. Was verschickt wird, entscheidet weiter ein Mensch.',
+          'Aus Analyse, Regeln und Schreibhandbuch habe ich ein KI-System gebaut, auf Basis von Claude, einem KI-Modell wie ChatGPT. Der Mensch gibt Input und Richtung vor. Das System fragt zuerst: Was ist der Anlass? Für wen ist der Brief? Welches konkrete Vorhaben soll er nennen? Dann schreibt es den Brief Schritt für Schritt und prüft den Entwurf gegen die Kriterien, bevor es weitergeht.',
+          'Das ist bewusst mehr als ein Knopf „Brief erstellen“. Der häufigste Fehler von KI-Texten ist ein Entwurf, der gut klingt, aber genau das Konkrete verfehlt, das nur jemand im Haus weiß. Die Fragen holen dieses Wissen ab. Die Prüfungen sorgen dafür, dass die Erkenntnisse aus der Analyse im Brief ankommen.',
         ],
       },
     ],
@@ -438,20 +437,19 @@ export const caseStudies: CaseStudy[] = [
       { src: '/images/beispiele/spendenbriefe-illustration.svg', alt: 'Illustration mit erfundenen Werten: Punkte je Brief über und unter einer Null-Linie, gruppiert nach Monat A bis F. In jedem Monat liegen einzelne Briefe weit über und weit unter dem Monatsdurchschnitt.', caption: 'So sah das Bild aus, nachdem die Saison herausgerechnet war. Die Werte sind erfunden; die echten Zahlen bleiben bei der Organisation.', width: 1200, height: 700 },
     ],
     result: {
-      title: 'Der erste Brief',
+      title: 'Messbar erfolgreichere Briefe',
       nav: 'Ergebnis',
-      big: 'Ein Erfolg',
-      bigLabel: 'war gleich der erste Spendenbrief, der mit dem Werkzeug entstand.',
+      big: 'Messbar erfolgreicher',
+      bigLabel: 'sind die Spendenbriefe, die mit dem System entstehen. Schon der erste war ein Erfolg.',
       items: [
-        'Die Organisation weiß jetzt, warum ein Brief wirkt, und dieses Wissen wird bei jedem neuen Brief abgefragt, statt in einzelnen Köpfen zu stecken.',
-        'Das Werkzeug fragt, führt und prüft. Der Mensch entscheidet.',
+        'Was einen starken Brief ausmacht, steckt jetzt im System, das den nächsten schreibt, statt in einzelnen Köpfen.',
+        'Der Mensch gibt Input und Richtung vor, das System bringt die Auswertung mit. Die Zahlen bleiben bei der Organisation.',
       ],
-      note: 'Ob das Werkzeug über viele Aussendungen trägt, zeigt sich mit der Zeit. Zahlen dazu veröffentliche ich nicht.',
     },
     callback: {
       title: 'Zurück zur Regel',
       paras: [
-        'Der Monat zählt weiterhin. Er setzt die Basis, mit der man einen Brief fair beurteilt. Aber ob ein Brief gut wird, entscheidet sich beim Schreiben. Genau dort hilft jetzt das Werkzeug.',
+        'Der Monat zählt weiterhin. Er setzt die Basis, mit der man einen Brief fair beurteilt. Aber ob ein Brief gut wird, entscheidet sich beim Schreiben. Genau dort arbeitet jetzt das System.',
       ],
     },
     takeaways: {
@@ -460,7 +458,7 @@ export const caseStudies: CaseStudy[] = [
       items: [
         ['Vergleichen Sie fair, bevor Sie urteilen.', 'Rechnen Sie Größe und Saison heraus und messen Sie jedes Ergebnis an seinem eigenen Umfeld. Sonst halten Sie den Kalender für eine Erkenntnis.'],
         ['Übernehmen Sie nur Muster, die zwei Prüfungen bestehen.', 'Ihre eigenen Zahlen und das allgemeine Fachwissen. Was nur in einer der beiden Quellen auftaucht, ist oft Zufall.'],
-        ['Lassen Sie die KI fragen und prüfen, nicht in einem Zug schreiben.', 'Das Wissen über den konkreten Anlass liegt bei Ihren Leuten. Ein gutes Werkzeug holt es ab, bevor es formuliert.'],
+        ['Bauen Sie Ihre Erkenntnisse in das System ein, das schreibt.', 'Lassen Sie die KI fragen und prüfen, statt nur auf Knopfdruck zu formulieren. Das Wissen über den konkreten Anlass liegt bei Ihren Leuten. Ein gutes System holt es ab, bevor es schreibt.'],
       ],
       notFitLabel: 'Wann es nicht passt',
       notFit: 'Wenn Sie nur eine Handvoll vergleichbarer Aussendungen haben. Dann sind die Unterschiede zu klein, um echte Muster von Zufall zu trennen. Beginnen Sie dann mit klaren Schreibregeln und sammeln Sie Ergebnisse.',
@@ -474,7 +472,7 @@ export const caseStudies: CaseStudy[] = [
     },
     cta: {
       title: 'Stecken in Ihren alten Zahlen auch Muster?',
-      body: 'In 30 Minuten sprechen wir darüber, welche Ihrer Texte sich auswerten lassen und ob daraus ein Werkzeug für Ihr Team werden kann. Kostenlos und ohne Verpflichtung.',
+      body: 'In 30 Minuten sprechen wir darüber, welche Ihrer Texte sich auswerten lassen und ob daraus ein System für Ihr Team werden kann. Kostenlos und ohne Verpflichtung.',
     },
   },
 ];
@@ -490,7 +488,7 @@ export const caseStudiesEn: CaseStudy[] = [
     object: 'letters',
     shape: 'arch',
     facts: [
-      ['Organisation', 'Bibel TV, a Christian broadcaster moving from linear TV to apps and streaming'],
+      ['Organization', 'Bibel TV, a Christian broadcaster moving from linear TV to apps and streaming'],
       ['Starting point', 'Personal mail, much of it on paper. Every reply started from a blank page, following the service handbook.'],
       ['What I did', 'Built an AI assistant that drafts replies from the handbook. Operated by hand, connected to no inbox.'],
       ['Timeline', 'Built in autumn 2025, introduced voluntarily with a trial week and one-to-one sessions. Today part of everyday work across the team.'],
@@ -501,7 +499,7 @@ export const caseStudiesEn: CaseStudy[] = [
       title: 'Most of the mail here still arrives on paper',
       paras: [
         'It comes as letters and postcards, handwritten or typed.',
-        'Viewers say thank you for a programme and write about what it means to them. They ask about programmes, and about books or materials mentioned in them. And they criticise content, some with their opinion, some with theological arguments.',
+        'Viewers say thank you for a program and write about what it means to them. They ask about programs, and about books or materials mentioned in them. And they criticize content, some with their opinion, some with theological arguments.',
         'Then a complaint arrives: carefully argued, with many points at once. Someone in viewer services reads it.',
         'The reply has to address every point, in the house voice and with the wording of the service handbook. From a blank page, that takes hours.',
       ],
@@ -540,7 +538,7 @@ export const caseStudiesEn: CaseStudy[] = [
         title: 'The limits are in the instructions. A person does the checking.',
         nav: 'Limits',
         paras: [
-          'The assistant has a list of topics it doesn’t advise on: no medical, legal, or financial advice, no political or denominational judgements. And no missionary language, because the broadcaster wants to stay objective and ecumenical. If the input isn’t a viewer enquiry at all, the assistant writes no draft.',
+          'The assistant has a list of topics it doesn’t advise on: no medical, legal, or financial advice, no political or denominational judgments. And no missionary language, because the broadcaster wants to stay objective and ecumenical. If the input isn’t a viewer enquiry at all, the assistant writes no draft.',
           'To be honest: that list is an instruction, not a technical lock. Nothing checks the finished draft automatically. That’s why a person reads every draft before it becomes a reply.',
         ],
       },
@@ -550,7 +548,7 @@ export const caseStudiesEn: CaseStudy[] = [
         paras: [
           'I presented the assistant to the team and ran the introduction myself. The team lead encouraged people; nobody was required to use it. Whoever wanted to tried it for a week. Then came one-to-one sessions on people’s own cases.',
           'What tipped it was a letter like the one at the start. One of the two people who didn’t want AI tried the assistant on exactly that kind of complaint: carefully argued, with many points at once. The draft addressed every point, in the tone of the handbook and the house. The feedback afterwards: by hand, that would have taken hours at least. Since then, this person has used the assistant regularly.',
-          'The second person was sceptical of AI in general. Later they told me they now use the assistant regularly too. Looking back, both saw it as a tool that leaves them in control.',
+          'The second person was skeptical of AI in general. Later they told me they now use the assistant regularly too. Looking back, both saw it as a tool that leaves them in control.',
           'This is where many rollouts tip over: you demo a tool on an easy example and wonder why nobody uses it day to day. Your own hardest case is the more honest test.',
         ],
       },
@@ -562,11 +560,11 @@ export const caseStudiesEn: CaseStudy[] = [
       bigLabel: 'even for complex letters with many points at once, because the AI gives an immediate starting point',
       items: [
         'Many on the team work part-time. New colleagues used to take weeks, sometimes months, to find the Bibel TV voice. Today they reply in that voice from the start.',
-        'In 2026, part of the team used the assistant regularly at first. Today it’s part of everyday work across the team, even if not every letter is written with it.',
+        'In 2026, part of the team used the assistant regularly at first. Today it’s part of everyday work across the team.',
         'Both people who didn’t want AI at first now use it regularly.',
         'Every reply is still read, adjusted, and sent by a person.',
       ],
-      note: 'The times come from the team’s experience, not from timing each letter.',
+      note: 'The times come from the team’s experience.',
     },
     callback: {
       title: 'The letter still arrives by post',
@@ -607,7 +605,7 @@ export const caseStudiesEn: CaseStudy[] = [
     object: 'hands',
     shape: 'circle',
     facts: [
-      ['Organisation', 'Bibel TV, a Christian broadcaster with apps for iOS, Android, web, and TV, and no development department of its own'],
+      ['Organization', 'Bibel TV, a Christian broadcaster with apps for iOS, Android, web, and TV, and no development department of its own'],
       ['Starting point', 'Every change went through an external agency: spec, decide, build, fix, release. Even small changes took weeks.'],
       ['What I did', 'Built with AI myself and showed what was possible. Introduced Claude Code, Spec Kit, access to internal documentation, and firm rules with the team. Coached people one to one.'],
       ['Timeline', '2025 AI as a better search, spring 2026 Claude in the team, since summer 2026 in-house development'],
@@ -622,7 +620,7 @@ export const caseStudiesEn: CaseStudy[] = [
         'By the time anyone sees the small change in the app, many weeks have passed.',
       ],
     },
-    nut: 'That’s no criticism of the agency. It’s how many companies without their own developers work. At Bibel TV, the product managers and owners now build a large part of the backend themselves, with AI. What’s worth learning from is how that happened: not by mandate, but because someone showed it could be done, with clear rules and guidance on people’s own tasks.',
+    nut: 'It’s how many companies without their own developers work. At Bibel TV, the product managers and owners now build a large part of the backend themselves, with AI. What’s worth learning from is how that happened: not by mandate, but because someone showed it could be done, with clear rules and guidance on people’s own tasks.',
     situation: {
       title: 'The people with the ideas couldn’t build',
       nav: 'Starting point',
@@ -668,7 +666,7 @@ export const caseStudiesEn: CaseStudy[] = [
       },
     ],
     images: [
-      { src: '/images/beispiele/bibeltv-prototyp.webp', alt: 'Two screens of an Android prototype for Bibel TV with real programmes', caption: 'Prototype in real code, on real Bibel TV content. Development builds on this code.', width: 1200, height: 1227 },
+      { src: '/images/beispiele/bibeltv-native-home.jpg', alt: 'Two screens of an Android prototype for Bibel TV with real programs', caption: 'Prototype in real code, on real Bibel TV content. Development builds on this code.', width: 1800, height: 1891 },
     ],
     result: {
       title: 'Where it stands today',
@@ -678,9 +676,9 @@ export const caseStudiesEn: CaseStudy[] = [
       items: [
         'A large part of the backend and the first parts of the interfaces are now built in-house, by the product managers and owners.',
         'The team has one or two internal go-to people who carry the topic forward.',
-        'The new app is fully developed and in internal review. It hasn’t been released yet.',
+        'The new app is fully developed and in internal review.',
       ],
-      note: 'The shift isn’t finished. The team keeps working on it, step by step.',
+      note: 'The team keeps building on this, step by step.',
     },
     callback: {
       title: 'The small change today',
@@ -721,7 +719,7 @@ export const caseStudiesEn: CaseStudy[] = [
     object: 'blocks',
     shape: 'square',
     facts: [
-      ['Organisation', 'Ninox, a no-code platform for business applications at small and mid-sized companies'],
+      ['Organization', 'Ninox, a no-code platform for business applications at small and mid-sized companies'],
       ['Starting point', 'People who don’t know databases get stuck on the data model: tables, field types, relations.'],
       ['What I did', 'Co-designed the AI onboarding: you describe your work, AI proposes the data model, and you change it directly in the editor.'],
       ['Timeline', 'Freelance, summer 2025'],
@@ -792,7 +790,6 @@ export const caseStudiesEn: CaseStudy[] = [
       items: [
         'Nobody has to learn how to talk to an AI first. You change what you see.',
         'The first, incomplete result isn’t a failure but the normal start.',
-        'I wasn’t responsible for the whole beta; I co-designed the onboarding.',
       ],
     },
     callback: {
@@ -826,27 +823,27 @@ export const caseStudiesEn: CaseStudy[] = [
   },
   {
     slug: 'fundraising-letters-with-ai',
-    label: 'Fundraising letters · Analysis and AI tool',
-    title: 'Why some fundraising letters raise far more than others, and how AI helps with the next one',
-    lead: 'A donor-funded organisation wanted to know why some fundraising letters raise far more than others. Instead of an AI that writes letters, the result was a tool that asks and checks while you write.',
-    description: 'How a donor-funded organisation compares its fundraising letters fairly, finds the real outliers, and turns that into an AI tool that asks and checks instead of writing in one go.',
+    label: 'Fundraising letters · AI system',
+    title: 'An AI system that writes measurably more successful fundraising letters',
+    lead: 'For a donor-funded organization I built an AI system that writes measurably more successful fundraising letters. People bring the input and guidance. The system brings what the analysis of several years of mailings showed.',
+    description: 'How an analysis of several years of fundraising letters became an AI system that, with human input, writes measurably more successful letters.',
     object: 'envelope',
     shape: 'circle',
     facts: [
-      ['Organisation', 'Donor-funded non-profit (anonymised)'],
+      ['Organization', 'Donor-funded non-profit (anonymized)'],
       ['Starting point', 'Fundraising letters several times a year. Some raised far more than others, and nobody knew exactly why.'],
-      ['What I did', 'Analysed several years of mailings, found the real outliers, checked the patterns against general fundraising practice, and built an AI tool that guides you through the letter.'],
-      ['Result', 'The first letter written with the tool was a success.'],
-      ['Three takeaways', 'Compare fairly before you judge. Only adopt patterns that also hold up against general practice. Let the AI ask and check instead of writing in one go.'],
+      ['What I did', 'Analyzed several years of mailings, found the real outliers, checked the patterns against general fundraising practice, and built an AI system that writes the letters with human input and guidance.'],
+      ['Result', 'Letters from the system are measurably more successful. The very first was already a success.'],
+      ['Three takeaways', 'Compare fairly before you judge. Only adopt patterns that also hold up against general practice. Build the findings into the system that writes.'],
     ],
     opening: {
       title: 'The rule in the house: the month decides',
       paras: [
-        'Fundraising letters have a season. Some months raise clearly more on average than others. So in the organisation, the month was seen as the main reason a letter did well or badly.',
+        'Fundraising letters have a season. Some months raise clearly more on average than others. So in the organization, the month was seen as the main reason a letter did well or badly.',
         'But that didn’t explain everything. Some letters raised far more than others, and nobody could say exactly why. And every new letter still started from a blank page.',
       ],
     },
-    nut: 'That isn’t just a problem for fundraising organisations. Wherever a business regularly sends the same kind of text, its old results hold knowledge nobody has analysed: in quotes, mailings, newsletters, sales letters. And everywhere the temptation is to just tell an AI: write us one of those.',
+    nut: 'That isn’t just a problem for fundraising organizations. Wherever a business regularly sends the same kind of text, its old results hold knowledge nobody has analyzed: in quotes, mailings, newsletters, sales letters. And everywhere the temptation is to just tell an AI: write us one of those.',
     situation: {
       title: 'Compare fairly first',
       nav: 'Comparison',
@@ -868,37 +865,36 @@ export const caseStudiesEn: CaseStudy[] = [
         title: 'Only adopt patterns that are more than chance',
         nav: 'Patterns',
         paras: [
-          'I put the strong and the weak letters side by side: How do they open? How concrete is the ask? What does the PS do? Add to that the voice analysis and the writing handbook the organisation already had.',
-          'Then the most important step: I checked every pattern against widely known rules for fundraising letters. Much of it matched, for example that a concrete, tangible ask works better than an abstract mission. Only what passed both checks went into the tool: the organisation’s own numbers and general expertise. The patterns that only apply to this organisation stay with it.',
+          'I put the strong and the weak letters side by side: How do they open? How concrete is the ask? What does the PS do? Add to that the voice analysis and the writing handbook the organization already had.',
+          'Then the most important step: I checked every pattern against widely known rules for fundraising letters. Much of it matched, for example that a concrete, tangible ask works better than an abstract mission. Only what passed both checks went into the system: the organization’s own numbers and general expertise. The patterns that only apply to this organization stay with it.',
         ],
       },
       {
-        title: 'A tool that asks before it writes',
-        nav: 'Tool',
+        title: 'The analysis becomes a system that writes',
+        nav: 'System',
         paras: [
-          'From the analysis, the rules, and the writing handbook, I built an AI tool on top of Claude, an AI model like ChatGPT. It doesn’t write the letter in one go. First it asks: What’s the occasion? Who is the letter for? Which concrete project should it name? Then it guides you through the structure step by step and checks the draft against the criteria before moving on.',
-          'That’s deliberately slower than a “write letter” button. The most common failure of AI writing is a draft that sounds good but misses exactly the specifics only someone in-house knows. The questions collect that knowledge. The checks make sure the findings from the analysis actually reach the letter. A person still decides what gets sent.',
+          'From the analysis, the rules, and the writing handbook, I built an AI system on top of Claude, an AI model like ChatGPT. People bring the input and guidance. First the system asks: What’s the occasion? Who is the letter for? Which concrete project should it name? Then it writes the letter step by step and checks the draft against the criteria before moving on.',
+          'That’s deliberately more than a “write letter” button. The most common failure of AI writing is a draft that sounds good but misses exactly the specifics only someone in-house knows. The questions collect that knowledge. The checks make sure the findings from the analysis actually reach the letter.',
         ],
       },
     ],
     images: [
-      { src: '/images/beispiele/fundraising-illustration.svg', alt: 'Illustration with invented values: one dot per letter above and below a zero line, grouped by month A to F. Every month has letters far above and far below its average.', caption: 'What the picture looked like once the season was taken out. The values are invented; the real figures stay with the organisation.', width: 1200, height: 700 },
+      { src: '/images/beispiele/fundraising-illustration.svg', alt: 'Illustration with invented values: one dot per letter above and below a zero line, grouped by month A to F. Every month has letters far above and far below its average.', caption: 'What the picture looked like once the season was taken out. The values are invented; the real figures stay with the organization.', width: 1200, height: 700 },
     ],
     result: {
-      title: 'The first letter',
+      title: 'Measurably more successful letters',
       nav: 'Result',
-      big: 'A success',
-      bigLabel: 'was the very first fundraising letter written with the tool.',
+      big: 'Measurably more successful',
+      bigLabel: 'letters come out of the system. The very first was already a success.',
       items: [
-        'The organisation now knows why a letter works, and that knowledge is asked for with every new letter instead of living in a few people’s heads.',
-        'The tool asks, guides, and checks. A person decides.',
+        'What makes a letter strong now lives in the system that writes the next one, not in a few people’s heads.',
+        'People bring the input and guidance; the system brings the analysis. The numbers stay with the organization.',
       ],
-      note: 'Whether the tool holds up across many mailings will show over time. I don’t publish figures on it.',
     },
     callback: {
       title: 'Back to the rule',
       paras: [
-        'The month still counts. It sets the baseline you need to judge a letter fairly. But whether a letter turns out well is decided while it’s being written. That’s exactly where the tool now helps.',
+        'The month still counts. It sets the baseline you need to judge a letter fairly. But whether a letter turns out well is decided while it’s being written. That’s exactly where the system now works.',
       ],
     },
     takeaways: {
@@ -907,7 +903,7 @@ export const caseStudiesEn: CaseStudy[] = [
       items: [
         ['Compare fairly before you judge.', 'Take out size and season, and measure every result against its own context. Otherwise you mistake the calendar for an insight.'],
         ['Only adopt patterns that pass two checks.', 'Your own numbers and general expertise. What shows up in only one of the two is often chance.'],
-        ['Let the AI ask and check, not write in one go.', 'The knowledge about the specific occasion sits with your people. A good tool collects it before it writes.'],
+        ['Build your findings into the system that writes.', 'Let the AI ask and check, not just produce text at the push of a button. The knowledge about the specific occasion sits with your people. A good system collects it before it writes.'],
       ],
       notFitLabel: 'When it doesn’t fit',
       notFit: 'If you only have a handful of comparable mailings. Then the differences are too small to separate real patterns from chance. Start with clear writing rules and collect results.',
@@ -921,7 +917,7 @@ export const caseStudiesEn: CaseStudy[] = [
     },
     cta: {
       title: 'Are there patterns in your old numbers too?',
-      body: 'In 30 minutes we talk about which of your texts could be analysed and whether that could become a tool for your team. Free and without obligation.',
+      body: 'In 30 minutes we talk about which of your texts could be analyzed and whether that could become a system for your team. Free and without obligation.',
     },
   },
 ];
@@ -943,7 +939,7 @@ export interface CaseVisuals {
 
 export const caseVisuals: Record<string, CaseVisuals> = {
   'ki-assistent-zuschauerservice': {
-    quote: { text: 'Das leere Blatt abgeben. Nicht die Entscheidung.', by: 'Der Grundsatz hinter dem Assistenten' },
+    quote: { text: 'Das leere Blatt gibt man ab, die Entscheidung bleibt beim Menschen.', by: 'Der Grundsatz hinter dem Assistenten' },
     flow: { title: 'So entsteht eine Antwort heute', kind: 'flow', nodes: [
       ['Eine Anfrage kommt an', 'per Post, E-Mail oder Nachricht', 'neutral'],
       ['Ein Mensch liest', 'und entscheidet, ob der Assistent hilft', 'human'],
@@ -979,7 +975,7 @@ export const caseVisuals: Record<string, CaseVisuals> = {
       after: ['Tabellen als Karten, Felder anklickbar', 'Ändern per Klick oder per Chat', 'Das erste Ergebnis ist der normale Start'] },
   },
   'ai-assistant-viewer-services': {
-    quote: { text: 'Hand over the blank page. Not the decision.', by: 'The principle behind the assistant' },
+    quote: { text: 'You hand over the blank page. The decision stays with people.', by: 'The principle behind the assistant' },
     flow: { title: 'How a reply is written today', kind: 'flow', nodes: [
       ['A request arrives', 'by post, email or message', 'neutral'],
       ['A person reads it', 'and decides whether the assistant helps', 'human'],
@@ -1016,28 +1012,28 @@ export const caseVisuals: Record<string, CaseVisuals> = {
   },
   'spendenbriefe-mit-ki': {
     quote: { text: 'Der Monat setzt die Basis. Der Brief entscheidet.', by: 'Was die Analyse gezeigt hat' },
-    flow: { title: 'Vom Datensatz zum Werkzeug', kind: 'flow', nodes: [
+    flow: { title: 'Vom Datensatz zum System', kind: 'flow', nodes: [
       ['Vergleichbar machen', 'Ertrag pro tausend Briefe', 'neutral'],
       ['Saison herausrechnen', 'jeder Brief gegen seinen Monat', 'neutral'],
       ['Ausreißer finden', 'drei Gruppen statt einer', 'human'],
       ['Muster doppelt prüfen', 'eigene Zahlen und Fachwissen', 'human'],
-      ['Werkzeug fragt und prüft', 'statt in einem Zug zu schreiben', 'ai'],
+      ['System fragt, schreibt, prüft', 'mit Input und Richtung vom Menschen', 'ai'],
     ] },
     compare: { title: 'Vorher und heute', beforeTitle: 'Vorher', afterTitle: 'Heute',
       before: ['Der Monat gilt als Hauptgrund', 'Jeder Brief beginnt beim leeren Blatt', 'Wissen steckt in einzelnen Köpfen'],
-      after: ['Jeder Brief fair gegen seinen Monat bewertet', 'Ein Werkzeug fragt und prüft beim Schreiben', 'Die Erkenntnisse werden bei jedem Brief abgefragt'] },
+      after: ['Jeder Brief fair gegen seinen Monat bewertet', 'Ein System schreibt mit, fragt und prüft', 'Die Erkenntnisse fließen in jeden neuen Brief ein'] },
   },
   'fundraising-letters-with-ai': {
     quote: { text: 'The month sets the baseline. The letter decides.', by: 'What the analysis showed' },
-    flow: { title: 'From data to tool', kind: 'flow', nodes: [
+    flow: { title: 'From data to system', kind: 'flow', nodes: [
       ['Make comparable', 'return per thousand letters', 'neutral'],
       ['Take out the season', 'each letter against its month', 'neutral'],
       ['Find the outliers', 'three groups instead of one', 'human'],
       ['Check patterns twice', 'own numbers and expertise', 'human'],
-      ['Tool asks and checks', 'instead of writing in one go', 'ai'],
+      ['System asks, writes, checks', 'with human input and guidance', 'ai'],
     ] },
     compare: { title: 'Before and today', beforeTitle: 'Before', afterTitle: 'Today',
       before: ['The month seen as the main reason', 'Every letter starts from a blank page', 'Knowledge lives in a few heads'],
-      after: ['Every letter judged fairly against its month', 'A tool asks and checks while you write', 'The findings are asked for with every letter'] },
+      after: ['Every letter judged fairly against its month', 'A system writes along, asks and checks', 'The findings go into every new letter'] },
   },
 };

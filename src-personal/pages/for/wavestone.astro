@@ -1,0 +1,242 @@
+---
+import Layout from '../../../src/layouts/Layout.astro';
+
+// Bewerbungsseite für Wavestone, (Senior) AI Conversation Designer /
+// Conversational AI Consultant (63556064). Gebaut 2026-11-26 mit Freigabe von
+// Tobias, im schlichten Bewerbungsmuster von /for/rbb.
+// Jede Aussage stammt aus den gegateten englischen Quellen in my-cv-tailor
+// (outputs/portfolio/wavestone-…/content.json, data/applications/wavestone-…/
+// cv-content.yaml) bzw. deren deutscher Übersetzung cv-content-de.yaml. Diese
+// deutsche Seite ist eine Übersetzung; die englischen Regeln des Gates können
+// sie nicht beurteilen. Sprachausgabe/Voice von Aperto bewusst nicht erwähnt.
+const canonical = 'https://treppmann.de/for/wavestone/';
+const email = 'tobias@treppmann.de';
+const cvHref = '/downloads/Tobias-Treppmann-CV-Wavestone.pdf';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Bewerbung (Senior) AI Conversation Designer / Conversational AI Consultant')}`;
+
+const work = [
+  {
+    tag: 'Bibel TV · 2025 – 2026',
+    title: 'Ein KI-Assistent für den Zuschauerservice',
+    body: [
+      'Für den Zuschauerservice von Bibel TV habe ich einen Microsoft-Copilot-Skill konzipiert. Er entwirft Briefe, E-Mails und Social-Media-Nachrichten in den Formulierungen des Servicehandbuchs und in der Haussprache, mit einer Liste ausgeschlossener Themen. Jede Versandentscheidung bleibt beim Menschen.',
+      'Die Einführung habe ich selbst durchgeführt: freiwillig, mit einer Testwoche und Einzelterminen. Komplexe Briefe dauern heute Minuten statt Stunden.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-support-agent/',
+  },
+  {
+    tag: 'Aperto · seit 2026 · in Entwicklung',
+    title: 'Gesprächsführung mit Sicherheitsschicht',
+    body: [
+      'Aperto ist eine KI-App zur geistlichen Begleitung auf Deutsch, Englisch, Polnisch und Portugiesisch. Ich habe die Gesprächsführung konzipiert: höchstens eine Rückfrage, und nur bei fast leeren Eingaben. Pro Nachricht entscheidet das Modell, ob es antwortet, vertieft oder zuhört.',
+      'Eine Sicherheitsschicht prüft jede Nachricht, bevor das Modell antwortet: zuerst mehrsprachige Muster, dann ein LLM-Klassifikator, der die Risikostufe nur anheben kann. Notfall- und Hilfetelefonnummern kommen aus geprüftem Code, nie aus dem Modell. Mit gelabelten Testsets erkannte sie 102 von 102 Krisennachrichten und 147 von 147 indirekten Warnsignalen.',
+      'Gezielte Tests fanden eine Antwort, die eine verängstigte Nachricht mit einem geistlichen Schlusssatz beendete. Eine Prompt-Änderung senkte solche Schlusssätze von 3 von 12 auf 0 von 12. Konzipiert und gesteuert habe ich die App, umgesetzt haben sie KI-Coding-Agenten.',
+    ],
+  },
+  {
+    tag: 'Bibel TV · 2026',
+    title: 'Retrieval-Pipeline für eine KI-Bibel-Chat-App',
+    body: [
+      'Für eine KI-Bibel-Chat-App von Bibel TV habe ich die RAG-Pipeline gebaut: Zeitcodierte Predigt-Transkripte werden zu 11.405 quellengebundenen Clips, neue Videos werden nächtlich importiert. Die Clip-Daten habe ich konzipiert.',
+      'Die App selbst habe ich in etwa zwei Monaten mit KI-Coding-Agenten komplett gebaut.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-metadata-extraction/',
+  },
+  {
+    tag: 'Ninox · Sommer 2025 · freiberuflich',
+    title: 'Konversationelles KI-Onboarding',
+    body: [
+      'Als freiberuflicher Berater habe ich das konversationelle KI-Onboarding von Ninox konzipiert. Aus einer Beschreibung in Alltagssprache wird eine Datenbank, die im Editor bearbeitbar bleibt. Daraus wurde das Onboarding der KI-Beta.',
+    ],
+    href: 'https://treppmann.design/case-studies/ninox-ai-onboarding/',
+  },
+];
+
+const experience = [
+  {
+    years: '2026 – heute',
+    role: 'Gründer, Gesprächs- und Produktdesign',
+    org: 'Aperto, Berlin',
+    note: 'KI-App zur geistlichen Begleitung, in Entwicklung. Von mir konzipiert und gesteuert, umgesetzt mit KI-Coding-Agenten.',
+  },
+  {
+    years: '2025 – 2026',
+    role: 'Head of Product Design',
+    org: 'Bibel TV, Hamburg und Berlin',
+    note: 'Streaming-Produkt eines Senders im Wandel vom linearen Fernsehen zu Apps für iOS, Android, Web und Connected TV. Das Produktteam habe ich mit Praxis-Sessions zum Bauen mit Claude Code, Spec Kit und MCP-Servern gebracht.',
+  },
+  {
+    years: '2024 – 2025',
+    role: 'Head of Platform and Design',
+    org: 'ChurchDesk, Kopenhagen · remote aus Berlin',
+    note: 'Produktmanagement für die Hauptplattform verantwortet.',
+  },
+  {
+    years: '2023 – 2024',
+    role: 'Head of Product Design · Interim Head of Product',
+    org: 'Ninox Software GmbH, Berlin',
+    note: 'Mitglied des Senior Leadership Teams mit Führungsverantwortung für fünf Mitarbeitende, als Interim Head of Product 2023 für neun.',
+  },
+  {
+    years: '2021 – 2022',
+    role: 'Product & UX Strategist',
+    org: 'Hypoport hub SE, Berlin',
+    note: 'Design-Thinking-Trainings für Geschäftsleitung und Serviceteams.',
+  },
+  {
+    years: '2016 – 2021',
+    role: 'Director of Design',
+    org: 'Datameer GmbH, Berlin',
+    note: 'Fünf Jahre das UX-Team in Deutschland und New York geleitet; zwei UX-Designer:innen berichteten an mich.',
+  },
+  {
+    years: 'seit 2016',
+    role: 'Selbstständige Beratung',
+    org: 'Oratio&Co',
+    note: 'UX-Projekt für die Datenplattform der Software AG; Produktstrategie und UX-Workshop für Bibel TV.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Tobias Treppmann: Bewerbung bei Wavestone',
+  url: canonical,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Tobias Treppmann',
+    jobTitle: 'AI Conversation Designer',
+    email,
+    url: 'https://treppmann.de/',
+    address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+  },
+};
+---
+
+<Layout
+  lang="de-DE"
+  title="Tobias Treppmann – Bewerbung als (Senior) AI Conversation Designer bei Wavestone"
+  description="Bewerbung von Tobias Treppmann als (Senior) AI Conversation Designer / Conversational AI Consultant bei Wavestone."
+  canonical={canonical}
+  alternateDe={canonical}
+  alternateEn="https://treppmann.de/en/"
+  alternateDefault={canonical}
+  noindex={true}
+  image="https://treppmann.de/images/tobias-treppmann.jpg"
+  structuredData={structuredData}
+>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <header class="wv-top">
+    <a href="/">Tobias Treppmann</a>
+    <a href={cvHref} download>Lebenslauf (PDF)</a>
+  </header>
+
+  <main id="main" class="wv-page">
+    <section class="wv-intro wv-shell">
+      <div class="wv-intro-text">
+        <p class="wv-meta">Bewerbung · (Senior) AI Conversation Designer / Conversational AI Consultant</p>
+        <h1>Tobias Treppmann</h1>
+        <p>Ich gestalte Conversational AI für Serviceanliegen, bei denen eine falsche Antwort Folgen hat, und ich baue und teste, was ich gestalte.</p>
+        <p>Bei Bibel TV habe ich einen KI-Assistenten für den Zuschauerservice eingeführt und die Retrieval-Pipeline für eine KI-Bibel-Chat-App gebaut. Für Aperto habe ich die Gesprächsführung und eine Sicherheitsschicht konzipiert, geprüft mit gelabelten Krisen-Testsets.</p>
+        <p>Davor habe ich Produkt und Design bei ChurchDesk, Ninox und Datameer verantwortet. Als Berater habe ich ein UX-Projekt für die Datenplattform der Software AG durchgeführt und das konversationelle KI-Onboarding von Ninox konzipiert.</p>
+      </div>
+      <img class="wv-portrait" src="/images/tobias-treppmann.jpg" alt="Tobias Treppmann" width="600" height="750" />
+    </section>
+
+    <section class="wv-section wv-shell" id="arbeiten" aria-labelledby="arbeiten-h">
+      <h2 id="arbeiten-h">Ausgewählte Arbeiten</h2>
+      <div class="wv-work">
+        {work.map((item) => (
+          <article>
+            <p class="wv-meta">{item.tag}</p>
+            <h3>{item.title}</h3>
+            {item.body.map((p) => <p>{p}</p>)}
+            {item.href && <a class="wv-link" href={item.href}>Fallstudie auf treppmann.design (Englisch)</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wv-section wv-shell" id="erfahrung" aria-labelledby="erfahrung-h">
+      <h2 id="erfahrung-h">Erfahrung</h2>
+      <ol class="wv-cv">
+        {experience.map((e) => (
+          <li>
+            <span class="wv-years">{e.years}</span>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="wv-org">{e.org}</p>
+              {e.note && <p>{e.note}</p>}
+            </div>
+          </li>
+        ))}
+        <li>
+          <span class="wv-years">2016 – 2026</span>
+          <div>
+            <h3>Senior Mentor (Nebentätigkeit)</h3>
+            <p class="wv-org">CareerFoundry</p>
+            <p>Zehn Jahre Einzelmentoring für Produktdesigner:innen.</p>
+          </div>
+        </li>
+        <li>
+          <span class="wv-years">2026</span>
+          <div>
+            <h3>M.A. Leadership</h3>
+            <p class="wv-org">Kairos University, South Dakota, USA</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wv-section wv-shell" id="kontakt" aria-labelledby="kontakt-h">
+      <h2 id="kontakt-h">Kontakt</h2>
+      <p>Sie erreichen mich per E-Mail unter <a class="wv-link" href={mailto}>{email}</a>. Ich lebe in Berlin und bin für Projekte in der DACH-Region reisebereit. Den vollständigen Lebenslauf können Sie hier als PDF herunterladen.</p>
+      <p class="wv-actions"><a class="wv-button" href={cvHref} download>Lebenslauf herunterladen (PDF)</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tobias Treppmann · Berlin</span>
+    <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+  </footer>
+
+  <style>
+    .wv-shell { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; }
+    .wv-top { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; padding: 1.4rem 0; display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; border-bottom: 1px solid var(--line); }
+    .wv-top a:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .wv-page { color: var(--ink); }
+    .wv-page p { max-width: 64ch; }
+    .wv-page h1, .wv-page h2, .wv-page h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; }
+    .wv-meta { font-size: .8rem; color: var(--muted); }
+    .wv-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem; align-items: start; padding: 4rem 0 3.5rem; }
+    .wv-intro h1 { font-size: 2.6rem; margin: .6rem 0 1.6rem; }
+    .wv-intro-text > p:not(.wv-meta) { margin-top: 1rem; font-size: 1.05rem; }
+    .wv-portrait { width: 260px; height: auto; margin-top: 2.2rem; }
+    .wv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.8rem !important; }
+    .wv-link { text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+    .wv-button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--ink); font-size: .9rem; font-weight: 600; }
+    .wv-button:hover { background: var(--ink); color: var(--white); }
+    .wv-section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    .wv-section h2 { font-size: 1.6rem; margin-bottom: 1.6rem; }
+    .wv-work { display: grid; gap: 2.4rem; }
+    .wv-work article { display: grid; gap: .8rem; }
+    .wv-work h3 { font-size: 1.3rem; }
+    .wv-work p:not(.wv-meta) { font-size: 1rem; }
+    .wv-cv { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+    .wv-cv li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
+    .wv-years { font-size: .9rem; color: var(--muted); padding-top: .1rem; }
+    .wv-cv h3 { font-size: 1.05rem; }
+    .wv-org { color: var(--muted); font-size: .95rem; margin-top: .2rem !important; }
+    .wv-cv p:not(.wv-org) { font-size: .95rem; margin-top: .4rem; }
+    #kontakt p { font-size: 1.05rem; }
+    .wv-page { padding-bottom: 3rem; }
+    footer { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: .8rem; }
+
+    @media (max-width: 720px) {
+      .wv-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+      .wv-intro h1 { font-size: 2.1rem; }
+      .wv-portrait { width: 200px; margin-top: 0; grid-row: 1; }
+      .wv-cv li { grid-template-columns: 1fr; gap: .3rem; }
+    }
+  </style>
+</Layout>
