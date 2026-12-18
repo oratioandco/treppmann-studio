@@ -1,9 +1,17 @@
 ---
 import LegalPage from '../../components/LegalPage.astro';
 import { reportGate } from '../../reportGate';
+import { checkMail } from '../../checkMail';
+import { mailProvider as pv } from '../../mailProvider';
 const g = reportGate.enabled;
-const pv = reportGate.provider;
-const n = (k: number) => (g && k >= 6 ? k + 1 : k);
+const c = checkMail.enabled;
+// Sections 6 and 7 are optional; everything after them moves up when they are off.
+const nReport = 6;
+const nCheck = g ? 7 : 6;
+const n = (k: number) => (k >= 6 ? k + (g ? 1 : 0) + (c ? 1 : 0) : k);
+const uses = ['die Seite aufrufen', 'mir schreiben', 'ein Gespräch buchen', g && 'den Report anfordern', c && 'sich Ihr Ergebnis des KI-Checks per E-Mail schicken lassen'].filter(Boolean) as string[];
+const usesText = `${uses.slice(0, -1).join(', ')} oder ${uses[uses.length - 1]}`;
+const providerText = `Den Versand übernimmt ${pv.name} (${pv.company}) als Auftragsverarbeiter.${pv.transfers ? ` ${pv.transfers}` : ''}`;
 ---
 <LegalPage title="Datenschutz" description="Datenschutzerklärung von treppmann.de" path="/datenschutz/">
   <h1>Datenschutzerklärung</h1>
@@ -12,7 +20,7 @@ const n = (k: number) => (g && k >= 6 ? k + 1 : k);
   <p>Tobias Treppmann, Lückstraße 74, 10317 Berlin, Deutschland<br />E-Mail: <a href="mailto:tobias@treppmann.de">tobias@treppmann.de</a></p>
 
   <h2>2. Das Wichtigste in Kürze</h2>
-  <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und bindet keine Inhalte von Drittanbietern ein. Schriften und Bilder werden von dieser Website selbst ausgeliefert. Personenbezogene Daten fallen nur an, wenn Sie die Seite aufrufen, mir schreiben{g ? ', ein Gespräch buchen oder den Report anfordern' : ' oder ein Gespräch buchen'}.</p>
+  <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und bindet keine Inhalte von Drittanbietern ein. Schriften und Bilder werden von dieser Website selbst ausgeliefert. Personenbezogene Daten fallen nur an, wenn Sie {usesText}.</p>
 
   <h2>3. Hosting und Server-Logfiles</h2>
   <p>Die Website wird über GitHub Pages bereitgestellt (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande; Muttergesellschaft GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Browserinformationen, um die Website auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und stabilen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). GitHub verarbeitet diese Logdaten in eigener Verantwortung; ich selbst habe keinen Zugriff darauf, und wie lange sie gespeichert werden, regelt GitHub in seiner Datenschutzerklärung. Eine Übermittlung in die USA ist möglich; sie stützt sich auf die Zertifizierung von GitHub, Inc. nach dem EU-U.S. Data Privacy Framework (Angemessenheitsbeschluss, Art. 45 DSGVO). Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
@@ -25,10 +33,21 @@ const n = (k: number) => (g && k >= 6 ? k + 1 : k);
 
   {g && (
     <>
-      <h2 id="report">6. Report und E-Mail-Updates</h2>
+      <h2 id="report">{nReport}. Report und E-Mail-Updates</h2>
       <p>Wenn Sie den Report anfordern, verarbeite ich Ihre E-Mail-Adresse, um Ihnen den Report und gelegentlich weitere Auswertungen zur KI-Einführung zu schicken. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Ich nutze das Double-Opt-in-Verfahren: Erst nachdem Sie den Link in der Bestätigungs-E-Mail angeklickt haben, wird Ihre Adresse in den Verteiler aufgenommen. Zum Nachweis Ihrer Einwilligung werden Zeitpunkt der Anmeldung und der Bestätigung sowie die dabei verwendete IP-Adresse gespeichert.</p>
-      <p>Den Versand übernimmt {pv.name} ({pv.company}) als Auftragsverarbeiter.{pv.transfers ? ` ${pv.transfers}` : ''} Weitere Informationen: <a href={pv.privacyUrl} target="_blank" rel="noopener">Datenschutzerklärung von {pv.name}</a>.</p>
-      <p>Sie können Ihre Einwilligung jederzeit widerrufen, über den Abmeldelink in jeder E-Mail oder per E-Mail an mich. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt. Nach dem Widerruf lösche ich Ihre Adresse aus dem Verteiler; sie wird nur noch so lange in einer Sperrliste gespeichert, wie es nötig ist, um künftige Zusendungen zu verhindern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <p>{providerText} Weitere Informationen: <a href={pv.privacyUrl} target="_blank" rel="noopener">Datenschutzerklärung von {pv.name}</a>.</p>
+      <p>Sie können Ihre Einwilligung jederzeit über den Abmeldelink in jeder E-Mail oder per E-Mail an mich widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt. Nach dem Widerruf lösche ich Ihre Adresse aus dem Verteiler; sie wird nur noch so lange in einer Sperrliste gespeichert, wie es nötig ist, um künftige Zusendungen zu verhindern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    </>
+  )}
+
+  {c && (
+    <>
+      <h2 id="ki-check">{nCheck}. Ergebnis des KI-Checks per E-Mail</h2>
+      <p>Der KI-Check wird vollständig in Ihrem Browser ausgewertet. Ihre Antworten werden weder gespeichert noch übertragen. Nur wenn Sie sich am Ende das Ergebnis per E-Mail schicken lassen, verarbeite ich Ihre E-Mail-Adresse, die erreichte Stufe, die angezeigten Empfehlungen und die Sprache, in der Sie den Check ausgefüllt haben, um Ihnen das Ergebnis zuzusenden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <p>Ich nutze das Double-Opt-in-Verfahren: Das Ergebnis wird erst verschickt, nachdem Sie den Link in der Bestätigungs-E-Mail angeklickt haben. Zum Nachweis Ihrer Einwilligung werden Zeitpunkt der Anfrage und der Bestätigung sowie die dabei verwendete IP-Adresse gespeichert, solange ich die Einwilligung nachweisen muss.</p>
+      <p>Haben Sie nur das Ergebnis angefordert, lösche ich Ihre Adresse und Ihr Ergebnis spätestens {checkMail.retentionDays} Tage nach dem Versand. Unbestätigte Anfragen lösche ich nach spätestens {checkMail.retentionDays} Tagen. Haben Sie zusätzlich angekreuzt, dass Sie gelegentlich neue Auswertungen erhalten möchten, bleibt Ihre Adresse im Verteiler, bis Sie sich abmelden. Das Ankreuzen ist freiwillig, das Kästchen ist nicht vorausgewählt, und das Ergebnis erhalten Sie auch ohne diese Einwilligung.</p>
+      <p>{providerText} Weitere Informationen: <a href={pv.privacyUrl} target="_blank" rel="noopener">Datenschutzerklärung von {pv.name}</a>.</p>
+      <p>Sie können Ihre Einwilligung jederzeit über den Abmeldelink in jeder E-Mail oder per E-Mail an mich widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt. Nach dem Widerruf lösche ich Ihre Daten; Ihre Adresse wird nur noch so lange in einer Sperrliste gespeichert, wie es nötig ist, um künftige Zusendungen zu verhindern (Art. 6 Abs. 1 lit. f DSGVO).</p>
     </>
   )}
 
@@ -41,5 +60,5 @@ const n = (k: number) => (g && k >= 6 ? k + 1 : k);
   <h2>{n(8)}. Widerspruchsrecht</h2>
   <p><strong>Soweit ich Daten auf Grundlage meines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f DSGVO), können Sie dieser Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine formlose E-Mail an tobias@treppmann.de genügt.</strong></p>
 
-  <p class="legal-meta">Stand: Oktober 2026</p>
+  <p class="legal-meta">Stand: {c ? checkMail.since : 'Oktober 2026'}</p>
 </LegalPage>

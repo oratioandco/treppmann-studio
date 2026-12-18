@@ -1,0 +1,58 @@
+---
+// Optional: the KI-Check result by email. Renders nothing until checkMail.enabled.
+// The script in AiCheckPage fills the hidden fields when the result is shown.
+import { checkMail } from '../checkMail';
+
+interface Props { locale: 'de' | 'en' }
+const de = Astro.props.locale === 'de';
+const f = checkMail.fields;
+
+const t = de ? {
+  title: 'Ergebnis per E-Mail erhalten',
+  body: 'Ich schicke Ihnen Ihre Stufe und die Empfehlungen, damit Sie sie weitergeben oder später nachlesen können. Ihre einzelnen Antworten bleiben in Ihrem Browser.',
+  label: 'E-Mail-Adresse',
+  submit: 'Ergebnis anfordern',
+  consent: 'Ich möchte mein Ergebnis per E-Mail erhalten. Dafür werden meine E-Mail-Adresse, die Stufe, die Empfehlungen und die Sprache gespeichert und an den Versanddienst übermittelt. Ich kann meine Einwilligung jederzeit widerrufen.',
+  updates: 'Ich möchte außerdem gelegentlich neue Auswertungen zur KI-Einführung per E-Mail erhalten. Abmelden kann ich mich jederzeit über den Link in jeder E-Mail.',
+  details: 'Details in der',
+  privacy: 'Datenschutzerklärung',
+  note: 'Zuerst bestätigen Sie Ihre Adresse über den Link in einer kurzen E-Mail. Danach erhalten Sie das Ergebnis.',
+} : {
+  title: 'Get your result by email',
+  body: 'I will send you your stage and the advice, so you can pass it on or come back to it later. Your individual answers stay in your browser.',
+  label: 'Email address',
+  submit: 'Send me my result',
+  consent: 'I would like to receive my result by email. My email address, stage, advice and language will be stored for this purpose and passed to the email service. I can withdraw my consent at any time.',
+  updates: 'I would also like to receive occasional new analyses on AI adoption by email. I can unsubscribe at any time using the link in every email.',
+  details: 'Details in the',
+  privacy: 'privacy policy (in German)',
+  note: 'You will first get an email to confirm your address. Your result follows after that.',
+};
+---
+
+{checkMail.enabled && (
+  <aside class="report-gate check-mail" aria-labelledby="check-mail-title">
+    <h3 id="check-mail-title">{t.title}</h3>
+    <p>{t.body}</p>
+    <form action={checkMail.action} method="post" target="_blank" data-check-mail>
+      <label for="check-mail-email">{t.label}</label>
+      <div class="report-gate-row">
+        <input id="check-mail-email" type="email" name={f.email} autocomplete="email" required />
+        <button class="button button-ink" type="submit">{t.submit}</button>
+      </div>
+      <label class="report-gate-consent">
+        <input type="checkbox" name="OPT_IN" value="1" required />
+        <span>{t.consent} {t.details} <a href="/datenschutz/#ki-check">{t.privacy}</a>.</span>
+      </label>
+      <label class="report-gate-consent">
+        <input type="checkbox" name={f.updates} value={checkMail.updatesValue} />
+        <span>{t.updates}</span>
+      </label>
+      <input type="hidden" name={f.stage} data-mail-stage />
+      <input type="hidden" name={f.advice} data-mail-advice />
+      <input type="hidden" name={f.lang} value={de ? 'de' : 'en'} />
+      <input class="report-gate-hp" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="report-gate-note">{t.note}</p>
+    </form>
+  </aside>
+)}

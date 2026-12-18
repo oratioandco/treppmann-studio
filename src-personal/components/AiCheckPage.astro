@@ -1,5 +1,7 @@
 ---
 import Layout from '../../src/layouts/Layout.astro';
+import CheckMail from './CheckMail.astro';
+import { checkMail } from '../checkMail';
 
 interface Props { locale: 'de' | 'en' }
 const { locale } = Astro.props;
@@ -86,7 +88,9 @@ const t = de ? {
   skip: 'Zum Inhalt springen', homeLabel: 'Tobias Treppmann – Startseite', suffix: 'KI-Transformation', contact: 'Kontakt', switchLabel: 'EN',
   meta: 'KI-Check · 3 Minuten', h1: 'Wo steht Ihr Unternehmen mit KI?',
   lead: 'Zehn Fragen zu Nutzung, Prozessen, Verantwortung, Befähigung und Messen. Am Ende sehen Sie, auf welcher von fünf Stufen Sie stehen und was der nächste sinnvolle Schritt wäre.',
-  stagesLabel: 'Die fünf Stufen', start: 'Check starten', privacy: 'Ihre Antworten bleiben in Ihrem Browser. Gespeichert oder übertragen wird nichts.',
+  stagesLabel: 'Die fünf Stufen', start: 'Check starten', privacy: checkMail.enabled
+    ? 'Ihre Antworten bleiben in Ihrem Browser. Nur wenn Sie sich am Ende Ihr Ergebnis per E-Mail schicken lassen, werden Ihre E-Mail-Adresse, Stufe und Empfehlungen übertragen, nie die einzelnen Antworten.'
+    : 'Ihre Antworten bleiben in Ihrem Browser. Gespeichert oder übertragen wird nichts.',
   noscript: 'Der Check braucht JavaScript. Die Fragen und Stufen beruhen auf meinem Report', reportName: '„Gekauft ist nicht eingeführt“',
   question: 'Frage', of: 'von', back: '← Zurück', next: 'Weiter',
   evaluation: 'Auswertung', steps: ['Antworten auswerten', 'Mit den fünf Beobachtungen abgleichen', 'Nächste Schritte zusammenstellen'],
@@ -100,7 +104,9 @@ const t = de ? {
   skip: 'Skip to content', homeLabel: 'Tobias Treppmann – home', suffix: 'AI Transformation', contact: 'Contact', switchLabel: 'DE',
   meta: 'AI check · 3 minutes', h1: 'Where does your company stand with AI?',
   lead: 'Ten questions on usage, processes, ownership, enablement and measurement. At the end you see which of five stages you are at and what the sensible next step would be.',
-  stagesLabel: 'The five stages', start: 'Start the check', privacy: 'Your answers stay in your browser. Nothing is stored or sent anywhere.',
+  stagesLabel: 'The five stages', start: 'Start the check', privacy: checkMail.enabled
+    ? 'Your answers stay in your browser. Only if you ask for your result by email at the end are your email address, stage and advice sent, never your individual answers.'
+    : 'Your answers stay in your browser. Nothing is stored or sent anywhere.',
   noscript: 'The check needs JavaScript. The questions and stages are based on my report', reportName: '“Bought is not adopted”',
   question: 'Question', of: 'of', back: '← Back', next: 'Next',
   evaluation: 'Evaluation', steps: ['Evaluating your answers', 'Matching them with the five observations', 'Putting together next steps'],
@@ -216,6 +222,8 @@ const structuredData = {
 
         <h3>{t.adviceTitle}</h3>
         <div class="check-advice" data-advice></div>
+
+        <CheckMail locale={locale} />
 
         <div class="report-cta">
           <p><strong>{t.ctaStrong}</strong> {t.ctaBody}</p>
@@ -359,6 +367,14 @@ const structuredData = {
         const p = document.createElement('p');
         p.textContent = ui.allStrong;
         advice.append(p);
+      }
+      // Only the result goes into the optional email form, never the answers.
+      const mail = result.querySelector('[data-check-mail]');
+      if (mail) {
+        mail.querySelector('[data-mail-stage]').value = `${idx + 1} · ${result.querySelector('[data-stage-name]').textContent}`;
+        mail.querySelector('[data-mail-advice]').value = weakest.length
+          ? weakest.map((d) => `${d.name}: ${d.advice}`).join('\n\n')
+          : ui.allStrong;
       }
       weakest.forEach((d) => {
         const div = document.createElement('div');
