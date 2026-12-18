@@ -25,7 +25,7 @@ const t = de ? {
   consent: 'I would like to receive my result by email. My email address, stage, advice and language will be stored for this purpose and passed to the email service. I can withdraw my consent at any time.',
   updates: 'I would also like to receive occasional new analyses on AI adoption by email. I can unsubscribe at any time using the link in every email.',
   details: 'Details in the',
-  privacy: 'privacy policy (in German)',
+  privacy: 'privacy policy',
   note: 'You will first get an email to confirm your address. Your result follows after that.',
 };
 ---
@@ -42,7 +42,7 @@ const t = de ? {
       </div>
       <label class="report-gate-consent">
         <input type="checkbox" name="OPT_IN" value="1" required />
-        <span>{t.consent} {t.details} <a href="/datenschutz/#ki-check">{t.privacy}</a>.</span>
+        <span>{t.consent} {t.details} <a href={de ? '/datenschutz/#ki-check' : '/en/privacy/#ai-check'}>{t.privacy}</a>.</span>
       </label>
       <label class="report-gate-consent">
         <input type="checkbox" name={f.updates} value={checkMail.updatesValue} />

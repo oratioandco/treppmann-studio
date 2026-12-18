@@ -1,19 +1,31 @@
 ---
 import Layout from '../../src/layouts/Layout.astro';
 
-interface Props { title: string; description: string; path: string }
-const { title, description, path } = Astro.props;
+// `alternate` is the path of the same page in the other language, if there is one.
+interface Props { title: string; description: string; path: string; locale?: 'de' | 'en'; alternate?: string }
+const { title, description, path, locale = 'de', alternate } = Astro.props;
+const de = locale === 'de';
 const url = `https://treppmann.de${path}`;
+const other = alternate ? `https://treppmann.de${alternate}` : url;
+const deUrl = de ? url : other;
+const enUrl = de ? other : url;
+const t = de ? {
+  lang: 'de-DE', home: '/', homeLabel: 'Tobias Treppmann – Startseite', suffix: 'KI-Transformation', contact: 'Kontakt',
+  switchHref: alternate || '/en/', switchLabel: 'EN', impressum: 'Impressum', privacy: 'Datenschutz', privacyHref: '/datenschutz/', homeLink: 'Startseite',
+} : {
+  lang: 'en', home: '/en/', homeLabel: 'Tobias Treppmann – home', suffix: 'AI Transformation', contact: 'Contact',
+  switchHref: alternate || '/', switchLabel: 'DE', impressum: 'Legal notice', privacy: 'Privacy', privacyHref: '/en/privacy/', homeLink: 'Home',
+};
 ---
 
-<Layout lang="de-DE" title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={url} alternateEn={url} alternateDefault={url} image="https://treppmann.de/images/tobias-treppmann.jpg">
+<Layout lang={t.lang} title={`${title} – Tobias Treppmann`} description={description} canonical={url} alternateDe={deUrl} alternateEn={enUrl} alternateDefault={deUrl} image="https://treppmann.de/images/tobias-treppmann.jpg">
   <header class="topbar leadership-topbar">
-    <a class="brand" href="/" aria-label="Tobias Treppmann – Startseite">
-      <span>Tobias Treppmann</span><span class="brand-mark">/</span><span>KI-Transformation</span>
+    <a class="brand" href={t.home} aria-label={t.homeLabel}>
+      <span>Tobias Treppmann</span><span class="brand-mark">/</span><span>{t.suffix}</span>
     </a>
     <div class="topbar-actions">
-      <a class="topbar-contact" href="/#contact">Kontakt</a>
-      <a class="language" href="/en/" lang="en">EN</a>
+      <a class="topbar-contact" href={`${t.home}#contact`}>{t.contact}</a>
+      <a class="language" href={t.switchHref} lang={de ? 'en' : 'de'}>{t.switchLabel}</a>
     </div>
   </header>
   <main class="legal-page section-paper">
@@ -22,11 +34,11 @@ const url = `https://treppmann.de${path}`;
     </article>
   </main>
   <footer class="leadership-footer">
-    <span>Tobias Treppmann · KI-Transformation</span>
+    <span>Tobias Treppmann · {t.suffix}</span>
     <div class="footer-links">
-      <a href="/impressum/">Impressum</a>
-      <a href="/datenschutz/">Datenschutz</a>
-      <a href="/">Startseite</a>
+      <a href="/impressum/">{t.impressum}</a>
+      <a href={t.privacyHref}>{t.privacy}</a>
+      <a href={t.home}>{t.homeLink}</a>
     </div>
   </footer>
 </Layout>

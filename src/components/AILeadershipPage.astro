@@ -26,7 +26,7 @@ const mail = (subject: string) => `mailto:${c.contact.email}?subject=${encodeURI
 const mailto = mail(c.contact.subject);
 const legalBase = isPersonal ? '' : 'https://treppmann.de';
 const impressumUrl = `${legalBase}/impressum/`;
-const privacyUrl = `${legalBase}/datenschutz/`;
+const privacyUrl = `${legalBase}${locale === 'en' ? '/en/privacy/' : '/datenschutz/'}`;
 const portfolioUrl = 'https://treppmann.design';
 const studioUrl = locale === 'de' ? 'https://studio.treppmann.design/' : 'https://studio.treppmann.design/en/';
 const structuredData = {

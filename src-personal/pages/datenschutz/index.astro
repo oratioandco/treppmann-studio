@@ -1,7 +1,7 @@
 ---
 import LegalPage from '../../components/LegalPage.astro';
 import { reportGate } from '../../reportGate';
-import { checkMail } from '../../checkMail';
+import { checkMail, privacyDate } from '../../checkMail';
 import { mailProvider as pv } from '../../mailProvider';
 const g = reportGate.enabled;
 const c = checkMail.enabled;
@@ -11,9 +11,9 @@ const nCheck = g ? 7 : 6;
 const n = (k: number) => (k >= 6 ? k + (g ? 1 : 0) + (c ? 1 : 0) : k);
 const uses = ['die Seite aufrufen', 'mir schreiben', 'ein Gespräch buchen', g && 'den Report anfordern', c && 'sich Ihr Ergebnis des KI-Checks per E-Mail schicken lassen'].filter(Boolean) as string[];
 const usesText = `${uses.slice(0, -1).join(', ')} oder ${uses[uses.length - 1]}`;
-const providerText = `Den Versand übernimmt ${pv.name} (${pv.company}) als Auftragsverarbeiter.${pv.transfers ? ` ${pv.transfers}` : ''}`;
+const providerText = `Den Versand übernimmt ${pv.name} (${pv.company}) als Auftragsverarbeiter.${pv.transfersDe ? ` ${pv.transfersDe}` : ''}`;
 ---
-<LegalPage title="Datenschutz" description="Datenschutzerklärung von treppmann.de" path="/datenschutz/">
+<LegalPage title="Datenschutz" description="Datenschutzerklärung von treppmann.de" path="/datenschutz/" alternate="/en/privacy/">
   <h1>Datenschutzerklärung</h1>
 
   <h2>1. Verantwortlicher im Sinne der DSGVO</h2>
@@ -60,5 +60,5 @@ const providerText = `Den Versand übernimmt ${pv.name} (${pv.company}) als Auft
   <h2>{n(8)}. Widerspruchsrecht</h2>
   <p><strong>Soweit ich Daten auf Grundlage meines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f DSGVO), können Sie dieser Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine formlose E-Mail an tobias@treppmann.de genügt.</strong></p>
 
-  <p class="legal-meta">Stand: {c ? checkMail.since : 'Oktober 2026'}</p>
+  <p class="legal-meta">Stand: {privacyDate('de')}</p>
 </LegalPage>
