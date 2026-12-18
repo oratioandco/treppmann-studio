@@ -20,7 +20,7 @@ export const aiLeadershipContent = {
     jobTitle: 'KI-Transformation',
     nav: { needs: 'Ausgangslage', proof: 'Beispiele', plan: '90 Tage', formats: 'Zusammenarbeit', about: 'Über mich', contact: 'Kontakt' },
     hero: {
-      kicker: 'KI-Transformation · beratend oder auf Zeit',
+      kicker: 'Für Unternehmen ab 250 Beschäftigten · beratend oder auf Zeit',
       title: 'KI, die Ihr Team im Alltag nutzt. Ich baue sie und führe sie ein.',
       intro: 'Die meisten KI-Projekte hängen am Team. Ich verbinde Produktstrategie und Führung, entwickle selbst bis in den Betrieb und begleite Ihre Leute, bis die neue Arbeitsweise sitzt.',
       audience: 'Betriebsrat und Datenschutz sitzen von Anfang an mit am Tisch.',
@@ -223,6 +223,7 @@ export const aiLeadershipContent = {
       items: [
         ['Was unterscheidet Sie von einer Technikberatung?', 'Ob KI wirkt, entscheidet sich an der Nutzung. Ich verstehe die Technik und baue selbst. Dazu kommen Produktdenken und das Gespür dafür, was eine Veränderung mit Menschen macht.'],
         ['Warum keine große Beratung?', 'Weil am Ende ein Prozess läuft. Ich setze selbst um, arbeite direkt mit Ihren Teams und übergebe an Ihre Leute.'],
+        ['Wann brauchen wir Sie nicht?', 'Wenn eine Standardsoftware Ihren Ablauf schon abdeckt. Dann ist sie meist schneller und günstiger eingeführt als eine eigene Lösung. Wenn bei Ihnen schon jemand für KI verantwortlich ist, dafür Befugnisse und Zeit hat und die ersten Prozesse laufen. Und wenn Sie vor allem eine Datenplattform oder ein eigenes KI-Modell brauchen: Dafür gibt es spezialisierte Anbieter. Trifft einer dieser Fälle zu, sage ich Ihnen das im Erstgespräch.'],
         ['Wie gehen Sie mit Betriebsrat und Datenschutz um?', 'Früh und offen. Betriebsrat, Datenschutz und IT-Sicherheit sitzen von Anfang an mit am Tisch. Eine verständliche KI-Leitlinie und feste Regeln für Daten gehören zu den ersten Ergebnissen. Und wo KI Texte oder Entscheidungen vorbereitet, gibt am Ende ein Mensch frei. Für Recht, IT-Sicherheit oder komplexe Datenarchitektur ziehe ich passende Partner hinzu.'],
         ['Wem gehört am Ende, was Sie bauen?', 'Ihnen. Während der Arbeit nutze ich auch eigene Werkzeuge und Zugänge. Das fertige System, seine Dokumentation und alle Zugänge übergebe ich Ihnen, und es läuft auf Ihrer Infrastruktur.'],
         ['Wie viel Aufwand ist das für uns?', 'Für die KI-Standortbestimmung: rund zwei Stunden mit der Geschäftsführung. Für Ihr Team nutzen wir je nach vereinbartem Umfang eine Befragung oder Interviews; ein Interview dauert etwa eine Stunde. Den Aufwand und die gemeinsame Ergebnisbesprechung stimmen wir vorab ab. Im Interimsmandat brauche ich eine verantwortliche Person im Fachbereich mit etwa vier Stunden pro Woche. Den Rest übernehme ich.'],
@@ -265,7 +266,7 @@ export const aiLeadershipContent = {
     jobTitle: 'AI transformation lead',
     nav: { needs: 'Situation', proof: 'Examples', plan: '90 days', formats: 'Working together', about: 'About', contact: 'Contact' },
     hero: {
-      kicker: 'AI transformation · as an advisor or interim',
+      kicker: 'For companies with 250+ employees · as an advisor or interim',
       title: 'AI your team uses every day. I build it and roll it out.',
       intro: 'Most AI projects stall with the team. I combine product strategy and leadership, build hands-on all the way to production, and stay with your people until the new way of working sticks.',
       audience: 'The works council and data protection have a seat at the table from day one.',
@@ -468,6 +469,7 @@ export const aiLeadershipContent = {
       items: [
         ['What sets you apart from a technical consultant?', 'Whether AI works is decided by whether people use it. I understand the technology and build it myself. I also bring product thinking and a feel for what change does to people.'],
         ['Why not a large consultancy?', 'Because at the end, a process is running. I build myself, work directly with your teams, and hand over to your people.'],
+        ['When don’t we need you?', 'When off-the-shelf software already covers the workflow. Then roll that out; it is usually faster and cheaper than building your own. When someone in your company already owns AI, with a mandate and the time for it, and the first processes are running. And when what you mainly need is a data platform or your own AI model: specialist firms do that. If one of these applies, I’ll tell you in the intro call.'],
         ['How do you handle the works council and data protection?', 'Early and openly. The works council, data protection, and IT security have a seat at the table from the start. A clear AI guideline and firm data rules are among the first outcomes. And where AI prepares texts or decisions, a person gives the final approval. For legal, IT security, or complex data architecture, I bring in the right partners.'],
         ['Who owns what you build?', 'You do. While I work, I also use my own tools and accounts. The finished system, its documentation, and all access are handed over to you, and it runs on your infrastructure.'],
         ['How much effort is this for us?', 'For the AI assessment: about two hours with leadership. Depending on the agreed scope, your team takes part in a survey or interviews; each interview takes about an hour. We agree the time commitment and joint results review beforehand. In an interim mandate, I need one responsible person in the business unit with about four hours a week. I take care of the rest.'],
