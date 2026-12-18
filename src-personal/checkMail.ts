@@ -26,6 +26,7 @@ export const checkMail = {
     updates: '',                 // name of the checkbox for occasional new analyses
   },
   updatesValue: '',              // value that checkbox sends (e.g. the second list's ID)
+  since: '',                     // month the form went live, for the privacy page, e.g. 'Januar 2027'
   retentionDays: 30,             // result-only contacts are deleted after this many days
   provider: mailProvider,
 };
@@ -41,6 +42,7 @@ if (checkMail.enabled) {
     !f.updates && 'fields.updates',
     !checkMail.updatesValue && 'updatesValue',
     !(checkMail.retentionDays > 0) && 'retentionDays',
+    !checkMail.since && 'since',
     ...missingProviderFields(),
   ].filter(Boolean);
   if (missing.length) throw new Error(`checkMail enabled but missing: ${missing.join(', ')}`);
