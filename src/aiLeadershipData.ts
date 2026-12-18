@@ -20,7 +20,7 @@ export const aiLeadershipContent = {
     jobTitle: 'KI-Transformation',
     nav: { needs: 'Ausgangslage', proof: 'Beispiele', plan: '90 Tage', formats: 'Zusammenarbeit', about: 'Über mich', contact: 'Kontakt' },
     hero: {
-      kicker: 'Für Unternehmen ab 250 Beschäftigten · beratend oder auf Zeit',
+      kicker: 'KI-Transformation · beratend oder auf Zeit',
       title: 'KI, die Ihr Team im Alltag nutzt. Ich baue sie und führe sie ein.',
       intro: 'Die meisten KI-Projekte hängen am Team. Ich verbinde Produktstrategie und Führung, entwickle selbst bis in den Betrieb und begleite Ihre Leute, bis die neue Arbeitsweise sitzt.',
       audience: 'Betriebsrat und Datenschutz sitzen von Anfang an mit am Tisch.',
@@ -266,7 +266,7 @@ export const aiLeadershipContent = {
     jobTitle: 'AI transformation lead',
     nav: { needs: 'Situation', proof: 'Examples', plan: '90 days', formats: 'Working together', about: 'About', contact: 'Contact' },
     hero: {
-      kicker: 'For companies with 250+ employees · as an advisor or interim',
+      kicker: 'AI transformation · as an advisor or interim',
       title: 'AI your team uses every day. I build it and roll it out.',
       intro: 'Most AI projects stall with the team. I combine product strategy and leadership, build hands-on all the way to production, and stay with your people until the new way of working sticks.',
       audience: 'The works council and data protection have a seat at the table from day one.',
