@@ -1,6 +1,6 @@
 // "Ergebnis per E-Mail erhalten" under the KI-Check result. Off until the config is complete.
 // To enable: fill every field below and in mailProvider.ts, set enabled: true, rebuild.
-// The form, the privacy sentence on the check and the section on /datenschutz/ all read
+// The form, the privacy sentence on the check and the sections on /datenschutz/ and /en/privacy/ all read
 // from here, so they cannot drift apart. A missing field fails the build.
 //
 // What leaves the browser, and only after the visitor submits the form: the email address,
@@ -26,7 +26,7 @@ export const checkMail = {
     updates: '',                 // name of the checkbox for occasional new analyses
   },
   updatesValue: '',              // value that checkbox sends (e.g. the second list's ID)
-  since: '',                     // month the form went live, for the privacy page, e.g. 'Januar 2027'
+  since: '',                     // month the form went live, 'YYYY-MM', shown as the privacy pages' date
   retentionDays: 30,             // result-only contacts are deleted after this many days
   provider: mailProvider,
 };
@@ -42,8 +42,15 @@ if (checkMail.enabled) {
     !f.updates && 'fields.updates',
     !checkMail.updatesValue && 'updatesValue',
     !(checkMail.retentionDays > 0) && 'retentionDays',
-    !checkMail.since && 'since',
+    !/^\d{4}-\d{2}$/.test(checkMail.since) && 'since (YYYY-MM)',
     ...missingProviderFields(),
   ].filter(Boolean);
   if (missing.length) throw new Error(`checkMail enabled but missing: ${missing.join(', ')}`);
+}
+
+// "Stand" / "Last updated" on both privacy pages: the month the form went live, else the last text change.
+export function privacyDate(locale: 'de' | 'en') {
+  const month = checkMail.enabled ? checkMail.since : '2026-10';
+  return new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${month}-01T00:00:00Z`));
 }

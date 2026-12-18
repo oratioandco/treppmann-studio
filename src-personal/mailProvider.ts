@@ -6,7 +6,9 @@ export const mailProvider = {
   name: '',        // e.g. 'Brevo'
   company: '',     // legal entity and postal address, from the provider's DPA
   privacyUrl: '',
-  transfers: '',   // one sentence on third-country transfers, from the DPA; '' if EU-only
+  // One sentence on third-country transfers, from the DPA, in each language; both '' if EU-only.
+  transfersDe: '',
+  transfersEn: '',
 };
 
 export function missingProviderFields() {
@@ -14,5 +16,6 @@ export function missingProviderFields() {
     !mailProvider.name && 'provider.name',
     !mailProvider.company && 'provider.company',
     !mailProvider.privacyUrl && 'provider.privacyUrl',
+    !!mailProvider.transfersDe !== !!mailProvider.transfersEn && 'provider.transfersDe/transfersEn (fill both or neither)',
   ].filter(Boolean) as string[];
 }

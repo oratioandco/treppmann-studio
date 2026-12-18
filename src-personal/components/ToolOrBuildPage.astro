@@ -187,7 +187,7 @@ const structuredData = {
     <span>Tobias Treppmann · {t.suffix}</span>
     <div class="footer-links">
       <a href="/impressum/">{t.impressum}</a>
-      <a href="/datenschutz/">{t.privacyLink}</a>
+      <a href={de ? '/datenschutz/' : '/en/privacy/'}>{t.privacyLink}</a>
       <a href={home}>{t.homeLink}</a>
     </div>
   </footer>

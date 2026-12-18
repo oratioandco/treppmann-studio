@@ -1,0 +1,67 @@
+---
+// English privacy policy. Same facts as /datenschutz/, written in English, read from the
+// same configs, so a form switched on appears on both pages. The German page is binding.
+import LegalPage from '../../../components/LegalPage.astro';
+import { reportGate } from '../../../reportGate';
+import { checkMail, privacyDate } from '../../../checkMail';
+import { mailProvider as pv } from '../../../mailProvider';
+const g = reportGate.enabled;
+const c = checkMail.enabled;
+// Sections 6 and 7 are optional; everything after them moves up when they are off.
+const nReport = 6;
+const nCheck = g ? 7 : 6;
+const n = (k: number) => (k >= 6 ? k + (g ? 1 : 0) + (c ? 1 : 0) : k);
+const uses = ['visit the site', 'email me', 'book a call', g && 'request the report', c && 'have your AI check result sent to you by email'].filter(Boolean) as string[];
+const usesText = `${uses.slice(0, -1).join(', ')} or ${uses[uses.length - 1]}`;
+const providerText = `The emails are sent by ${pv.name} (${pv.company}), acting as my processor.${pv.transfersEn ? ` ${pv.transfersEn}` : ''}`;
+---
+<LegalPage title="Privacy policy" description="Privacy policy of treppmann.de" path="/en/privacy/" locale="en" alternate="/datenschutz/">
+  <h1>Privacy policy</h1>
+  <p>This is the English version of my <a href="/datenschutz/" lang="de">Datenschutzerklärung</a>. If the two ever differ, the German version applies.</p>
+
+  <h2>1. Controller under the GDPR</h2>
+  <p>Tobias Treppmann, Lückstraße 74, 10317 Berlin, Germany<br />Email: <a href="mailto:tobias@treppmann.de">tobias@treppmann.de</a></p>
+
+  <h2>2. In short</h2>
+  <p>This site sets no cookies, uses no analytics or tracking tools and embeds no third-party content. Fonts and images are served from this site itself. Personal data is only processed when you {usesText}.</p>
+
+  <h2>3. Hosting and server logs</h2>
+  <p>The site is hosted on GitHub Pages (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands; parent company GitHub, Inc., USA). When you visit a page, GitHub processes the technical data needed to deliver it and keep it secure, such as your IP address, the date and time, the page requested and information about your browser. The legal basis is my legitimate interest in running the site securely and reliably (Art. 6(1)(f) GDPR). GitHub processes these logs as a controller in its own right. I have no access to them, and how long they are kept is set out in GitHub's privacy statement. Data may be transferred to the USA; such transfers rely on GitHub, Inc.'s certification under the EU-U.S. Data Privacy Framework (adequacy decision, Art. 45 GDPR). More information: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+
+  <h2>4. Contacting me by email</h2>
+  <p>If you email me, I process what you send me to answer your enquiry and, where relevant, to prepare an offer or a collaboration (Art. 6(1)(b) and (f) GDPR). Giving me this information is voluntary, but I cannot reply without it. My mailbox is run by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland) as my processor (Google Workspace). Data may be transferred to Google LLC in the USA, which is certified under the EU-U.S. Data Privacy Framework. I delete the data once it is no longer needed, unless the law requires me to keep it.</p>
+
+  <h2>5. Booking a call</h2>
+  <p>For booking calls, I link to a Fantastical booking page (Flexibits Inc., USA). Only when you open that link and book a slot does Flexibits process what you enter there (for example your name, email address and chosen time) and pass it on to me, so that we can arrange the call (Art. 6(1)(b) GDPR). Flexibits also processes the data in the USA. Where no adequacy decision covers this, the transfer is made because it is necessary to arrange the call you requested (Art. 49(1)(b) GDPR). <a href="https://flexibits.com/privacy" target="_blank" rel="noopener">Flexibits' privacy policy</a> also applies.</p>
+
+  {g && (
+    <>
+      <h2 id="report">{nReport}. The report and email updates</h2>
+      <p>If you request the report, I process your email address to send you the report and occasional further analyses of AI adoption. The legal basis is your consent (Art. 6(1)(a) GDPR). I use double opt-in: your address is only added to the mailing list after you click the link in the confirmation email. To be able to prove your consent, I store the time you signed up, the time you confirmed and the IP address used.</p>
+      <p>{providerText} More information: <a href={pv.privacyUrl} target="_blank" rel="noopener">{pv.name}'s privacy policy</a>.</p>
+      <p>You can withdraw your consent at any time using the unsubscribe link in any of my emails, or by emailing me. Withdrawal does not affect the lawfulness of processing based on your consent before its withdrawal. After you withdraw, I remove your address from the mailing list. It is kept on a suppression list only for as long as needed to make sure you receive no further emails (Art. 6(1)(f) GDPR).</p>
+    </>
+  )}
+
+  {c && (
+    <>
+      <h2 id="ai-check">{nCheck}. Your AI check result by email</h2>
+      <p>The AI check runs entirely in your browser. Your answers are not stored or transmitted. Only if you ask for your result by email at the end do I process your email address, the stage you reached, the recommendations shown to you and the language you used for the check, in order to send you the result. The legal basis is your consent (Art. 6(1)(a) GDPR).</p>
+      <p>I use double opt-in: the result is only sent after you click the link in the confirmation email. To be able to prove your consent, I store the time of your request, the time you confirmed and the IP address used, for as long as I need that proof.</p>
+      <p>If you only asked for the result, I delete your address and your result no later than {checkMail.retentionDays} days after sending it. Requests that are never confirmed are deleted after {checkMail.retentionDays} days at the latest. If you also ticked the box for occasional new analyses, your address stays on the mailing list until you unsubscribe. Ticking the box is voluntary and it is not pre-ticked. You receive your result either way.</p>
+      <p>{providerText} More information: <a href={pv.privacyUrl} target="_blank" rel="noopener">{pv.name}'s privacy policy</a>.</p>
+      <p>You can withdraw your consent at any time using the unsubscribe link in any of my emails, or by emailing me. Withdrawal does not affect the lawfulness of processing based on your consent before its withdrawal. After you withdraw, I delete your data. Your address is kept on a suppression list only for as long as needed to make sure you receive no further emails (Art. 6(1)(f) GDPR).</p>
+    </>
+  )}
+
+  <h2>{n(6)}. External links</h2>
+  <p>Links to LinkedIn, to my design portfolio and to other websites are only loaded when you click them. From then on, that provider's privacy policy applies.</p>
+
+  <h2>{n(7)}. Your rights</h2>
+  <p>You have the right of access, to rectification, to erasure, to restriction of processing and to data portability (Articles 15–20 GDPR). Just email me. You can also lodge a complaint with a data protection supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information.</p>
+
+  <h2>{n(8)}. Right to object</h2>
+  <p><strong>Where I process data on the basis of my legitimate interest (Art. 6(1)(f) GDPR), you can object to that processing at any time on grounds relating to your particular situation (Art. 21 GDPR). An informal email to tobias@treppmann.de is enough.</strong></p>
+
+  <p class="legal-meta">Last updated: {privacyDate('en')}</p>
+</LegalPage>
