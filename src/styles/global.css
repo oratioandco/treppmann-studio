@@ -492,6 +492,9 @@ footer a { color: var(--white); }
 .report-gate-consent input { margin-top: .25rem; }
 .report-gate-note { font-size: .85rem; opacity: .8; margin-top: .75rem; }
 .report-gate-hp { position: absolute; left: -9999px; }
+.check-mail { margin: 2.4rem 0 0; background: var(--white); border-color: var(--line); }
+.check-result .check-mail h3 { margin: 0 0 .6rem; }
+.check-mail > p { margin: 0; }
 
 /* Report article (/gekauft-ist-nicht-eingefuehrt/) */
 .report-article { max-width: 720px; }
@@ -728,12 +731,12 @@ main a[download]:hover > span[aria-hidden="true"] { transform: translateY(3px); 
 
 /* The ladder climbs to the reached stage, then the rest of the result follows */
 @keyframes stage-pulse { from { transform: scale(.94); } 50% { transform: scale(1.04); } to { transform: none; } }
-.check-result > h2, .check-result > .check-lead, .check-result > h3, .check-result .check-profile, .check-result .check-advice, .check-result .report-cta, .check-result .check-actions { transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
-.check-result:not(.is-revealed) > h2, .check-result:not(.is-revealed) > .check-lead, .check-result:not(.is-revealed) > h3, .check-result:not(.is-revealed) .check-profile, .check-result:not(.is-revealed) .check-advice, .check-result:not(.is-revealed) .report-cta, .check-result:not(.is-revealed) .check-actions { opacity: 0; transform: translateY(14px); }
+.check-result > h2, .check-result > .check-lead, .check-result > h3, .check-result .check-profile, .check-result .check-advice, .check-result .check-mail, .check-result .report-cta, .check-result .check-actions { transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+.check-result:not(.is-revealed) > h2, .check-result:not(.is-revealed) > .check-lead, .check-result:not(.is-revealed) > h3, .check-result:not(.is-revealed) .check-profile, .check-result:not(.is-revealed) .check-advice, .check-result:not(.is-revealed) .check-mail, .check-result:not(.is-revealed) .report-cta, .check-result:not(.is-revealed) .check-actions { opacity: 0; transform: translateY(14px); }
 .check-result.is-revealed > h2 { transition-delay: calc(var(--climb, 0) * 160ms + 450ms); }
 .check-result.is-revealed > .check-lead { transition-delay: calc(var(--climb, 0) * 160ms + 600ms); }
 .check-result.is-revealed > h3, .check-result.is-revealed .check-profile { transition-delay: calc(var(--climb, 0) * 160ms + 800ms); }
-.check-result.is-revealed .check-advice { transition-delay: calc(var(--climb, 0) * 160ms + 1000ms); }
+.check-result.is-revealed .check-advice, .check-result.is-revealed .check-mail { transition-delay: calc(var(--climb, 0) * 160ms + 1000ms); }
 .check-result.is-revealed .report-cta, .check-result.is-revealed .check-actions { transition-delay: calc(var(--climb, 0) * 160ms + 1150ms); }
 .check-result.is-revealed .check-profile-fill { transition-delay: calc(var(--climb, 0) * 160ms + 950ms); }
 
