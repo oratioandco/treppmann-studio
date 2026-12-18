@@ -63,6 +63,7 @@ const facts = [
       <div class="lp-action lp-action-end">
         <a class="button button-ink" href={reportUrl}>Report lesen</a>
       </div>
+      <p class="lp-calc">Sie überlegen, ob sich für einen Prozess eine eigene Lösung lohnt? <a href="/rechner/">Standardsoftware oder Eigenentwicklung durchrechnen</a></p>
     </article>
   </main>
 
@@ -85,6 +86,7 @@ const facts = [
   .lp-facts strong { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1; color: var(--ink); }
   .lp-facts span { font-size: .95rem; line-height: 1.35; color: var(--ink); }
   .lp-facts small { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+  .lp-calc { margin: 2.4rem 0 0 !important; font-size: .9rem !important; color: var(--muted, inherit); }
   .lp-after { margin: 1rem 0 0 !important; font-size: .95rem !important; }
   @media (max-width: 720px) { .lp-facts { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,310 @@
+---
+// Tool or custom build, for one process. Issue oratioandco/my-cv-tailor#20.
+// Every number on the page comes from the visitor's input; the fields carry examples only.
+// The arithmetic is in ../toolOrBuild.ts and runs in the browser. Nothing is stored or sent.
+import Layout from '../../src/layouts/Layout.astro';
+
+interface Props { locale: 'de' | 'en' }
+const { locale } = Astro.props;
+const de = locale === 'de';
+const deUrl = 'https://treppmann.de/rechner/';
+const enUrl = 'https://treppmann.de/en/calculator/';
+const url = de ? deUrl : enUrl;
+const home = de ? '/' : '/en/';
+const bookUrl = 'https://fantastical.app/tobiastreppmann';
+
+type Field = { id: string; label: string; unit: string; example: string; hint?: string; max?: number; step?: string; faq?: boolean };
+
+const t = de ? {
+  lang: 'de-DE', title: 'Standardsoftware oder Eigenentwicklung? Der Rechner für einen Prozess',
+  description: 'Was kostet ein Prozess heute, mit Standardsoftware und mit einer Eigenentwicklung? Mit Ihren eigenen Zahlen, über 12 und 36 Monate. Gerechnet wird im Browser, gespeichert wird nichts.',
+  skip: 'Zum Inhalt springen', homeLabel: 'Tobias Treppmann – Startseite', suffix: 'KI-Transformation', contact: 'Kontakt', switchLabel: 'EN',
+  meta: 'Rechner · 2 Minuten', h1: 'Standardsoftware kaufen oder selbst entwickeln?',
+  lead: 'Für einen einzelnen Prozess: Tragen Sie Ihre eigenen Zahlen ein. Sie sehen für 12 und 36 Monate, was der Prozess heute kostet, was er mit einer Standardsoftware und was er mit einer Eigenentwicklung kosten würde.',
+  privacy: 'Gerechnet wird in Ihrem Browser. Gespeichert oder übertragen wird nichts.',
+  noscript: 'Der Rechner braucht JavaScript.',
+  groups: [
+    { title: 'Der Prozess heute', fields: [
+      { id: 'people', label: 'Beteiligte Personen', unit: 'Personen', example: 'z. B. 5' },
+      { id: 'hoursPerWeek', label: 'Stunden pro Woche und Person', unit: 'h', example: 'z. B. 6', max: 168, step: '0.5' },
+      { id: 'hourlyCost', label: 'Kosten einer Arbeitsstunde', unit: '€', example: 'z. B. 50', hint: 'Gehalt inklusive Lohnnebenkosten, auf die Stunde umgerechnet' },
+    ] },
+    { title: 'Mit Standardsoftware', fields: [
+      { id: 'licence', label: 'Lizenz pro Person und Monat', unit: '€', example: 'z. B. 40' },
+      { id: 'toolSaving', label: 'Zeitersparnis durch die Software', unit: '%', example: 'z. B. 30', max: 100, hint: 'Ihre Schätzung: Welchen Anteil der Arbeitszeit nimmt sie ab?' },
+    ] },
+    { title: 'Mit einer Eigenentwicklung', fields: [
+      { id: 'buildCost', label: 'Einmalige Entwicklungskosten', unit: '€', example: 'z. B. 30.000', step: '100', faq: true },
+      { id: 'running', label: 'Laufende Kosten pro Monat', unit: '€', example: 'z. B. 300', hint: 'Hosting, KI-Nutzung, Wartung' },
+      { id: 'buildSaving', label: 'Zeitersparnis durch die Eigenentwicklung', unit: '%', example: 'z. B. 60', max: 100, hint: 'Ihre Schätzung, wie oben' },
+    ] },
+  ] as { title: string; fields: Field[] }[],
+  faqText: 'Meine Preise stehen in den', faqLink: 'häufigen Fragen',
+  result: 'Ihr Ergebnis', empty: 'Sobald alle Felder ausgefüllt sind, steht hier die Rechnung.',
+  breakEvenLabel: 'Eigenentwicklung günstiger als die Software', month: 'ab Monat', never: 'nie',
+  cols: ['Pro Monat', 'Nach 12 Monaten', 'Nach 36 Monaten'], rows: ['Heute', 'Mit Standardsoftware', 'Mit Eigenentwicklung'],
+  tableCaption: 'Kosten des Prozesses inklusive Entwicklungskosten', barsLabel: 'Gesamtkosten nach 36 Monaten',
+  cta: 'In einem kostenlosen Erstgespräch (30 Minuten) prüfen wir an Ihrem Prozess, ob Ihre Annahmen tragen.', book: 'Erstgespräch vereinbaren',
+  disclaimer: 'Die Rechnung ist ein Modell mit Ihren eigenen Annahmen und kein Einsparversprechen. Einführung, Schulung und Steuern sind nicht eingerechnet. In der Rechnung hat ein Monat 4,33 Wochen.',
+  impressum: 'Impressum', privacyLink: 'Datenschutz', homeLink: 'Startseite',
+} : {
+  lang: 'en', title: 'Buy a tool or build your own? A calculator for one process',
+  description: 'What does one process cost today, with off-the-shelf software and with a custom build? Your own numbers, over 12 and 36 months. The math runs in your browser and nothing is stored.',
+  skip: 'Skip to content', homeLabel: 'Tobias Treppmann – home', suffix: 'AI Transformation', contact: 'Contact', switchLabel: 'DE',
+  meta: 'Calculator · 2 minutes', h1: 'Buy a tool or build your own?',
+  lead: 'Pick one process and enter your own numbers. You see what it costs today, what it would cost with off-the-shelf software, and what it would cost with a custom build, over 12 and 36 months.',
+  privacy: 'The math runs in your browser. Nothing is stored or sent anywhere.',
+  noscript: 'The calculator needs JavaScript.',
+  groups: [
+    { title: 'The process today', fields: [
+      { id: 'people', label: 'People who work on the process', unit: 'people', example: 'e.g. 5' },
+      { id: 'hoursPerWeek', label: 'Hours per person per week', unit: 'h', example: 'e.g. 6', max: 168, step: '0.5' },
+      { id: 'hourlyCost', label: 'Cost of one working hour', unit: '€', example: 'e.g. 50', hint: 'Salary plus employer costs, per hour' },
+    ] },
+    { title: 'With off-the-shelf software', fields: [
+      { id: 'licence', label: 'License per user per month', unit: '€', example: 'e.g. 40' },
+      { id: 'toolSaving', label: 'Time the software saves', unit: '%', example: 'e.g. 30', max: 100, hint: 'Your estimate: what share of the work does it take over?' },
+    ] },
+    { title: 'With a custom build', fields: [
+      { id: 'buildCost', label: 'One-time build cost', unit: '€', example: 'e.g. 30,000', step: '100', faq: true },
+      { id: 'running', label: 'Monthly operating cost', unit: '€', example: 'e.g. 300', hint: 'Hosting, AI usage, maintenance' },
+      { id: 'buildSaving', label: 'Time the custom build saves', unit: '%', example: 'e.g. 60', max: 100, hint: 'Your estimate, as above' },
+    ] },
+  ] as { title: string; fields: Field[] }[],
+  faqText: 'My prices are in the', faqLink: 'FAQ',
+  result: 'Your result', empty: 'Fill in every field and the numbers appear here.',
+  breakEvenLabel: 'Custom build cheaper than the software', month: 'from month', never: 'never',
+  cols: ['Per month', 'After 12 months', 'After 36 months'], rows: ['Today', 'With off-the-shelf software', 'With a custom build'],
+  tableCaption: 'Cost of the process, build cost included', barsLabel: 'Total cost after 36 months',
+  cta: 'In a free 30-minute intro call, we test your assumptions against your actual process.', book: 'Book an intro call',
+  disclaimer: 'This is a model built on your own assumptions, not a promise of savings. Rollout, training and taxes are not included. A month counts as 4.33 weeks.',
+  impressum: 'Legal notice', privacyLink: 'Privacy', homeLink: 'Home',
+};
+
+// Sentences the script picks from. {m} is the break-even month.
+const ui = de ? {
+  numberLocale: 'de-DE',
+  soon: 'Nach Ihren Zahlen ist die Eigenentwicklung ab Monat {m} insgesamt günstiger als die Standardsoftware.',
+  late: 'Nach Ihren Zahlen rechnet sich die Eigenentwicklung gegenüber der Standardsoftware erst nach mehr als drei Jahren (ab Monat {m}).',
+  never: 'Nach Ihren Zahlen bleibt die Standardsoftware günstiger. Die Eigenentwicklung ist auch im laufenden Betrieb nicht billiger und holt ihre Entwicklungskosten nie wieder herein.',
+} : {
+  numberLocale: 'en-US',
+  soon: 'Based on your numbers, the custom build costs less overall than the software from month {m} on.',
+  late: 'Based on your numbers, the custom build only catches up with the software in month {m}, more than three years out.',
+  never: 'Based on your numbers, the software stays cheaper. The custom build costs no less to run each month, so it never earns back what it cost to build.',
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: t.title,
+  description: t.description,
+  inLanguage: t.lang,
+  author: { '@type': 'Person', name: 'Tobias Treppmann', url: `https://treppmann.de${home}` },
+  url,
+};
+---
+
+<Layout lang={t.lang} title={`${t.title} – Tobias Treppmann`} description={t.description} canonical={url} alternateDe={deUrl} alternateEn={enUrl} alternateDefault={deUrl} image="https://treppmann.de/images/tobias-treppmann.jpg" structuredData={structuredData}>
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <header class="topbar leadership-topbar">
+    <a class="brand" href={home} aria-label={t.homeLabel}>
+      <span>Tobias Treppmann</span><span class="brand-mark">/</span><span>{t.suffix}</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="topbar-contact" href={`${home}#contact`}>{t.contact}</a>
+      <a class="language" href={new URL(de ? enUrl : deUrl).pathname} lang={de ? 'en' : 'de'}>{t.switchLabel}</a>
+    </div>
+  </header>
+
+  <main class="check-page section-paper" id="main">
+    <div class="section-shell check-shell calc-shell">
+      <p class="section-label">{t.meta}</p>
+      <h1>{t.h1}</h1>
+      <p class="check-lead">{t.lead}</p>
+      <p class="check-privacy">{t.privacy}</p>
+      <noscript><p class="check-privacy">{t.noscript}</p></noscript>
+
+      <form class="calc-form" id="calc-form" data-ui={JSON.stringify(ui)} novalidate>
+        {t.groups.map((g, gi) => (
+          <fieldset class="calc-group" style={`--i:${gi}`}>
+            <legend>{g.title}</legend>
+            {g.fields.map((f) => (
+              <div class="calc-field">
+                <label for={`calc-${f.id}`}>{f.label}</label>
+                <div class="calc-input">
+                  <input id={`calc-${f.id}`} name={f.id} type="number" inputmode="decimal" min="0" max={f.max} step={f.step ?? 'any'} placeholder={f.example} autocomplete="off" aria-describedby={f.hint || f.faq ? `calc-${f.id}-hint` : undefined} />
+                  <span class="calc-unit" aria-hidden="true">{f.unit}</span>
+                </div>
+                {f.hint && <p class="calc-hint" id={`calc-${f.id}-hint`}>{f.hint}</p>}
+                {f.faq && <p class="calc-hint" id={`calc-${f.id}-hint`}>{t.faqText} <a href={`${home}#faq`}>{t.faqLink}</a>.</p>}
+              </div>
+            ))}
+          </fieldset>
+        ))}
+      </form>
+
+      <section class="calc-result" aria-labelledby="calc-result-title" aria-live="polite">
+        <p class="section-label" id="calc-result-title">{t.result}</p>
+        <p class="calc-empty" data-empty>{t.empty}</p>
+        <div class="calc-output" data-output hidden>
+          <div class="calc-key" data-never={t.never}>
+            <span class="calc-key-label">{t.breakEvenLabel}</span>
+            <strong class="calc-key-value" data-break-even data-month={t.month}></strong>
+          </div>
+          <p class="check-lead calc-verdict" data-verdict></p>
+
+          <ul class="calc-bars" aria-label={t.barsLabel}>
+            {t.rows.map((r, ri) => (
+              <li data-bar={ri}><span class="calc-bar-name">{r}</span><span class="calc-bar-track"><span class="calc-bar-fill"></span></span><span class="calc-bar-value" data-bar-value></span></li>
+            ))}
+          </ul>
+          <p class="calc-bars-note">{t.barsLabel}</p>
+
+          <div class="calc-table-wrap">
+            <table class="calc-table">
+              <caption>{t.tableCaption}</caption>
+              <thead><tr><td></td>{t.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>
+                {t.rows.map((r, ri) => (
+                  <tr><th scope="row">{r}</th>{t.cols.map((_, ci) => <td data-cell={`${ri}-${ci}`}></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="report-cta">
+            <p><strong>{t.cta}</strong></p>
+            <a class="button button-ink" href={bookUrl} target="_blank" rel="noopener">{t.book}<span aria-hidden="true"> ↗︎</span></a>
+          </div>
+        </div>
+        <p class="check-privacy">{t.disclaimer}</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="leadership-footer">
+    <span>Tobias Treppmann · {t.suffix}</span>
+    <div class="footer-links">
+      <a href="/impressum/">{t.impressum}</a>
+      <a href="/datenschutz/">{t.privacyLink}</a>
+      <a href={home}>{t.homeLink}</a>
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  import { calculate, invalid, type Inputs } from '../toolOrBuild';
+
+  const form = document.getElementById('calc-form') as HTMLFormElement | null;
+  if (form) {
+    const ui = JSON.parse(form.dataset.ui || '{}');
+    const money = new Intl.NumberFormat(ui.numberLocale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const output = document.querySelector<HTMLElement>('[data-output]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const keyValue = document.querySelector<HTMLElement>('[data-break-even]')!;
+    const verdict = document.querySelector<HTMLElement>('[data-verdict]')!;
+    const neverWord = keyValue.closest('.calc-key')?.getAttribute('data-never');
+
+    const read = () => {
+      const values: Partial<Record<keyof Inputs, number>> = {};
+      for (const el of Array.from(form.querySelectorAll<HTMLInputElement>('input'))) {
+        const raw = el.value.trim();
+        values[el.name as keyof Inputs] = raw === '' ? undefined as unknown as number : Number(raw);
+      }
+      return values;
+    };
+
+    const render = () => {
+      const values = read();
+      const bad = invalid(values);
+      for (const el of Array.from(form.querySelectorAll<HTMLInputElement>('input'))) {
+        const v = el.value.trim();
+        el.toggleAttribute('aria-invalid', v !== '' && bad.includes(el.name as keyof Inputs));
+      }
+      if (bad.length) { output.hidden = true; empty.hidden = false; return; }
+      const r = calculate(values as Inputs);
+      empty.hidden = true; output.hidden = false;
+
+      const rows = [r.monthly.today, r.monthly.tool, r.monthly.build].map((m, k) => {
+        const key = (['today', 'tool', 'build'] as const)[k];
+        return [m, r.at[12][key], r.at[36][key]];
+      });
+      rows.forEach((cols, ri) => cols.forEach((v, ci) => {
+        const cell = document.querySelector(`[data-cell="${ri}-${ci}"]`);
+        if (cell) cell.textContent = money.format(v);
+      }));
+
+      const totals = rows.map((cols) => cols[2]);
+      const top = Math.max(...totals, 1);
+      const cheapest = Math.min(...totals);
+      document.querySelectorAll<HTMLElement>('[data-bar]').forEach((li, k) => {
+        li.style.setProperty('--w', `${(totals[k] / top) * 100}%`);
+        li.classList.toggle('is-cheapest', totals[k] === cheapest);
+        li.querySelector('[data-bar-value]')!.textContent = money.format(totals[k]);
+      });
+
+      const m = r.breakEven;
+      keyValue.textContent = m === null ? (neverWord || '–') : `${keyValue.dataset.month} ${m}`;
+      verdict.textContent = (m === null ? ui.never : m <= 36 ? ui.soon : ui.late).replace('{m}', String(m));
+    };
+
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('input', render);
+    render();
+  }
+</script>
+
+<style>
+  .calc-shell { max-width: 820px; }
+  .calc-form { margin: 2.4rem 0 0; display: grid; gap: 1.2rem; }
+  .calc-group { margin: 0; padding: 1.4rem 1.4rem 1.6rem; border: 1px solid var(--line); background: var(--white); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem 1.4rem; }
+  .calc-group legend { padding: 0 .4rem; margin-left: -.4rem; font-family: var(--mono); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
+  .calc-field { display: flex; flex-direction: column; gap: .45rem; }
+  .calc-field label { font-size: .95rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .calc-input { position: relative; display: flex; align-items: center; }
+  .calc-input input { width: 100%; min-height: 52px; padding: 0 3.6rem 0 .9rem; font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+  .calc-input input::-webkit-outer-spin-button, .calc-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .calc-input input::placeholder { color: var(--muted); opacity: .75; }
+  .calc-input input:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; border-color: var(--ink); }
+  .calc-input input[aria-invalid] { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
+  .calc-unit { position: absolute; right: .9rem; font-family: var(--mono); font-size: .78rem; color: var(--muted); pointer-events: none; }
+  .calc-hint { margin: 0; font-size: .82rem; line-height: 1.4; color: var(--muted); }
+  .calc-hint a { color: var(--ink); }
+
+  .calc-result { margin-top: 3rem; }
+  .calc-empty { margin: 1rem 0 0; padding: 1.4rem; border: 1px dashed var(--line); color: var(--muted); }
+  .calc-key { margin: 1.4rem 0 .6rem; display: flex; flex-direction: column; gap: .3rem; }
+  .calc-key-label { font-family: var(--mono); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .calc-key-value { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1; color: var(--ink); }
+  .calc-verdict { margin: .8rem 0 2rem; }
+
+  .calc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .calc-bars li { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr auto; align-items: center; gap: .8rem; margin: 0; }
+  .calc-bar-name { font-size: .92rem; color: var(--ink); }
+  .calc-bar-track { height: 14px; background: rgba(17,17,15,.06); }
+  .calc-bar-fill { display: block; height: 100%; width: var(--w, 0); background: var(--ink); transition: width 500ms cubic-bezier(.2,.7,.2,1); }
+  .is-cheapest .calc-bar-fill { background: var(--signal); }
+  .calc-bar-value { font-family: var(--mono); font-size: .85rem; text-align: right; min-width: 7.5rem; }
+  .calc-bars-note { margin: .6rem 0 0; font-size: .82rem; color: var(--muted); }
+
+  .calc-table-wrap { margin-top: 2rem; overflow-x: auto; }
+  .calc-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .calc-table caption { text-align: left; padding-bottom: .6rem; font-size: .82rem; color: var(--muted); }
+  .calc-table th, .calc-table td { padding: .7rem .6rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .calc-table th[scope="row"], .calc-table thead td { text-align: left; font-weight: 600; white-space: normal; }
+  .calc-table thead th { font-family: var(--mono); font-size: .72rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .calc-table td { font-family: var(--mono); font-size: .86rem; }
+
+  @media (max-width: 640px) {
+    .calc-group { padding: 1.1rem; }
+    .calc-bars li { grid-template-columns: 1fr auto; }
+    .calc-bar-track { grid-column: 1 / -1; grid-row: 2; }
+    .calc-table { font-size: .82rem; }
+    .calc-table th, .calc-table td { padding: .55rem .25rem; }
+    .calc-table td { font-size: .74rem; }
+    .calc-table thead th { font-size: .62rem; letter-spacing: 0; white-space: normal; }
+    .calc-table th[scope="row"] { width: 28%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .calc-bar-fill { transition: none; } }
+</style>
