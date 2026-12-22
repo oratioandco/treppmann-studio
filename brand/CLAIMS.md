@@ -40,6 +40,10 @@ not in this table does not go into a post, deck, video, print-out or page.** The
 | 32 | Study Bible app workflow processes every new video without anyone starting it: video, transcript, clips, app chat; 3,504 videos, 11,405 clips as of 9 Oct 2026 | my-cv-tailor data/projects/bibeltv-vsb-n8n-sermon-pipeline.md:24-28; verification-log 2026-10-12…:19-23, :40-44 | yes, dated | Tobias | yes (Lab) — with the date; never "transcribed 3,504 videos" |
 | 33 | Selah – Mindful Transitions: Mac app, designed, built with AI agents and released by Tobias; live on the Mac App Store | data/projects/selah-app-indie-development.md:14-38; verification-log 2026-10-01-superhuman-production-prs.md:10-26 | yes | Tobias | yes (Lab) — no user/download numbers |
 | 34 | Lab collage objects (sieve, card file, seedling) are generated illustrations | brand/tools/gen-object.sh | yes | Tobias | yes — illustrations, not documentation |
+| 35 | More than 80 % of AI projects fail, about twice the rate of IT projects without AI (estimate); five root causes from 65 interviews | RAND, RRA2680-1, 13 Aug 2024 | yes | RAND | yes, with source — "estimates", never as RAND's own measurement |
+| 36 | ~95 % of company GenAI pilots show no measurable contribution; ~5 % make a measurable difference; bought tools/partnerships succeed ~67 %, internal builds much less often | MIT NANDA, The GenAI Divide 2025 (via Fortune, 18 Aug 2025) | as stated, preliminary sample | MIT NANDA | yes, with source — never an exact figure for internal builds (sources differ) |
+| 37 | Cagan's four product risks: value, usability, feasibility, viability | SVPG, Product Risk Taxonomies | yes | Cagan | yes |
+| 38 | Merantix (AI Canvas) treats the AI lifecycle as its own pillar | it-daily.net, Nicole Büttner | yes | Merantix | yes, with source |
 
 ## Never
 
