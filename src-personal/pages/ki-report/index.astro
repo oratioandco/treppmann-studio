@@ -1,0 +1,92 @@
+---
+// Landing page for the report, for LinkedIn posts and ads.
+// One page, one action: read the report. No navigation, no second offer.
+// noindex, so it never competes with the report itself in search.
+import Layout from '../../../src/layouts/Layout.astro';
+
+const url = 'https://treppmann.de/ki-report/';
+const reportUrl = '/gekauft-ist-nicht-eingefuehrt/';
+const title = 'Gekauft ist nicht eingeführt: der Report zur KI-Einführung';
+const description = 'Mehr als die Hälfte der Unternehmen nutzt KI, kaum eines schöpft sie aus. Ein kostenloser Report aus aktuellen Studien und 187 Podcastfolgen, ohne Anmeldung.';
+const nb = '\u202F'; // narrow no-break space, as on the homepage
+const facts = [
+  [`57${nb}%`, 'der Unternehmen ab 20 Beschäftigten setzen KI ein.', 'Bitkom, September 2026'],
+  [`0${nb}%`, 'von ihnen sagen, sie schöpften das Potenzial voll aus.', 'Bitkom, September 2026'],
+  [`27${nb}%`, `haben ihre Beschäftigten im Umgang mit KI geschult. 56${nb}% nutzen generative KI.`, 'TÜV-Verband, April 2026'],
+];
+---
+
+<Layout lang="de-DE" title={title} description={description} canonical={url} alternateDe={url} alternateEn="https://treppmann.de/en/report/" alternateDefault={url} image="https://treppmann.de/images/tobias-treppmann.jpg" noindex>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar leadership-topbar">
+    <a class="brand" href="/" aria-label="Tobias Treppmann – Startseite">
+      <span>Tobias Treppmann</span><span class="brand-mark">/</span><span>KI-Transformation</span>
+    </a>
+  </header>
+
+  <main class="legal-page report-page lp-page section-paper" id="main">
+    <article class="section-shell legal-article report-article">
+      <p class="lp-audience">Für Geschäftsführung und KI-Verantwortliche</p>
+      <h1>Gekauft ist nicht eingeführt</h1>
+      <p class="report-subtitle">Die Lizenzen sind bezahlt, genutzt wird wenig. Mein Report zeigt, warum das selten an der Technik liegt und was Unternehmen, in denen KI im Arbeitsalltag angekommen ist, anders machen.</p>
+
+      <div class="lp-action">
+        <a class="button button-ink" href={reportUrl}>Report lesen</a>
+        <p>Kostenlos und ohne Anmeldung · 8 Minuten Lesezeit</p>
+      </div>
+
+      <ul class="lp-facts" aria-label="Drei Zahlen aus dem Report">
+        {facts.map(([value, text, source]) => (
+          <li><strong>{value}</strong><span>{text}</span><small>{source}</small></li>
+        ))}
+      </ul>
+
+      <aside class="report-takeaways" aria-labelledby="lp-inside">
+        <h2 id="lp-inside">Was im Report steht</h2>
+        <ol>
+          <li><strong>Gekauft ist nicht eingeführt.</strong> Die Mehrheit nutzt KI, aber fast niemand schöpft sie aus.</li>
+          <li><strong>Das Geld steckt nicht in der Lizenz,</strong> sondern in Daten, Integration und Infrastruktur.</li>
+          <li><strong>Ohne verantwortliche Person bleibt KI ein Experiment.</strong> Eine eigene Abteilung braucht es dafür nicht.</li>
+          <li><strong>Menschen lernen KI an ihrer eigenen Arbeit,</strong> nicht in der Ankündigung und selten im Schulungsraum.</li>
+          <li><strong>Wer den Nutzen nicht vorher festlegt,</strong> kann ihn später nicht zeigen.</li>
+        </ol>
+        <p class="lp-after">Zum Schluss: vier Schritte in fester Reihenfolge, um mit einem einzigen Prozess zu beginnen.</p>
+      </aside>
+
+      <p>Grundlage sind die aktuellen Unternehmensbefragungen von Bitkom und TÜV-Verband sowie 187 Folgen aus drei deutschsprachigen Podcasts, in denen KI-Verantwortliche aus ihrer Praxis berichten. Jede Zahl ist mit ihrer Quelle verlinkt, jedes Zitat im Original nachgeprüft.</p>
+
+      <div class="report-author">
+        <img src="/images/tobias-treppmann.jpg" alt="Tobias Treppmann" width="84" height="84" loading="lazy" />
+        <p><strong>Tobias Treppmann</strong> bringt KI in die Arbeit von Unternehmen, und zwar so, dass die Leute sie auch nutzen. Er hatte Führungsrollen in Produkt und Design, unter anderem bei Bibel TV, ChurchDesk und Ninox, und baut die Systeme, die er einführt, selbst mit.</p>
+      </div>
+
+      <div class="lp-action lp-action-end">
+        <a class="button button-ink" href={reportUrl}>Report lesen</a>
+      </div>
+      <p class="lp-calc">Sie überlegen, ob sich für einen Prozess eine eigene Lösung lohnt? <a href="/rechner/">Standardsoftware oder Eigenentwicklung durchrechnen</a></p>
+    </article>
+  </main>
+
+  <footer class="leadership-footer">
+    <span>Tobias Treppmann · KI-Transformation</span>
+    <div class="footer-links">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .lp-audience { margin: 0 0 1rem !important; font-size: .95rem !important; font-weight: 600; color: var(--ink); }
+  .lp-action { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: 1.6rem 0 2.4rem; }
+  .lp-action p { margin: 0 !important; font-size: .9rem !important; color: var(--muted, inherit); }
+  .lp-action-end { margin-bottom: 0; }
+  .lp-facts { list-style: none; padding: 0; margin: 0 0 2.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .lp-facts li { margin: 0; padding: 1.2rem; background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .4rem; }
+  .lp-facts strong { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1; color: var(--ink); }
+  .lp-facts span { font-size: .95rem; line-height: 1.35; color: var(--ink); }
+  .lp-facts small { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+  .lp-calc { margin: 2.4rem 0 0 !important; font-size: .9rem !important; color: var(--muted, inherit); }
+  .lp-after { margin: 1rem 0 0 !important; font-size: .95rem !important; }
+  @media (max-width: 720px) { .lp-facts { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,235 @@
+---
+import Layout from '../../../src/layouts/Layout.astro';
+
+// Application page for Modaxo, AI Transformation Manager (R57682, Remote Germany).
+// Built 2026-11-26 on Tobias's approval, in the plain applicant pattern of /for/rbb.
+// Every fact mirrors the gated English sources in my-cv-tailor:
+// outputs/portfolio/modaxo-ai-transformation-manager/content.json and
+// data/applications/modaxo-ai-transformation-manager/cv-content.yaml.
+// The fundraising organization stays unnamed, as in brand/CLAIMS.md #29.
+const canonical = 'https://treppmann.de/for/modaxo/';
+const email = 'Tobias@treppmann.de';
+const cvHref = '/downloads/Tobias-Treppmann-CV-Modaxo.pdf';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Application: AI Transformation Manager (R57682)')}`;
+
+const work = [
+  {
+    tag: 'Bibel TV · Viewer services',
+    title: 'A Copilot skill the team chose to use',
+    body: [
+      "At Bibel TV I built a Microsoft Copilot skill that drafts letters, emails and social replies for viewer services in the support handbook's house wording. Staff review each draft and keep every send decision.",
+      'I aligned with the department head first, made the trial optional, and ran a self-test week and one-to-one sessions. Complex letters now take minutes instead of hours, and temporary staff write in the house voice from day one.',
+      'The resistance was fear of the unknown and doubt that AI could ever sound human. Both holdouts became regular users. The first came round after the assistant answered a complex complaint letter, point by point, that would have taken hours.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-support-agent/',
+  },
+  {
+    tag: 'Bibel TV · Product development',
+    title: 'From agency dependency to building in-house',
+    body: [
+      'Development at Bibel TV used to depend almost entirely on an external agency. I showed what was possible in my own work and ran individual tutorial sessions.',
+      'Together with the team we introduced Claude Code, GitHub with Spec Kit, MCP servers for internal documentation and shared rules in the company Claude account. Far more is now built in-house by product managers and product owners, including most of the backend. One or two internal champions now carry it on.',
+    ],
+    href: 'https://treppmann.design/case-studies/bibeltv-ai-prototyping/',
+  },
+  {
+    tag: 'Use case to production',
+    title: 'A fundraising system, from analysis to a production skill',
+    body: [
+      'I built a fundraising system end to end, from analysis of past letters and prompt architecture through a guided web prototype to a production Claude skill for in-app, web and video content.',
+    ],
+    href: 'https://treppmann.design/case-studies/ai-fundraising-letters/',
+  },
+];
+
+const experience = [
+  {
+    years: '2025 – 2026',
+    role: 'Head of Product Design',
+    org: 'Bibel TV, Hamburg and Berlin',
+    note: 'A broadcaster moving from linear TV to streaming apps. AI adoption in viewer services and product development, described above.',
+  },
+  {
+    years: '2024 – 2025',
+    role: 'Head of Platform and Design',
+    org: 'ChurchDesk, Copenhagen · remote from Berlin',
+    note: 'Owned product management for the main platform and all product design across six European markets, with about ten engineers building to my roadmap.',
+  },
+  {
+    years: '2023 – 2024',
+    role: 'Head of Product Design · Interim Head of Product',
+    org: 'Ninox Software GmbH, Berlin',
+    note: 'Senior Leadership Team member with five direct reports. From July to October 2023 I also led Product, bringing the scope to nine people across four disciplines.',
+  },
+  {
+    years: '2021 – 2022',
+    role: 'Product & UX Strategist',
+    org: 'Hypoport hub SE, Berlin / Lübeck',
+    note: 'Helped turn bespoke internal services into standardized offers through recurring workshops, reviews and coaching with department heads. Delivered Design Thinking training for executives and service teams.',
+  },
+  {
+    years: '2016 – 2021',
+    role: 'Director of Design',
+    org: 'Datameer GmbH, Berlin',
+    note: 'Led two UX designers across Germany and New York on enterprise analytics for banks and insurers.',
+  },
+  {
+    years: '2014 – 2016',
+    role: 'UX Strategy Lead',
+    org: 'Spreadshirt, Leipzig',
+    note: '',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Tobias Treppmann: application to Modaxo',
+  url: canonical,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Tobias Treppmann',
+    jobTitle: 'AI Product & Transformation Leader',
+    email,
+    url: 'https://treppmann.de/',
+    address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+  },
+};
+---
+
+<Layout
+  lang="en"
+  title="Tobias Treppmann – Application for AI Transformation Manager at Modaxo"
+  description="Application from Tobias Treppmann for the AI Transformation Manager role at Modaxo."
+  canonical={canonical}
+  alternateDe="https://treppmann.de/de/"
+  alternateEn={canonical}
+  alternateDefault={canonical}
+  noindex={true}
+  image="https://treppmann.de/images/tobias-treppmann.jpg"
+  structuredData={structuredData}
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="mx-top">
+    <a href="/">Tobias Treppmann</a>
+    <a href={cvHref} download>CV (PDF)</a>
+  </header>
+
+  <main id="main" class="mx-page">
+    <section class="mx-intro mx-shell">
+      <div class="mx-intro-text">
+        <p class="mx-meta">Application · AI Transformation Manager</p>
+        <h1>Tobias Treppmann</h1>
+        <p>I make AI adoption happen inside real teams, not just plan it. At Bibel TV I built the tools myself and brought people along. Viewer services chose to use my Copilot skill, and product managers now build in-house with Claude Code.</p>
+        <p>I coach, train and get things done through people who don't report to me. At Hypoport hub SE I helped turn bespoke internal services into standardized offers, and I've mentored career changers one to one for ten years.</p>
+        <p>Before that I led teams. At Ninox I was a member of the Senior Leadership Team with five direct reports, and nine as Interim Head of Product.</p>
+      </div>
+      <img class="mx-portrait" src="/images/tobias-treppmann.jpg" alt="Tobias Treppmann" width="600" height="750" />
+    </section>
+
+    <section class="mx-section mx-shell" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">AI adoption in practice</h2>
+      <div class="mx-work">
+        {work.map((item) => (
+          <article>
+            <p class="mx-meta">{item.tag}</p>
+            <h3>{item.title}</h3>
+            {item.body.map((p) => <p>{p}</p>)}
+            <a class="mx-link" href={item.href}>Case study on treppmann.design</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-section mx-shell" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ol class="mx-cv">
+        {experience.map((e) => (
+          <li>
+            <span class="mx-years">{e.years}</span>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="mx-org">{e.org}</p>
+              {e.note && <p>{e.note}</p>}
+            </div>
+          </li>
+        ))}
+        <li>
+          <span class="mx-years">2025 – 2026</span>
+          <div>
+            <h3>Designing with and for AI · workshop series</h3>
+            <p class="mx-org">Independent</p>
+            <p>Designed and delivered an English-language workshop series for team leads at a Polish agency on AI for design and prototyping.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mx-years">2016 – 2026</span>
+          <div>
+            <h3>Senior Mentor</h3>
+            <p class="mx-org">CareerFoundry</p>
+            <p>A decade mentoring and coaching career changers one to one.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mx-years">2026</span>
+          <div>
+            <h3>M.A. Leadership</h3>
+            <p class="mx-org">Kairos University, South Dakota, USA</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mx-section mx-shell" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>You can reach me by email at <a class="mx-link" href={mailto}>{email}</a>. I'm based in Berlin, and German is my native language. The full CV is available as a PDF.</p>
+      <p class="mx-actions"><a class="mx-button" href={cvHref} download>Download CV (PDF)</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tobias Treppmann · Berlin</span>
+    <span><a href="/impressum/">Imprint</a> · <a href="/datenschutz/">Privacy</a></span>
+  </footer>
+
+  <style>
+    .mx-shell { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; }
+    .mx-top { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; padding: 1.4rem 0; display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; border-bottom: 1px solid var(--line); }
+    .mx-top a:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .mx-page { color: var(--ink); }
+    .mx-page p { max-width: 64ch; }
+    .mx-page h1, .mx-page h2, .mx-page h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; }
+    .mx-meta { font-size: .8rem; color: var(--muted); }
+    .mx-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem; align-items: start; padding: 4rem 0 3.5rem; }
+    .mx-intro h1 { font-size: 2.6rem; margin: .6rem 0 1.6rem; }
+    .mx-intro-text > p:not(.mx-meta) { margin-top: 1rem; font-size: 1.05rem; }
+    .mx-portrait { width: 260px; height: auto; margin-top: 2.2rem; }
+    .mx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.8rem !important; }
+    .mx-link { text-decoration: underline; text-underline-offset: 3px; }
+    .mx-button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--ink); font-size: .9rem; font-weight: 600; }
+    .mx-button:hover { background: var(--ink); color: var(--white); }
+    .mx-section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    .mx-section h2 { font-size: 1.6rem; margin-bottom: 1.6rem; }
+    .mx-work { display: grid; gap: 2.4rem; }
+    .mx-work article { display: grid; gap: .8rem; }
+    .mx-work h3 { font-size: 1.3rem; }
+    .mx-work p:not(.mx-meta) { font-size: 1rem; }
+    .mx-link { font-size: .9rem; }
+    .mx-cv { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+    .mx-cv li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
+    .mx-years { font-size: .9rem; color: var(--muted); padding-top: .1rem; }
+    .mx-cv h3 { font-size: 1.05rem; }
+    .mx-org { color: var(--muted); font-size: .95rem; margin-top: .2rem !important; }
+    .mx-cv p:not(.mx-org) { font-size: .95rem; margin-top: .4rem; }
+    #contact p { font-size: 1.05rem; }
+    .mx-page { padding-bottom: 3rem; }
+    footer { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: .8rem; }
+
+    @media (max-width: 720px) {
+      .mx-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+      .mx-intro h1 { font-size: 2.1rem; }
+      .mx-portrait { width: 200px; margin-top: 0; grid-row: 1; }
+      .mx-cv li { grid-template-columns: 1fr; gap: .3rem; }
+    }
+  </style>
+</Layout>
