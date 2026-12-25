@@ -69,7 +69,7 @@ export const aiLeadershipContent = {
         {
           context: 'Bibel TV · Zuschauerservice',
           role: 'Rolle: Werkzeuge bauen, Teams begleiten',
-          title: 'Niemand musste ihn nutzen. Heute gehört er zum Alltag.',
+          title: 'Freiwillig eingeführt: Laut Team arbeiten heute alle mit dem KI-Assistenten.',
           body: 'Der Assistent entwirft Antworten auf Zuschauerpost, im Ton des Hauses. Lesen, entscheiden und verschicken bleibt beim Menschen. Zwei im Team wollten zuerst keine KI. Eine der beiden überzeugte ein besonders schwieriger Brief. Heute nutzen beide den Assistenten regelmäßig.',
           fact: 'Minuten statt Stunden',
           factLabel: 'selbst für komplexe Briefe mit mehreren Anliegen. Neue Teilzeitkräfte, die dafür früher Wochen brauchten, treffen den Ton des Hauses von Anfang an.',
@@ -316,7 +316,7 @@ export const aiLeadershipContent = {
         {
           context: 'Bibel TV · Viewer services',
           role: 'Role: building tools, guiding teams',
-          title: 'Nobody had to use it. Today it’s part of everyday work.',
+          title: 'Nobody had to use it. Today, the team tells me, everyone does.',
           body: 'The assistant drafts replies to viewer mail in the house voice. Reading, deciding, and sending stay with people. Two people on the team didn’t want AI at first. One was won over by a particularly difficult letter. Today both use it regularly.',
           fact: 'Minutes, not hours',
           factLabel: 'even for complex letters covering several topics. New part-time staff, who used to need weeks for this, hit the house voice from the start.',
