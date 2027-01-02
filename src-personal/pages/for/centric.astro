@@ -1,0 +1,240 @@
+---
+import Layout from '../../../src/layouts/Layout.astro';
+
+// Application page in the plain applicant pattern of /for/modaxo.
+const canonical = 'https://treppmann.de/for/centric/';
+const email = 'Tobias@treppmann.de';
+const cvHref = '/downloads/Tobias-Treppmann-CV-Centric.pdf';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Application: AI Adoption Lead (JR492)')}`;
+
+const work = [
+  {
+    "tag": "A service team · Bibel TV",
+    "title": "An AI assistant the team chose to use",
+    "body": [
+      "Viewer services at Bibel TV answers letters, postcards and emails, much of it still on paper. I built an assistant in Microsoft Copilot that drafts the reply in the wording of the support handbook. A person reads the letter first and decides what gets sent.",
+      "I spoke with the department head before anyone else. Then came an optional self-test week and one-to-one sessions with common cases or current letters. Two people didn't want AI at first. One of them tried the assistant on a long complaint with many points, and it answered every one. Both now use it regularly.",
+      "The team reports that complex letters take minutes instead of hours. New and part-time staff matched the broadcaster's tone from the start."
+    ],
+    "href": "https://treppmann.de/en/case-studies/ai-assistant-viewer-services/",
+    "link": "Read how the rollout went"
+  },
+  {
+    "tag": "A product team · Bibel TV",
+    "title": "Product managers who build with AI",
+    "body": [
+      "Almost all development at Bibel TV used to go through an external agency. I built working prototypes in real code and showed the product team how.",
+      "We introduced Claude Code, GitHub Spec Kit and MCP servers that let the AI read internal documentation. Some doubted the quality of AI-written code. Hands-on sessions helped a lot, and so did Spec Kit, which settles what to build before any code is written.",
+      "By autumn 2026, product managers and product owners were building most of the backend themselves. I was the first AI champion in the team. Others followed."
+    ],
+    "href": "https://treppmann.de/en/case-studies/building-in-house-with-ai/",
+    "link": "Read how the team got there"
+  },
+  {
+    "tag": "Hands-on · Bibel TV",
+    "title": "Code that engineers build on",
+    "body": [
+      "64% of the code behind the redesigned Home and detail views of the Bibel TV Android app comes verbatim from my prototype. That is release 6.0, in beta. The three engineering teams who build the Bibel TV apps read the design token API I built.",
+      "I also built automated quality gates with AI agents, including 2,195 tests for the iOS and Android apps. In 100 reviewed CI runs, the gates flagged 18 real defects.",
+      "And I check whether people use what I make. After I redesigned the entry point of an AI feature in the app, weekly starts rose 153% on iOS and 85% on Android. That compares the four weeks before and after each release."
+    ],
+    "href": null,
+    "link": null
+  },
+  {
+    "tag": "Services · Hypoport hub SE",
+    "title": "From individual services to standard offers",
+    "body": [
+      "Hypoport hub SE is the shared-service center of the listed Hypoport Group. I helped turn internal services that were delivered case by case into standard offers, through recurring workshops and reviews with department heads. I also trained executives and service teams in design thinking."
+    ],
+    "href": null,
+    "link": null
+  }
+];
+
+const experience = [
+  {
+    "years": "2025 – 2026",
+    "role": "Head of Product Design",
+    "org": "Bibel TV, Hamburg and Berlin",
+    "note": "AI adoption in viewer services and product development, described above. I also built an AI chat app for iOS, Android and web in about two months."
+  },
+  {
+    "years": "2024 – 2025",
+    "role": "Head of Platform and Design",
+    "org": "ChurchDesk, Copenhagen · remote from Berlin",
+    "note": "Owned product management for the main platform and all product design across six European markets, with about ten engineers building to my roadmap."
+  },
+  {
+    "years": "2023 – 2024",
+    "role": "Head of Product Design · Interim Head of Product",
+    "org": "Ninox Software GmbH, Berlin",
+    "note": "Senior Leadership Team member with five direct reports. From July to October 2023 I also led Product, bringing the scope to nine people across four disciplines."
+  },
+  {
+    "years": "2021 – 2022",
+    "role": "Product & UX Strategist",
+    "org": "Hypoport hub SE, Berlin / Lübeck",
+    "note": "Service transformation and training, described above."
+  },
+  {
+    "years": "2016 – 2021",
+    "role": "Director of Design",
+    "org": "Datameer GmbH, Berlin",
+    "note": "Led two UX designers in a team across Germany and New York on enterprise analytics for banks and insurers, with late-evening calls to New York and California."
+  },
+  {
+    "years": "2014 – 2016",
+    "role": "UX Strategy Lead",
+    "org": "Spreadshirt, Leipzig",
+    "note": "Print-on-demand apparel. My interviews with shop owners changed the product strategy from full automation to controlled automation."
+  },
+  {
+    "years": "2025 – 2026",
+    "role": "Designing with and for AI · workshop series",
+    "org": "Independent",
+    "note": "Designed and taught an English-language workshop series for team leads at a Polish agency."
+  },
+  {
+    "years": "2016 – 2026",
+    "role": "Senior Mentor",
+    "org": "CareerFoundry",
+    "note": "Ten years of one-to-one mentoring for career changers."
+  },
+  {
+    "years": "2026",
+    "role": "M.A. Leadership",
+    "org": "Kairos University, South Dakota, USA",
+    "note": ""
+  }
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Tobias Treppmann: application to Centric Software',
+  url: canonical,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Tobias Treppmann',
+    jobTitle: 'AI Product & Transformation Leader',
+    email,
+    url: 'https://treppmann.de/',
+    address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+  },
+};
+---
+
+<Layout
+  lang="en"
+  title="Tobias Treppmann – Application for AI Adoption Lead at Centric Software"
+  description="Application from Tobias Treppmann for the AI Adoption Lead role at Centric Software."
+  canonical={canonical}
+  alternateDe="https://treppmann.de/de/"
+  alternateEn={canonical}
+  alternateDefault={canonical}
+  noindex={true}
+  image="https://treppmann.de/images/tobias-treppmann.jpg"
+  structuredData={structuredData}
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="mx-top">
+    <a href="/">Tobias Treppmann</a>
+    <a href={cvHref} download>CV (PDF)</a>
+  </header>
+
+  <main id="main" class="mx-page">
+    <section class="mx-intro mx-shell">
+      <div class="mx-intro-text">
+        <p class="mx-meta">Application · AI Adoption Lead</p>
+        <h1>Tobias Treppmann</h1>
+        <p>I build AI tools and get teams to use them. At Bibel TV, viewer services took up the AI assistant I built, and product managers started building software in Claude Code after I showed them how.</p>
+        <p>Both teams had people with doubts. I showed them what the tools could do, one to one, and left the choice to them.</p>
+        <p>I've also led teams. At Ninox I was on the Senior Leadership Team with five direct reports, and nine as Interim Head of Product. I work in English and German and early or late calls with North America and Asia are fine.</p>
+      </div>
+      <img class="mx-portrait" src="/images/tobias-treppmann.jpg" alt="Tobias Treppmann" width="600" height="750" />
+    </section>
+
+    <section class="mx-section mx-shell" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">What I've done that fits this role</h2>
+      <div class="mx-work">
+        {work.map((item) => (
+          <article>
+            <p class="mx-meta">{item.tag}</p>
+            <h3>{item.title}</h3>
+            {item.body.map((p) => <p>{p}</p>)}
+            {item.href && <a class="mx-link" href={item.href}>{item.link}</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-section mx-shell" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ol class="mx-cv">
+        {experience.map((e) => (
+          <li>
+            <span class="mx-years">{e.years}</span>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="mx-org">{e.org}</p>
+              {e.note && <p>{e.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mx-section mx-shell" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>You can reach me by email at <a class="mx-link" href={mailto}>{email}</a>. I'm based in Berlin and can start immediately. The full CV is available as a PDF.</p>
+      <p class="mx-actions"><a class="mx-button" href={cvHref} download>Download CV (PDF)</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tobias Treppmann · Berlin</span>
+    <span><a href="/impressum/">Imprint</a> · <a href="/datenschutz/">Privacy</a></span>
+  </footer>
+
+  <style>
+    .mx-shell { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; }
+    .mx-top { width: min(1040px, calc(100vw - 32px)); margin: 0 auto; padding: 1.4rem 0; display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; border-bottom: 1px solid var(--line); }
+    .mx-top a:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .mx-page { color: var(--ink); }
+    .mx-page p { max-width: 64ch; }
+    .mx-page h1, .mx-page h2, .mx-page h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; }
+    .mx-meta { font-size: .8rem; color: var(--muted); }
+    .mx-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem; align-items: start; padding: 4rem 0 3.5rem; }
+    .mx-intro h1 { font-size: 2.6rem; margin: .6rem 0 1.6rem; }
+    .mx-intro-text > p:not(.mx-meta) { margin-top: 1rem; font-size: 1.05rem; }
+    .mx-portrait { width: 260px; height: auto; margin-top: 2.2rem; }
+    .mx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.8rem !important; }
+    .mx-link { text-decoration: underline; text-underline-offset: 3px; }
+    .mx-button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--ink); font-size: .9rem; font-weight: 600; }
+    .mx-button:hover { background: var(--ink); color: var(--white); }
+    .mx-section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    .mx-section h2 { font-size: 1.6rem; margin-bottom: 1.6rem; }
+    .mx-work { display: grid; gap: 2.4rem; }
+    .mx-work article { display: grid; gap: .8rem; }
+    .mx-work h3 { font-size: 1.3rem; }
+    .mx-work p:not(.mx-meta) { font-size: 1rem; }
+    .mx-link { font-size: .9rem; }
+    .mx-cv { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+    .mx-cv li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
+    .mx-years { font-size: .9rem; color: var(--muted); padding-top: .1rem; }
+    .mx-cv h3 { font-size: 1.05rem; }
+    .mx-org { color: var(--muted); font-size: .95rem; margin-top: .2rem !important; }
+    .mx-cv p:not(.mx-org) { font-size: .95rem; margin-top: .4rem; }
+    #contact p { font-size: 1.05rem; }
+    .mx-page { padding-bottom: 3rem; }
+    footer { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: .8rem; }
+
+    @media (max-width: 720px) {
+      .mx-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+      .mx-intro h1 { font-size: 2.1rem; }
+      .mx-portrait { width: 200px; margin-top: 0; grid-row: 1; }
+      .mx-cv li { grid-template-columns: 1fr; gap: .3rem; }
+    }
+  </style>
+</Layout>
